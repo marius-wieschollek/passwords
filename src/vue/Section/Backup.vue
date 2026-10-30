@@ -13,7 +13,12 @@
         <div class="app-content-left">
             <breadcrumb :showAddNew="false" :items="breadcrumb"/>
             <div class="item-list">
-                <generic-line v-if="routeAction === null" v-for="(data, index) in options" :key="index" :label="data[0]" :icon="data[1]" :params="{action: index}"/>
+                <generic-line v-if="routeAction === null" v-for="(label, index) in options" :key="index" :label="label" :params="{action: index}">
+                    <template #icon>
+                        <export-icon :size="32" v-if="index === 'export'" />
+                        <import-icon :size="32" v-else />
+                    </template>
+                </generic-line>
                 <export v-if="routeAction === 'export'"/>
                 <import v-if="routeAction === 'import'"/>
             </div>
@@ -26,6 +31,8 @@
     import Import from '@vc/Import';
     import Translate from '@vc/Translate';
     import Breadcrumb from '@vc/Breadcrumb';
+    import ImportIcon from '@icon/Import';
+    import ExportIcon from '@icon/Export';
     import GenericLine from '@vue/Components/ContentList/Item/Generic';
     import LocalisationService from "@js/Services/LocalisationService";
     import {getRouteParameter} from "@js/Helper/router";
@@ -34,6 +41,8 @@
         components: {
             Export,
             Import,
+            ImportIcon,
+            ExportIcon,
             Translate,
             Breadcrumb,
             GenericLine
@@ -43,7 +52,7 @@
             return {
                 breadcrumb: [],
                 options   : {
-                    export: ['Backup or export', 'download'], import: ['Restore or import', 'upload']
+                    export: 'Backup or export', import: 'Restore or import'
                 }
             };
         },

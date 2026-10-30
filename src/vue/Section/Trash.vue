@@ -87,7 +87,7 @@
     import FolderManager from '@js/Manager/FolderManager';
     import PasswordManager from '@js/Manager/PasswordManager';
     import LocalisationService from "@js/Services/LocalisationService";
-    import RestoreIcon from "vue-material-design-icons/Restore.vue";
+    import RestoreIcon from "@icon/Restore";
     import NcActionButton from "@nc/NcActionButton";
     import {defineAsyncComponent} from "vue";
 

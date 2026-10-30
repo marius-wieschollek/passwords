@@ -1,6 +1,8 @@
 <template>
     <a :href="getHref" :target="getTarget" :rel="getRel" :class="className" :title="getTitle">
-        <icon :icon="icon" :class="iconClass" v-if="icon" />
+        <slot name="icon">
+            <icon :icon="icon" :class="iconClass" v-if="icon" />
+        </slot>
         {{ getText }}
         <slot name="default" v-if="!getText"></slot>
     </a>
@@ -10,6 +12,7 @@
     import Icon from "@vc/Icon";
     import API from '@js/Helper/api';
     import LocalisationService from "@js/Services/LocalisationService";
+    import LoggingService from "@js/Services/LoggingService";
 
     export default {
         components: {Icon},
@@ -37,15 +40,28 @@
                 type     : String,
                 'default': 'link'
             },
+            /**
+             * @deprecated Use the `#icon` slot instead.
+             */
             icon          : {
                 type     : String,
                 'default': null
             },
+            /**
+             * @deprecated Use the `#icon` slot instead.
+             */
             iconClass     : {
                 type     : String,
                 'default': null
             }
         },
+
+        mounted() {
+            if(this.icon) {
+                LoggingService.deprecated('Web.props.icon', 'Web.$slots.icon', `${this.icon}/${this.getText}`);
+            }
+        },
+
         computed: {
             getText() {
                 return this.text ? LocalisationService.translate(this.text, this.getVariables):'';

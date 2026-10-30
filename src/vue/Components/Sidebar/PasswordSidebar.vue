@@ -23,7 +23,7 @@
         <template #secondary-actions>
             <nc-action-button close-after-click @click="actions.edit()" class="passwords-password-edit" v-if="isEditable">
                 <template #icon>
-                    <pencil-icon :size="20"/>
+                    <pencil-outline-icon :size="20"/>
                 </template>
                 {{ t('Edit password') }}
             </nc-action-button>
@@ -35,7 +35,7 @@
             </nc-action-button>
             <nc-action-button close-after-click @click="actions.move()" class="passwords-password-move">
                 <template #icon>
-                    <folder-move-icon :size="20"/>
+                    <folder-move-outline-icon :size="20"/>
                 </template>
                 {{ t('Move') }}
             </nc-action-button>
@@ -59,7 +59,7 @@
             </nc-action-button>
             <nc-action-button close-after-click @click="deleteAction" class="passwords-password-delete">
                 <template #icon>
-                    <trash-can-icon :size="20"/>
+                    <delete-outline-icon :size="20"/>
                 </template>
                 {{ t('Delete') }}
             </nc-action-button>
@@ -124,13 +124,13 @@
     import PwDetails from '@vc/Sidebar/PasswordSidebar/Tabs/Details';
     import NcButton from '@nc/NcButton';
     import NcActionButton from '@nc/NcActionButton';
-    import PencilIcon from '@icon/Pencil';
+    import PencilOutlineIcon from '@icon/PencilOutline';
     import Favicon from '@vc/Favicon';
     import StarIcon from '@icon/Star';
     import StarOutlineIcon from '@icon/StarOutline';
     import QrcodeIcon from '@icon/Qrcode';
-    import TrashCanIcon from '@icon/TrashCan';
-    import FolderMoveIcon from '@icon/FolderMove';
+    import DeleteOutlineIcon from '@icon/DeleteOutline';
+    import FolderMoveOutlineIcon from '@icon/FolderMoveOutline';
     import ContentCopyIcon from '@icon/ContentCopy';
     import LockResetIcon from '@icon/LockReset';
     import HistoryIcon from '@icon/History';
@@ -147,13 +147,13 @@
     export default {
         components: {
             ContentCopyIcon,
-            FolderMoveIcon,
-            TrashCanIcon,
+            FolderMoveOutlineIcon,
+            DeleteOutlineIcon,
             QrcodeIcon,
             StarOutlineIcon,
             StarIcon,
             Favicon,
-            PencilIcon,
+            PencilOutlineIcon,
             LockResetIcon,
             ShareVariantIcon,
             TextIcon,

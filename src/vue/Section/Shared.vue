@@ -19,8 +19,12 @@
                         v-for="(title, index) in shareType"
                         :key="title"
                         :label="title"
-                        icon="share-alt"
-                        :params="{type: index.toString()}"/>
+                        :params="{type: index.toString()}">
+                    <template #icon>
+                        <account-outline-icon :size="32" v-if="index === 0" />
+                        <account-group-outline-icon :size="32" v-else />
+                    </template>
+                </generic-line>
                 <password-line :password="password" v-for="password in passwords" :key="password.id">
                     <template #middle>
                         <ul class="line-share-icons">
@@ -50,15 +54,21 @@
     import LocalisationService from "@js/Services/LocalisationService";
     import {defineAsyncComponent} from "vue";
     import {getRouteParameter} from "@js/Helper/router";
+    import AppNavigationItem from "@vc/Navigation/AppNavigationItem.vue";
+    import AccountOutlineIcon from "@icon/AccountOutline";
+    import AccountGroupOutlineIcon from "@icon/AccountGroupOutline";
 
     export default {
         extends: BaseSection,
 
         components: {
+            AppNavigationItem,
             Breadcrumb,
             FooterLine,
             GenericLine,
             PasswordLine,
+            AccountOutlineIcon,
+            AccountGroupOutlineIcon,
             'empty'      : defineAsyncComponent(() => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty')),
             'header-line': defineAsyncComponent(() => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header'))
         },
