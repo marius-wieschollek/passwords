@@ -1,4 +1,3 @@
-import Vue from 'vue';
 import API from '@js/Helper/api';
 import Events from '@js/Classes/Events';
 import ToastService from "@js/Services/ToastService";
@@ -7,7 +6,7 @@ import MessageService from "@js/Services/MessageService";
 import UtilityService from "@js/Services/UtilityService";
 import LoggingService from "@js/Services/LoggingService";
 import {emitMultiple} from "@js/Helper/event-bus";
-import {spawnDialog} from "@nextcloud/vue/functions/dialog";
+import {spawnDialog} from "@js/Helper/vue";
 
 /**
  *
@@ -36,11 +35,9 @@ class PasswordManager {
             }
             if(tag) properties.tags = [tag];
 
-            const PasswordDialog = await import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue');
             spawnDialog(
-                PasswordDialog.default,
-                {properties, _success},
-                {container: UtilityService.popupContainer()}
+                import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'),
+                {properties, _success}
             );
         });
     }
@@ -101,12 +98,7 @@ class PasswordManager {
                 password.tags = tagData.tags;
             }
 
-            let propsData      = {properties: UtilityService.cloneObject(password), title: 'Edit password'},
-                PasswordDialog = await import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'),
-                PwCreateDialog = Vue.extend(PasswordDialog.default),
-                DialogWindow   = new PwCreateDialog({propsData}).$mount(UtilityService.popupContainer());
-
-            DialogWindow._success = (p) => {
+            const _success = (p) => {
                 p = UtilityService.mergeObject(password, p);
                 if(!p.label) API._generatePasswordTitle(p);
                 if(password.password !== p.password) {
@@ -138,7 +130,10 @@ class PasswordManager {
                        reject(password);
                    });
             };
-            DialogWindow._fail = reject;
+
+            let propsData = {properties: UtilityService.cloneObject(password), title: 'Edit password', _success, _fail: reject};
+
+            spawnDialog(import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'), propsData);
         });
     }
 
@@ -176,11 +171,7 @@ class PasswordManager {
                     .catch(reject);
             };
 
-            let PasswordDialog = await import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'),
-                PwCreateDialog = Vue.extend(PasswordDialog.default);
-
-            new PwCreateDialog({propsData: {properties, _success}}).$mount(UtilityService.popupContainer());
-            PwCreateDialog._fail = reject;
+            spawnDialog(import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'), {properties, _success, _fail: reject});
         });
     }
 
@@ -366,10 +357,7 @@ class PasswordManager {
      * @returns {Promise}
      */
     async viewRevision(password, revision) {
-        let RevisionDialog     = await import(/* webpackChunkName: "ViewRevision" */ '@vue/Dialog/ViewRevision.vue'),
-            ViewRevisionDialog = Vue.extend(RevisionDialog.default);
-
-        new ViewRevisionDialog({propsData: {password, revision}}).$mount(UtilityService.popupContainer());
+        spawnDialog(import(/* webpackChunkName: "ViewRevision" */ '@vue/Dialog/ViewRevision.vue'), {password, revision});
     }
 }
 

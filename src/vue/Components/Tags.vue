@@ -32,7 +32,7 @@
 
 <script>
     import Translate from '@vc/Translate';
-    import NcSelect from '@nc/NcSelect.js';
+    import NcSelect from '@nc/NcSelect';
     import API from '@js/Helper/api';
     import TagManager from '@js/Manager/TagManager';
     import PasswordManager from '@js/Manager/PasswordManager';
@@ -41,12 +41,13 @@
 
     export default {
         components: {TagIcon, Translate, NcSelect},
+        emits: ['update:modelValue'],
         props     : {
             noWrap: {
                 type   : Boolean,
                 default: false
             },
-            value : {
+            modelValue : {
                 type   : [Array, Object],
                 default: () => {
                     return [];
@@ -65,18 +66,18 @@
             tagIdsInValue() {
                 let tagIds;
                 if(this.isPassword) {
-                    if(!this.value.hasOwnProperty('tags')) {
+                    if(!this.modelValue.hasOwnProperty('tags')) {
                         return [];
                     }
-                    tagIds = Array.isArray(this.value.tags) ? this.value.tags:Object.keys(this.value.tags);
+                    tagIds = Array.isArray(this.modelValue.tags) ? this.modelValue.tags:Object.keys(this.modelValue.tags);
                 } else {
-                    tagIds =  Array.isArray(this.value) ? this.value:Object.keys(this.value);
+                    tagIds =  Array.isArray(this.modelValue) ? this.modelValue:Object.keys(this.modelValue);
                 }
 
                 return tagIds;
             },
             isPassword() {
-                return this.value.hasOwnProperty('type') && this.value.type === 'password';
+                return this.modelValue.hasOwnProperty('type') && this.modelValue.type === 'password';
             },
             options() {
                 let options = [],
@@ -154,9 +155,9 @@
                     }
 
                     if(!this.isPassword) {
-                        this.$emit('input', model);
+                        this.$emit('update:modelValue', model);
                     } else {
-                        this.value.tags = model;
+                        this.modelValue.tags = model;
                         this.updatePassword();
                     }
                 }
@@ -167,7 +168,7 @@
                 }
 
                 this.timeout = setTimeout(() => {
-                    let data = UtilityService.cloneObject(this.value);
+                    let data = UtilityService.cloneObject(this.modelValue);
                     if(Object.keys(data.tags).length === 0) {
                         data.tags = [''];
                     }
@@ -182,7 +183,7 @@
         },
 
         watch: {
-            value: {
+            modelValue: {
                 deep: true,
                 handler() {
                     this.handleValueUpdate();

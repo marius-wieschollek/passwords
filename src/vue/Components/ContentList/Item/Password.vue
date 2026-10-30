@@ -56,15 +56,16 @@
     import PasswordSidebar from "@js/Models/Sidebar/PasswordSidebar";
     import Application from "@js/Init/Application";
     import PasswordActions from "@js/Actions/Password/PasswordActions";
-    import {emit, subscribe, unsubscribe} from "@js/Helper/event-bus";
+    import {subscribe, unsubscribe} from "@js/Helper/event-bus";
     import UtilityService from "@js/Services/UtilityService";
-    import NcDateTime from '@nc/NcDateTime.js';
+    import NcDateTime from '@nc/NcDateTime';
     import PasswordItemSecurityIcon from '@vc/ContentList/Item/PasswordItem/PasswordItemSecurityIcon.vue';
     import PasswordItemTags from "@vc/ContentList/Item/PasswordItem/PasswordItemTags.vue";
     import PasswordItemFavicon from "@vc/ContentList/Item/PasswordItem/PasswordItemFavicon.vue";
     import PasswordItemBatchToggle from "@vc/ContentList/Item/PasswordItem/PasswordItemBatchToggle.vue";
     import LoggingService from "@js/Services/LoggingService";
     import ContentItemMenuLoadingIcon from "@vc/ContentList/Item/ContentItem/ContentItemMenuLoadingIcon.vue";
+    import {defineAsyncComponent, markRaw} from "vue";
 
     export default {
         components: {
@@ -73,10 +74,10 @@
             PasswordItemFavicon,
             PasswordItemBatchToggle,
             PasswordItemSecurityIcon,
-            'password-item-action-menu': () => ({
-                component: import(/* webpackChunkName: "PasswordItemActionMenu" */ '@vc/ContentList/Item/PasswordItem/PasswordItemActionMenu.vue'),
-                loading  : ContentItemMenuLoadingIcon,
-                delay    : 0
+            'password-item-action-menu': defineAsyncComponent({
+                loader          : () => import(/* webpackChunkName: "PasswordItemActionMenu" */ '@vc/ContentList/Item/PasswordItem/PasswordItemActionMenu.vue'),
+                loadingComponent: ContentItemMenuLoadingIcon,
+                delay           : 0
             })
         },
 
@@ -92,7 +93,7 @@
                 detailsActive: false,
                 isSelected   : false,
                 contextMenu  : null,
-                actions      : new PasswordActions(this.password)
+                actions      : markRaw(new PasswordActions(this.password))
             };
         },
 

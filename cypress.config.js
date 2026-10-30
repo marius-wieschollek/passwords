@@ -3,7 +3,6 @@ const {execFile} = require('node:child_process');
 const {promisify} = require('node:util');
 const {mkdir} = require('node:fs/promises');
 const path = require('node:path');
-const {cypressBrowserPermissionsPlugin} = require('cypress-browser-permissions');
 const {Jimp} = require('jimp');
 
 const execFileAsync = promisify(execFile);
@@ -16,8 +15,6 @@ module.exports = defineConfig(
             viewportWidth : 1440,
             setupNodeEvents(on, config) {
                 let container = config.expose.phpContainer || 'passwords-php';
-
-                config = cypressBrowserPermissionsPlugin(on, config);
 
                 on('task', {
                     occ(args) {

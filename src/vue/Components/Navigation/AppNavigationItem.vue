@@ -9,10 +9,11 @@
   -->
 
 <script>
-    import NcAppNavigationItem from '@nc/NcAppNavigationItem.js';
+    import NcAppNavigationItem from '@nc/NcAppNavigationItem';
 
     export default {
         extends: NcAppNavigationItem,
+        __scopeId: NcAppNavigationItem.__scopeId,
         computed: {
             isActive() {
                 if(this.exact) {

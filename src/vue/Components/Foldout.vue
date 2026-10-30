@@ -1,7 +1,7 @@
 <template>
     <div :class="{open:open,'first-open':firstOpen}" class="foldout-container">
         <translate tag="div" class="foldout-title" icon="chevron-right" @click="toggleContent()" :say="title"/>
-        <div class="foldout-content" :style="contentStyle"><slot/></div>
+        <div ref="foldoutContent" class="foldout-content" :style="contentStyle"><slot/></div>
     </div>
 </template>
 
@@ -35,11 +35,11 @@
 
         mounted() {
             if(this.initiallyOpen) this.open = true;
-            this.observer = new MutationObserver(() => {this.maxHeight = this.$slots.default[0].elm.offsetHeight;});
-            this.observer.observe(this.$el.querySelector('.foldout-content'), {childList: true, subtree: true});
+            this.observer = new MutationObserver(() => {this.maxHeight = this.$refs.foldoutContent.scrollHeight;});
+            this.observer.observe(this.$refs.foldoutContent, {childList: true, subtree: true});
         },
 
-        beforeDestroy: function() {
+        beforeUnmount: function() {
             this.observer.disconnect();
         },
 
@@ -47,8 +47,7 @@
             contentStyle() {
                 this.maxHeight = 0;
                 if(this.open) {
-                    let $el = this.$slots.default[0].elm;
-                    if($el) this.maxHeight = $el.offsetHeight;
+                    this.maxHeight = this.$refs.foldoutContent.scrollHeight;
                 }
 
                 return {maxHeight: `${this.maxHeight.toString()}px`};

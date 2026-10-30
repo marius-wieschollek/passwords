@@ -3,6 +3,7 @@ import router from '@js/Helper/router';
 import {emit} from '@nextcloud/event-bus';
 import LoggingService from "@js/Services/LoggingService";
 import SettingsService from '@js/Services/SettingsService';
+import {closeAllDialogs} from "@js/Helper/vue";
 
 
 class KeepAliveManager {
@@ -155,7 +156,7 @@ class KeepAliveManager {
      */
     async _checkLockdown() {
         if(this._lastRequest + this._lifeTime < Date.now()) {
-            let current = router.currentRoute,
+            let current = router.currentRoute.value,
                 target  = {name: current.name, path: current.path, hash: current.hash, params: current.params};
             this._removePopupWindows();
 
@@ -168,7 +169,7 @@ class KeepAliveManager {
             }
 
             target = btoa(JSON.stringify(target));
-            if(router.currentRoute.name === 'Authorize') return;
+            if(router.currentRoute.value.name === 'Authorize') return;
             router.push({name: 'Authorize', params: {target}});
         }
     }
@@ -178,18 +179,7 @@ class KeepAliveManager {
      * @private
      */
     _removePopupWindows() {
-        let popup = document.getElementById('app-popup');
-        if(popup !== null && popup.hasChildNodes()) {
-            for(let child of popup.childNodes) {
-                child.remove()
-            }
-        }
-        popup.append(document.createElement('div'));
-
-        let dialogs = document.querySelectorAll('.oc-dialog-dim, .oc-dialog');
-        for(let dialog of dialogs) {
-            dialog.remove()
-        }
+        closeAllDialogs();
     }
 }
 

@@ -19,22 +19,24 @@
 <script>
     export default {
         props: {
-            value: [String, Number, Boolean]
+            modelValue: [String, Number, Boolean]
         },
+
+        emits: ['update:modelValue'],
 
         data() {
             return {
-                model: this.value
+                model: this.modelValue
             };
         },
 
         watch: {
-            value(value) {
+            modelValue(value) {
                 this.model = value;
             },
             model(value) {
-                if(this.value !== value) {
-                    this.$emit('input', value);
+                if(this.modelValue !== value) {
+                    this.$emit('update:modelValue', value);
                 }
             }
         }

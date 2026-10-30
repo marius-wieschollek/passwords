@@ -13,7 +13,7 @@
         <template #icon>
             <shield-half-full-icon :size="20"/>
         </template>
-        <template>
+        <template #default>
             <app-navigation-item :name="t('Secure')" :to="{ name: 'Security', params: {status: '0'}}" :exact="true">
                 <template #icon>
                     <shield-half-full-icon :size="20" fill-color="var(--color-element-success)"/>

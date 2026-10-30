@@ -14,7 +14,7 @@
             <breadcrumb :showAddNew="false" :items="getBreadcrumb"/>
             <div class="item-list">
                 <header-line :field="sorting.field" :ascending="sorting.ascending" v-on:updateSorting="updateSorting($event)" v-if="isNotEmpty"/>
-                <security-line v-if="$route.params.status === undefined" v-for="(title, index) in securityStatus" :key="title" :status="index" :label="title"/>
+                <security-line v-if="routeStatus === null" v-for="(title, index) in securityStatus" :key="title" :status="index" :label="title"/>
                 <password-line :password="password" v-for="password in passwords" :key="password.id"/>
                 <footer-line :passwords="passwords" v-if="isNotEmpty"/>
                 <empty v-if="isEmpty" :text="getEmptyText"/>
@@ -34,6 +34,8 @@
     import UtilityService from "@js/Services/UtilityService";
     import LocalisationService from "@js/Services/LocalisationService";
     import LoggingService from "@js/Services/LoggingService";
+    import {defineAsyncComponent} from "vue";
+    import {getRouteParameter} from "@js/Helper/router";
 
     export default {
         extends   : BaseSection,
@@ -42,8 +44,8 @@
             FooterLine,
             PasswordLine,
             SecurityLine,
-            'empty'      : () => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty'),
-            'header-line': () => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header')
+            'empty'      : defineAsyncComponent(() => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty')),
+            'header-line': defineAsyncComponent(() => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header'))
         },
         data() {
             return {
@@ -55,25 +57,28 @@
         },
 
         computed: {
+            routeStatus() {
+                return getRouteParameter('status');
+            },
             isEmpty() {
                 if(this.loading) return false;
                 if(this.search.active && this.search.total === 0) return true;
 
-                return !this.passwords.length && this.$route.params.status !== undefined;
+                return !this.passwords.length && this.routeStatus !== null;
             },
             isNotEmpty() {
-                return !this.loading && !this.isEmpty && this.$route.params.status !== undefined;
+                return !this.loading && !this.isEmpty && this.routeStatus !== null;
             },
             getEmptyText() {
                 if(this.search.active) {
                     return LocalisationService.translate('We could not find anything for "{query}"', {query: this.search.query});
                 }
 
-                return this.$route.params.status.toString() === '0' ? 'Better check the other sections':'That\'s probably a good sign';
+                return this.routeStatus?.toString() === '0' ? 'Better check the other sections':'That\'s probably a good sign';
             },
             getBreadcrumb() {
-                if(this.$route.params.status !== undefined) {
-                    let status = this.$route.params.status,
+                if(this.routeStatus !== null) {
+                    let status = this.routeStatus,
                         label  = this.securityStatus[status];
 
                     return [
@@ -88,9 +93,8 @@
 
         methods: {
             refreshView       : function() {
-
-                if(this.$route.params.status !== undefined) {
-                    let status = parseInt(this.$route.params.status),
+                if(this.routeStatus !== null) {
+                    let status = parseInt(this.routeStatus),
                         model  = this.ui.showTags ? 'model+tags':'model';
 
                     API.findPasswords({status: status}, model)
@@ -103,7 +107,7 @@
                 }
             },
             updatePasswordList: function(passwords, status) {
-                if(parseInt(this.$route.params.status) === status) {
+                if(parseInt(this.routeStatus) === status) {
                     this.loading = false;
                     this.passwords = UtilityService.sortApiObjectArray(passwords, this.getPasswordsSortingField(), this.sorting.ascending);
                 }

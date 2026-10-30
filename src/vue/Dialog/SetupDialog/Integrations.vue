@@ -13,6 +13,7 @@
 
     export default {
         components: {Translate},
+        emits: ['redirect'],
         methods   : {
             openApps() {
                 this.$emit('redirect', {path: '/apps'});

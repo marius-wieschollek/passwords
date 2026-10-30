@@ -49,6 +49,7 @@
     import SettingsService from '@js/Services/SettingsService';
     import LocalisationService from "@js/Services/LocalisationService";
     import {subscribe, unsubscribe} from "@nextcloud/event-bus";
+    import {defineAsyncComponent} from "vue";
 
     export default {
         components: {
@@ -56,9 +57,9 @@
             FolderLine,
             FooterLine,
             PasswordLine,
-            'header-line': () => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header'),
-            'empty'      : () => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty'),
-            'tag-line'   : () => import(/* webpackChunkName: "TagLine" */ '@vue/Components/ContentList/Item/Tag')
+            'header-line': defineAsyncComponent(() => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header')),
+            'empty'      : defineAsyncComponent(() => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty')),
+            'tag-line'   : defineAsyncComponent(() => import(/* webpackChunkName: "TagLine" */ '@vue/Components/ContentList/Item/Tag'))
         },
 
         data() {
@@ -91,7 +92,7 @@
             subscribe('passwords:batch-action:completed', this.triggerViewUpdate);
         },
 
-        beforeDestroy() {
+        beforeUnmount() {
             Events.off('data.changed', this.triggerViewUpdate);
             SearchManager.clearDatabase();
             BatchActionManager.clearSelectedItems();

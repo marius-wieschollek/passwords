@@ -1,5 +1,5 @@
 <template>
-    <component :is="tag" @click="fireEvent($event)" :title="getTitle" :aria-label="getAriaLabel" :value="getValue">
+    <component :is="tag" :title="getTitle" :aria-label="getAriaLabel" :value="getValue">
         <slot name="icon" v-if="!icon"></slot>
         <icon v-if="icon" :icon="icon" :class="iconClass" />
         {{ getText }}
@@ -53,7 +53,7 @@
                     return LocalisationService.translate(this.say, this.variables);
                 }
                 if (this.$slots.default) {
-                    return LocalisationService.translate(this.$slots.default[0].text.trim(), this.variables);
+                    return LocalisationService.translate(this.$slots.default()[0].children.trim(), this.variables);
                 }
                 return '';
             },
@@ -68,11 +68,6 @@
                 let text = this.getText,
                     title = this.getTitle;
                 return `${text ? text:this.getValue}${title ? ` (${title})`:''}`
-            }
-        },
-        methods : {
-            fireEvent($event) {
-                this.$emit($event.type, $event)
             }
         }
     };

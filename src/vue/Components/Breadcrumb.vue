@@ -10,40 +10,50 @@
 
 <template>
     <nc-breadcrumbs class="passwords-breadcrumbs" :class="{'actions-pull-right': actionsOnRight}">
-        <NcBreadcrumb :to="getBaseRoute" :name="t('Home')" :[dataFolderId]="baseFolderId" :[dataDropType]="'folder'">
-            <template #icon>
-                <earth-icon v-if="$route.name === 'All'"/>
-                <folder-icon v-if="$route.name === 'Folders'"/>
-                <clock-icon v-if="$route.name === 'Recent'"/>
-                <star-icon v-if="$route.name === 'Favorites'"/>
-                <share-variant-icon v-if="$route.name === 'Shares'"/>
-                <tag-icon v-if="$route.name === 'Tags'"/>
-                <shield-half-full-icon v-if="$route.name === 'Security'"/>
-                <magnify-icon v-if="$route.name === 'Search'"/>
-                <delete-icon v-if="$route.name === 'Trash'"/>
-                <cog-icon v-if="$route.name === 'Settings'"/>
-                <archive-icon v-if="$route.name === 'Backup'"/>
-                <help-circle-icon v-if="$route.name === 'Help'"/>
-                <puzzle-icon v-if="$route.name === 'Apps and Extensions'"/>
-            </template>
-        </NcBreadcrumb>
-        <NcBreadcrumb v-for="(item) in breadcrumbs"
-                      :to="item.path"
-                      :data-pw-id="item.folderId"
-                      :data-pw-drop-type="item.dropType"
-                      :name="item.label"
-                      :key="item.id"
-        />
+        <template #default>
+            <NcBreadcrumb :to="getBaseRoute" :name="t('Home')" :[dataFolderId]="baseFolderId" :[dataDropType]="'folder'">
+                <template #icon>
+                    <earth-icon v-if="$route.name === 'All'"/>
+                    <folder-outline-icon v-if="$route.name === 'Folders'"/>
+                    <history-icon v-if="$route.name === 'Recent'"/>
+                    <star-outline-icon v-if="$route.name === 'Favorites'"/>
+                    <account-plus-outline-icon v-if="$route.name === 'Shares'"/>
+                    <tag-multiple-outline-icon v-if="$route.name === 'Tags'"/>
+                    <shield-half-full-icon v-if="$route.name === 'Security'"/>
+                    <magnify-icon v-if="$route.name === 'Search'"/>
+                    <delete-outline-icon v-if="$route.name === 'Trash'"/>
+                    <cog-outline-icon v-if="$route.name === 'Settings'"/>
+                    <archive-outline-icon v-if="$route.name === 'Backup'"/>
+                    <help-circle-outline-icon v-if="$route.name === 'Help'"/>
+                    <puzzle-outline-icon v-if="$route.name === 'Apps and Extensions'"/>
+                </template>
+            </NcBreadcrumb>
+            <NcBreadcrumb v-for="(item) in breadcrumbs"
+                          :to="item.path"
+                          :data-pw-id="item.folderId"
+                          :data-pw-drop-type="item.dropType"
+                          :name="item.label"
+                          :key="item.id"
+            />
+        </template>
         <template #actions>
             <nc-actions v-if="showAddNew" :force-menu="true">
-                <nc-action-button close-after-click icon="icon-folder" v-if="newFolder" @click="createFolder" class="passwords-folder-create">
+                <nc-action-button close-after-click v-if="newFolder" @click="createFolder" class="passwords-folder-create">
+                    <template #icon>
+                        <folder-plus-outline-icon :size="16"/>
+                    </template>
                     {{ t('New Folder') }}
                 </nc-action-button>
-                <nc-action-button close-after-click icon="icon-tag" v-if="newTag" @click="createTag" class="passwords-tag-create">
+                <nc-action-button close-after-click v-if="newTag" @click="createTag" class="passwords-tag-create">
+                    <template #icon>
+                        <tag-plus-outline-icon :size="16"/>
+                    </template>
                     {{ t('New Tag') }}
                 </nc-action-button>
                 <nc-action-button close-after-click v-if="newPassword" @click="createPassword" class="passwords-password-create">
-                    <key-icon slot="icon" :size="16"/>
+                    <template #icon>
+                        <key-icon :size="16"/>
+                    </template>
                     {{ t('New Password') }}
                 </nc-action-button>
             </nc-actions>
@@ -59,47 +69,57 @@
     import PasswordManager from '@js/Manager/PasswordManager';
     import KeyIcon from '@icon/Key';
     import API from '@js/Helper/api';
-    import FolderIcon from '@icon/Folder';
-    import PuzzleIcon from '@icon/Puzzle';
-    import HelpCircleIcon from '@icon/HelpCircle';
-    import ArchiveIcon from '@icon/Archive';
-    import CogIcon from '@icon/Cog';
+    import FolderOutlineIcon from '@icon/FolderOutline';
+    import FolderPlusOutlineIcon from '@icon/FolderPlusOutline';
+    import PuzzleOutlineIcon from '@icon/PuzzleOutline';
+    import HelpCircleOutlineIcon from '@icon/HelpCircleOutline';
+    import ArchiveOutlineIcon from '@icon/ArchiveOutline';
+    import CogOutlineIcon from '@icon/CogOutline';
     import MagnifyIcon from '@icon/Magnify';
     import ShieldHalfFullIcon from '@icon/ShieldHalfFull';
-    import TagIcon from '@icon/Tag';
-    import ShareVariantIcon from '@icon/ShareVariant';
-    import StarIcon from '@icon/Star';
-    import ClockIcon from '@icon/Clock';
+    import DeleteOutlineIcon from '@icon/DeleteOutline';
+    import AccountPlusOutlineIcon from "@icon/AccountPlusOutline";
+    import StarOutlineIcon from '@icon/StarOutline';
+    import HistoryIcon from '@icon/History';
     import EarthIcon from '@icon/Earth';
+    import TagMultipleOutlineIcon from "@icon/TagMultipleOutline";
+    import TagPlusOutlineIcon from "@icon/TagPlusOutline";
     import BreadcrumbLoading from '@vc/Breadcrumb/BreadcrumbLoading';
     import LocalisationService from "@js/Services/LocalisationService";
+    import NcBreadcrumb from "@nc/NcBreadcrumb";
+    import NcActions from "@nc/NcActions";
+    import NcActionButton from "@nc/NcActionButton";
+    import {defineAsyncComponent} from "vue";
 
     export default {
         components: {
             EarthIcon,
-            ClockIcon,
-            StarIcon,
-            ShareVariantIcon,
-            TagIcon,
+            HistoryIcon,
+            StarOutlineIcon,
+            AccountPlusOutlineIcon,
+            TagPlusOutlineIcon,
+            TagMultipleOutlineIcon,
             ShieldHalfFullIcon,
             MagnifyIcon,
-            CogIcon,
-            ArchiveIcon,
-            HelpCircleIcon,
-            PuzzleIcon,
-            FolderIcon,
+            CogOutlineIcon,
+            ArchiveOutlineIcon,
+            HelpCircleOutlineIcon,
+            PuzzleOutlineIcon,
+            FolderOutlineIcon,
+            FolderPlusOutlineIcon,
             KeyIcon,
             Translate,
             BreadcrumbLoading,
-            'nc-actions'      : () => import(/* webpackChunkName: "NcActions" */ '@nc/NcActions.js'),
-            'NcBreadcrumb'    : () => import(/* webpackChunkName: "NcBreadcrumb" */ '@nc/NcBreadcrumb.js'),
-            'nc-action-button': () => import(/* webpackChunkName: "NcActionButton" */ '@nc/NcActionButton.js'),
-            'delete-icon'     : () => import(/* webpackChunkName: "DeleteIcon" */ '@icon/Delete'),
-            'nc-breadcrumbs'  : () => ({
-                component: import(/* webpackChunkName: "NcBreadcrumbs" */ '@nc/NcBreadcrumbs.js'),
-                loading  : BreadcrumbLoading,
-                delay    : 0
-            })
+            NcBreadcrumb,
+            NcActions,
+            NcActionButton,
+            DeleteOutlineIcon,
+            'nc-breadcrumbs'  : defineAsyncComponent(
+                {
+                    loader          : () => import(/* webpackChunkName: "NcBreadcrumbs" */ '@nc/NcBreadcrumbs'),
+                    loadingComponent: BreadcrumbLoading,
+                    delay           : 0
+                })
         },
 
         props: {

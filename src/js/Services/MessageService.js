@@ -8,11 +8,11 @@
  * created by Marius David Wieschollek.
  */
 
-import Vue from "vue";
 import LocalisationService from "@js/Services/LocalisationService";
 import ToastService from "@js/Services/ToastService";
-import {DialogSeverity, getDialogBuilder, getFilePickerBuilder} from "@nextcloud/dialogs";
-import UtilityService from "@js/Services/UtilityService";
+import {getDialogBuilder, getFilePickerBuilder} from "@nextcloud/dialogs";
+import {spawnDialog} from "@js/Helper/vue";
+import LoggingService from "@js/Services/LoggingService";
 
 export default new (class MessageService {
     /**
@@ -38,7 +38,7 @@ export default new (class MessageService {
 
             getDialogBuilder(title)
                 .setText(message)
-                .setSeverity(DialogSeverity.Warning)
+                .setSeverity('warning')
                 .addButton({
                                label   : LocalisationService.translate("Ok"),
                                callback: resolve,
@@ -62,7 +62,7 @@ export default new (class MessageService {
 
             getDialogBuilder(title)
                 .setText(message)
-                .setSeverity(DialogSeverity.Info)
+                .setSeverity('info')
                 .addButton({
                                label   : LocalisationService.translate("Ok"),
                                callback: resolve,
@@ -95,7 +95,7 @@ export default new (class MessageService {
 
             getDialogBuilder(title)
                 .setText(message)
-                .setSeverity(DialogSeverity.Warning)
+                .setSeverity('warning')
                 .addButton({
                                label   : LocalisationService.translate("Cancel"),
                                callback: () => {
@@ -168,17 +168,15 @@ export default new (class MessageService {
         let id = `passwords-form-${Math.round(Math.random() * 10)}`;
 
         return new Promise(async (resolve, reject) => {
-            let FormTemplate  = await import(/* webpackChunkName: "Form" */ "@vue/Components/Form.vue"),
-                FormComponent = Vue.extend(FormTemplate.default),
-                Form          = new FormComponent({propsData: {form, title, message, id, name, size}});
-
-            Form.$mount(UtilityService.popupContainer());
-            Form.$on('submit', function(data) {
-                resolve(data);
-            });
-            Form.$on('cancel', function() {
-                reject();
-            });
+            spawnDialog(import(/* webpackChunkName: "Form" */ "@vue/Components/Form.vue"), {form, title, message, id, name, size})
+                .then((data) => {
+                    if(!data || data?.action !== 'submit') {
+                        reject(data);
+                    } else {
+                        resolve(data.data);
+                    }
+                })
+                .catch((data) => {reject(data);});
         });
     }
 
@@ -265,29 +263,6 @@ export default new (class MessageService {
             $el.forEach((element) => {
                 element.setAttribute("placeholder", value);
             });
-        }
-    }
-
-    /**
-     *
-     * @param id
-     * @param form
-     * @private
-     */
-    _loadForm(id, form) {
-        let $el = document.getElementById(id);
-        if($el === null) {
-            setTimeout(() => {
-                this._loadForm(id, form);
-            }, 10);
-        } else {
-            form.$mount(`#${id}`);
-
-            let buttons = document.querySelectorAll(
-                ".oc-dialog-buttonrow.twobuttons button"
-            );
-            buttons[0].innerText = LocalisationService.translate("Cancel");
-            buttons[1].innerText = LocalisationService.translate("Ok");
         }
     }
 })();

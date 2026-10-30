@@ -9,7 +9,7 @@
   -->
 
 <template>
-    <nc-modal id="passwords-edit-dialog" :container="container" size="large" @drop.stop.prevent="dragDrop" v-on:close="closeWindow">
+    <nc-modal id="passwords-edit-dialog" size="large" @drop.stop.prevent="dragDrop" v-on:close="closeWindow">
         <div class="header">
             <translate tag="h1" :say="title"/>
             <favorite-field v-model="password.favorite"/>
@@ -19,14 +19,14 @@
                   id="password-edit-form"
                   v-on:keydown.enter.prevent="false"
                   v-on:submit.prevent="submitAction()"
-                  v-on:keydown.ctrl.83.prevent.stop="submitAction()"
+                  v-on:keydown.ctrl.s.prevent.stop="submitAction()"
                   ref="form">
                 <div class="password-form-fields">
                     <password-field v-model="password.password" :autofocus="true"/>
                     <text-field v-model="password.username" id="username" label="Username" icon="user" maxlength="64"/>
                     <text-field v-model="password.label" id="label" label="Name" icon="book" maxlength="64"/>
                     <url-field v-model="password.url" id="url" label="Website" icon="globe" maxlength="2048"/>
-                    <folder-field v-model="password.folder" v-on:folder="updateFolder"/>
+                    <folder-field v-model="password.folder" />
                     <tags-field v-model="password.tags"/>
                     <checkbox-field v-model="password.hidden"
                                     id="hidden"
@@ -46,7 +46,7 @@
             <div class="advanced-options">
                 <encryption-options :password="password"/>
             </div>
-            <nc-button class="password-form-favorite btn-save" type="primary" form="password-edit-form" nativeType="submit" :wide="true">
+            <nc-button class="password-form-favorite btn-save" variant="primary" form="password-edit-form" type="submit" :wide="true">
                 {{ t('Save') }}
             </nc-button>
         </div>
@@ -70,8 +70,8 @@
     import FolderField from '@vue/Dialog/CreatePassword/FolderField';
     import TagsField from '@vue/Dialog/CreatePassword/TagsField';
     import CheckboxField from '@vue/Dialog/CreatePassword/CheckboxField';
-    import NcModal from '@nc/NcModal.js';
-    import NcButton from '@nc/NcButton.js';
+    import NcModal from '@nc/NcModal';
+    import NcButton from '@nc/NcButton';
     import MessageService from "@js/Services/MessageService";
     import UtilityService from "@js/Services/UtilityService";
     import LoggingService from "@js/Services/LoggingService";
@@ -94,6 +94,8 @@
             NcModal,
             NcButton
         },
+
+        emits: ['close'],
 
         provide() {
             return {
@@ -121,10 +123,9 @@
         data() {
             let cseType     = SettingsService.get('user.encryption.cse') === 1 ? 'CSEv1r1':'none',
                 password    = Object.assign({cseType, notes: '', favorite: false, customFields: [], tags: [], hidden: false}, this.properties),
-                dragService = new CustomFieldsDragService(password),
-                container   = UtilityService.popupContainer(true);
+                dragService = new CustomFieldsDragService(password);
 
-            return {password, dragService, isFolderHidden: false, container};
+            return {password, dragService};
         },
 
         computed: {
@@ -133,6 +134,9 @@
             },
             showHidden() {
                 return this.properties && this.properties.hidden;
+            },
+            isFolderHidden() {
+                return this.password?.folder?.hidden === true;
             }
         },
 
@@ -172,16 +176,11 @@
             dragDrop($event) {
                 this.dragService.end($event);
             },
-            updateFolder($event) {
-                this.isFolderHidden = $event.hidden;
-            },
             closeWindow(fail = true) {
-                this.$destroy();
-                if(this.$el.parentNode) this.$el.parentNode.removeChild(this.$el);
-
                 if(fail && this._fail) {
                     this._fail();
                 }
+                this.$emit('close');
             }
         },
 

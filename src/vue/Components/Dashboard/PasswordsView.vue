@@ -25,11 +25,12 @@
 
 <script>
     import KeyVariantIcon from '@icon/KeyVariant';
-    import NcLoadingIcon from '@nc/NcLoadingIcon.js';
-    import NcEmptyContent from '@nc/NcEmptyContent.js';
+    import NcLoadingIcon from '@nc/NcLoadingIcon';
+    import NcEmptyContent from '@nc/NcEmptyContent';
     import PasswordItem from '@vc/Dashboard/PasswordItem';
     import PasswordSearch from "@vc/Dashboard/PasswordSearch.vue";
     import PasswordList from "@js/Helper/Dashboard/PasswordList";
+    import {markRaw} from "vue";
 
     export default {
         components: {PasswordSearch, PasswordItem, NcLoadingIcon, NcEmptyContent, KeyVariantIcon},
@@ -46,7 +47,7 @@
         mounted() {
             this.helper.init();
         },
-        destroyed() {
+        unmounted() {
             this.helper.stop();
         },
         computed: {

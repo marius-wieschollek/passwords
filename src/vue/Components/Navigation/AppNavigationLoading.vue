@@ -5,7 +5,7 @@
 </template>
 
 <script>
-    import NcLoadingIcon from '@nc/NcLoadingIcon.js';
+    import NcLoadingIcon from '@nc/NcLoadingIcon';
 
     export default {
         components: {NcLoadingIcon},
@@ -23,7 +23,7 @@
             }, 100);
         },
 
-        destroyed() {
+        unmounted() {
             if(this.timeout) {
                 clearTimeout(this.timeout);
             }

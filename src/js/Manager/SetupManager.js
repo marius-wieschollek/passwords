@@ -1,9 +1,8 @@
-import Vue from 'vue';
 import SettingsService from '@js/Services/SettingsService';
-import UtilityService from "@js/Services/UtilityService";
 import LoggingService from "@js/Services/LoggingService";
 import LocalisationService from "@js/Services/LocalisationService";
 import DeferredActivationService from "@js/Services/DeferredActivationService";
+import {spawnDialog} from "@js/Helper/vue";
 
 class SetupManager {
 
@@ -54,10 +53,7 @@ class SetupManager {
         return new Promise(async (resolve) => {
             await LocalisationService.loadSection('tutorial');
 
-            let SetupDialog = await import(/* webpackChunkName: "SetupWizard" */ '@vue/Dialog/SetupDialog.vue'),
-                SetupWizard = Vue.extend(SetupDialog.default);
-
-            new SetupWizard({propsData: {enableSlides, closable, redirect, _close: resolve}}).$mount(UtilityService.popupContainer());
+            spawnDialog(import(/* webpackChunkName: "SetupWizard" */ '@vue/Dialog/SetupDialog.vue'), {enableSlides, closable, redirect, _close: resolve});
         });
     }
 }

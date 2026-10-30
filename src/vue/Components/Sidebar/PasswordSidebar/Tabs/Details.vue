@@ -1,5 +1,5 @@
 <template>
-    <div slot="details" class="details passwords-password-info">
+    <div class="details passwords-password-info">
         <detail-field v-for="(field, index) in getCustomFields"
                       :key="index"
                       :label="field.label"
@@ -40,7 +40,7 @@
         </translate>
         <detail-field label="SHA-1" type="text" :value="hash" v-if="showDetails"/>
         <div class="password-details-options">
-            <nc-checkbox-radio-switch :checked.sync="showDetails">{{ t('PasswordDetailsAdvancedView') }}</nc-checkbox-radio-switch>
+            <nc-checkbox-radio-switch v-model="showDetails">{{ t('PasswordDetailsAdvancedView') }}</nc-checkbox-radio-switch>
         </div>
     </div>
 </template>
@@ -51,7 +51,7 @@
     import Translate from '@vc/Translate';
     import SettingsService from '@js/Services/SettingsService';
     import DetailField from '@vc/Sidebar/PasswordSidebar/Details/DetailField';
-    import NcCheckboxRadioSwitch from '@nc/NcCheckboxRadioSwitch.js';
+    import NcCheckboxRadioSwitch from '@nc/NcCheckboxRadioSwitch';
     import LocalisationService from "@js/Services/LocalisationService";
 
     export default {

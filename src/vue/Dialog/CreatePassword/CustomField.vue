@@ -16,14 +16,14 @@
         </div>
         <div class="area-options">
             <icon icon="trash" class="delete" @click="deleteField"/>
-            <password-controls v-model="visible" v-on:generate="generatedPassword" v-if="value.type === 'secret'"/>
+            <password-controls v-model="visible" v-on:generate="generatedPassword" v-if="modelValue.type === 'secret'"/>
         </div>
-        <text-custom-field :id="id" class="area-input" v-model="model" v-if="value.type === 'text'"/>
-        <email-custom-field :id="id" class="area-input" v-model="model" v-if="value.type === 'email'"/>
-        <secret-custom-field :id="id" class="area-input" v-model="model" :visible="visible" v-if="value.type === 'secret'"/>
-        <url-custom-field :id="id" class="area-input" v-model="model" v-if="value.type === 'url'"/>
-        <file-custom-field :id="id" class="area-input" v-model="model" v-if="value.type === 'file'"/>
-        <data-custom-field :id="id" class="area-input" v-model="model" v-if="value.type === 'data'"/>
+        <text-custom-field :id="id" class="area-input" v-model="model" v-if="modelValue.type === 'text'"/>
+        <email-custom-field :id="id" class="area-input" v-model="model" v-if="modelValue.type === 'email'"/>
+        <secret-custom-field :id="id" class="area-input" v-model="model" :visible="visible" v-if="modelValue.type === 'secret'"/>
+        <url-custom-field :id="id" class="area-input" v-model="model" v-if="modelValue.type === 'url'"/>
+        <file-custom-field :id="id" class="area-input" v-model="model" v-if="modelValue.type === 'file'"/>
+        <data-custom-field :id="id" class="area-input" v-model="model" v-if="modelValue.type === 'data'"/>
     </div>
 </template>
 
@@ -42,15 +42,16 @@
     import SettingsService from "@js/Services/SettingsService";
 
     export default {
-        components: {PasswordControls, FileCustomField, DataCustomField, UrlCustomField, SecretCustomField, EmailCustomField, TextCustomField, Icon, Translate},
         extends   : AbstractField,
+        components: {PasswordControls, FileCustomField, DataCustomField, UrlCustomField, SecretCustomField, EmailCustomField, TextCustomField, Icon, Translate},
+        emits: ['delete', 'update:modelValue'],
         inject    : ['dragService'],
         props     : {
-            value: Object
+            modelValue: Object
         },
         data() {
             return {
-                id     : `pw-custom-field-${this.value.type}-${Math.round(Math.random() * 10000)}`,
+                id     : `pw-custom-field-${this.modelValue.type}-${Math.round(Math.random() * 10000)}`,
                 visible: false,
                 hover  : false
             };
@@ -89,7 +90,7 @@
             generatedPassword(password) {
                 this.model.value = password;
                 this.visible = true;
-                this.$emit('input', this.model);
+                this.$emit('update:modelValue', this.model);
             },
             dragStart($event) {
                 this.hover = false;

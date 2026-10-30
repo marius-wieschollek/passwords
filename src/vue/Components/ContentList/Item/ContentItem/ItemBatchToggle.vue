@@ -10,7 +10,7 @@
 
 <template>
     <nc-checkbox-radio-switch
-        :checked.sync="isSelected"
+        v-model="isSelected"
         :loading="batchActionActive"
         :aria-label="t('BatchActionSelectToggleAriaLabel', {item: item.label})"
         data-pw-role="batch-toggle"
@@ -18,7 +18,7 @@
 </template>
 
 <script>
-    import NcCheckboxRadioSwitch from "@nextcloud/vue/components/NcCheckboxRadioSwitch";
+    import NcCheckboxRadioSwitch from "@nc/NcCheckboxRadioSwitch";
     import BatchActionManager from "@js/Manager/BatchActionManager";
 
     export default {
@@ -26,11 +26,13 @@
             NcCheckboxRadioSwitch
         },
 
+        emits: ['update:modelValue'],
+
         props: {
             item: {
                 type: Object
             },
-            value: {
+            modelValue: {
                 type: Boolean
             }
         },
@@ -59,7 +61,7 @@
                 if(this.batchActionSelected !== value) {
                     this.toggleSelection(value);
                 }
-                this.$emit('input', value);
+                this.$emit('update:modelValue', value);
             },
             batchActionSelected(value) {
                 if(this.isSelected !== value) {

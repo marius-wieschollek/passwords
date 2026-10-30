@@ -19,9 +19,9 @@
         :loading="loading"
         v-on:update:open="loadFolders">
         <template #icon>
-            <folder-icon :size="20" />
+            <folder-outline-icon :size="20" />
         </template>
-        <template>
+        <template #default>
             <app-navigation-item
                     v-for="folder in folders"
                     :name="folder.label"
@@ -33,7 +33,7 @@
                     data-pw-drop-type="folder"
             >
                 <template #icon>
-                    <folder-icon :size="20" :fill-color="folderIconColor(folder.id)"/>
+                    <folder-outline-icon :size="20"/>
                 </template>
             </app-navigation-item>
             <nc-loading-icon v-if="!hasLoaded"/>
@@ -43,14 +43,14 @@
 <script>
     import API from '@js/Helper/api';
     import AppNavigationItem from "@vc/Navigation/AppNavigationItem";
-    import NcLoadingIcon from "@nc/NcLoadingIcon.js";
-    import FolderIcon from "@icon/Folder";
+    import NcLoadingIcon from "@nc/NcLoadingIcon";
+    import FolderOutlineIcon from "@icon/FolderOutline";
     import Events from "@js/Classes/Events";
     import {subscribe} from "@nextcloud/event-bus";
     import UtilityService from "@js/Services/UtilityService";
 
     export default {
-        components: {AppNavigationItem, FolderIcon, NcLoadingIcon},
+        components: {AppNavigationItem, FolderOutlineIcon, NcLoadingIcon},
         data() {
             return {
                 open     : false,
@@ -110,13 +110,6 @@
                        this.loading = false;
                        this.hasLoaded = true;
                    });
-            },
-            folderIconColor(id) {
-                if(this.$route.params?.folder === id) {
-                    return 'var(--color-primary-element-text)';
-                }
-
-                return 'var(--color-primary)';
             }
         }
     };

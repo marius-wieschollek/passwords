@@ -5,7 +5,7 @@
             class="share-list-item"
     >
         <template #icon>
-            <nc-avatar disable-menu :size="32" :user="share.receiver.id" :display-name="share.receiver.name"/>
+            <nc-avatar :size="32" :user="share.receiver.id" :display-name="share.receiver.name" @click.prevent/>
         </template>
 
         <template #indicator>
@@ -13,7 +13,7 @@
         </template>
 
         <template #subname>
-            <nc-actions :menu-name="subMenuName" v-on:opem="submenuOpen = $event" menu-align="right" variant="tertiary-no-background" class="share-item-submenu">
+            <nc-actions :menu-name="subMenuName" v-on:open="submenuOpen = $event" menu-align="right" variant="tertiary-no-background" class="share-item-submenu" @click.prevent>
                 <template #icon>
                     <menu-up-icon :size="20" v-if="submenuOpen"/>
                     <menu-down-icon :size="20" v-else/>
@@ -101,13 +101,13 @@
     import Translate from '@vc/Translate';
     import SettingsService from "@js/Services/SettingsService";
     import LocalisationService from "@js/Services/LocalisationService";
-    import NcListItem from '@nc/NcListItem.js';
-    import NcAvatar from '@nc/NcAvatar.js';
-    import NcButton from '@nc/NcButton.js';
-    import NcActions from '@nc/NcActions.js';
-    import NcActionButton from '@nc/NcActionButton.js';
-    import NcPopover from '@nc/NcPopover.js';
-    import NcDateTime from '@nc/NcDateTime.js';
+    import NcListItem from '@nc/NcListItem';
+    import NcAvatar from '@nc/NcAvatar';
+    import NcButton from '@nc/NcButton';
+    import NcActions from '@nc/NcActions';
+    import NcActionButton from '@nc/NcActionButton';
+    import NcPopover from '@nc/NcPopover';
+    import NcDateTime from '@nc/NcDateTime';
     import EyeIcon from "@icon/Eye.vue";
     import PencilIcon from "@icon/Pencil.vue";
     import DotsHorizontalIcon from "@icon/DotsHorizontal.vue";
@@ -137,6 +137,8 @@
             DotsHorizontalIcon,
             TrashCanOutlineIcon
         },
+
+        emits: ['edit', 'delete'],
 
         props: {
             password: Object,

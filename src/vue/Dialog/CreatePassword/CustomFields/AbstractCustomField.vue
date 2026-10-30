@@ -20,15 +20,16 @@
 
     export default {
         components: {CustomFieldType},
+        emits: ['update:modelValue'],
         props     : {
-            value: Object,
+            modelValue: Object,
             id   : String
         },
 
         data() {
             return {
-                data: this.value.value,
-                type: this.value.type
+                data: this.modelValue.value,
+                type: this.modelValue.type
             };
         },
 
@@ -41,7 +42,7 @@
             },
             inputAttributes() {
                 return {
-                    maxlength: 368 - this.value.label.length
+                    maxlength: 368 - this.modelValue.label.length
                 };
             },
             inputEvents() {
@@ -51,8 +52,8 @@
 
         methods: {
             emitUpdate() {
-                this.$emit('input', {
-                    label: this.value.label,
+                this.$emit('update:modelValue', {
+                    label: this.modelValue.label,
                     type : this.type,
                     value: this.data
                 });
@@ -60,7 +61,7 @@
         },
 
         watch: {
-            value: {
+            modelValue: {
                 deep: true,
                 handler(value) {
                     this.data = value.value;
@@ -68,12 +69,12 @@
                 }
             },
             data(value) {
-                if(this.value.value !== value) {
+                if(this.modelValue.value !== value) {
                     this.emitUpdate();
                 }
             },
             type(value) {
-                if(this.value.type !== value) {
+                if(this.modelValue.type !== value) {
                     this.emitUpdate();
                 }
             }

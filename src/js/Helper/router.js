@@ -1,5 +1,4 @@
-import Vue from 'vue';
-import Router from 'vue-router';
+import {createRouter, createWebHashHistory} from 'vue-router';
 import SectionTags from '@vue/Section/Tags';
 import SectionRecent from '@vue/Section/Recent';
 import SectionFolders from '@vue/Section/Folders';
@@ -105,9 +104,9 @@ const SectionApps = async () => {
     }
 };
 
-Vue.use(Router);
-let router = new Router(
+const router = createRouter(
     {
+        history: createWebHashHistory(),
         routes: [
             {name: 'Folders', path: '/folders/:folder?', components: {main: SectionFolders}},
             {name: 'Tags', path: '/tags/:tag?', components: {main: SectionTags}},
@@ -126,4 +125,19 @@ let router = new Router(
     }
 );
 
+function getRouteParameter(name) {
+    let params = router.currentRoute?.value?.params || {};
+
+    if(!params.hasOwnProperty(name) || params[name] === '' || params[name] === undefined) {
+        return null;
+    }
+
+    return params[name];
+}
+
 export default router;
+
+export {
+    router,
+    getRouteParameter
+}

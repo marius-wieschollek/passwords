@@ -1,16 +1,22 @@
 <template>
     <dialog-window id="passwords-revision-details">
-        <span slot="title">{{ revision.label }}</span>
-        <div slot="content" class="details">
-            <detail-field v-for="(field, index) in getFields"
-                          :key="index"
-                          :label="field.label"
-                          :type="field.type"
-                          :value="field.value"/>
-        </div>
-        <div slot="controls" class="buttons" v-if="canRestore">
-            <translate tag="button" type="submit" say="Restore" @click="restoreAction()"/>
-        </div>
+        <template #title>
+            <span>{{ revision.label }}</span>
+        </template>
+        <template #content>
+            <div class="details">
+                <detail-field v-for="(field, index) in getFields"
+                              :key="index"
+                              :label="field.label"
+                              :type="field.type"
+                              :value="field.value"/>
+            </div>
+        </template>
+        <template #controls>
+            <div class="buttons" v-if="canRestore">
+                <translate tag="button" type="submit" say="Restore" @click="restoreAction()"/>
+            </div>
+        </template>
     </dialog-window>
 </template>
 

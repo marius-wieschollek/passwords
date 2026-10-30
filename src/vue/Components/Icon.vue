@@ -9,7 +9,7 @@
   -->
 
 <template>
-    <i :class="getIcon" v-on="$listeners" :title="getTitle" aria-hidden="true"></i>
+    <i :class="getIcon" :title="getTitle" aria-hidden="true"></i>
 </template>
 
 <script>

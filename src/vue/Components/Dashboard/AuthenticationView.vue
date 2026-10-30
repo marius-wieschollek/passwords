@@ -14,12 +14,12 @@
             <p>{{ t(error) }}</p>
         </nc-note-card>
         <nc-password-field
-                :value.sync="password"
+                v-model:modelValue="password"
                 :minlength="12"
                 :disabled="loggingIn"
                 :placeholder="t('Password')"
         />
-        <nc-button alignment="center-reverse" type="primary" nativeType="submit" :disabled="loggingIn || !ready" wide>
+        <nc-button alignment="center-reverse" variant="primary" type="submit" :disabled="loggingIn || !ready" wide>
             <template #icon>
                 <arrow-right :size="20" v-if="!loggingIn"/>
                 <nc-loading-icon :size="20" v-else/>
@@ -30,20 +30,21 @@
 </template>
 
 <script>
-    import NcButton from '@nc/NcButton.js';
     import ArrowRight from '@icon/ArrowRight';
-    import NcNoteCard from '@nc/NcNoteCard.js';
-    import NcLoadingIcon from '@nc/NcLoadingIcon.js';
-    import NcPasswordField from '@nc/NcPasswordField.js';
+    import NcButton from '@nc/NcButton';
+    import NcNoteCard from '@nc/NcNoteCard';
+    import NcLoadingIcon from '@nc/NcLoadingIcon';
+    import NcPasswordField from '@nc/NcPasswordField';
     import WebAuthnDisableAction from '@js/Actions/WebAuthn/WebAuthnDisableAction';
     import WebAuthnAuthorizeAction from '@js/Actions/WebAuthn/WebAuthnAuthorizeAction';
-    import Dashboard from "@js/Init/Dashboard";
+    import {markRaw} from "vue";
 
     export default {
         components: {NcLoadingIcon, NcButton, NcPasswordField, ArrowRight, NcNoteCard},
+        emits: ['authorized'],
         inject    : ['api'],
         data() {
-            let webAuthnAction = new WebAuthnAuthorizeAction();
+            let webAuthnAction = markRaw(new WebAuthnAuthorizeAction());
             return {
                 password : '',
                 salts    : [],

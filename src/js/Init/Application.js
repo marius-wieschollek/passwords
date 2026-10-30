@@ -1,4 +1,3 @@
-import Vue from 'vue';
 import App from '@vue/App';
 import {loadState} from '@nextcloud/initial-state';
 import router from '@js/Helper/router';
@@ -11,9 +10,9 @@ import KeepAliveManager from '@js/Manager/KeepAliveManager';
 import SetupManager from "@js/Manager/SetupManager";
 import MessageService from "@js/Services/MessageService";
 import LoggingService from "@js/Services/LoggingService";
-import LocalisationService from "@js/Services/LocalisationService";
 import UtilityService from "@js/Services/UtilityService";
 import ClientService from "@js/Services/ClientService";
+import {closeAllDialogs, createApp} from "@js/Helper/vue";
 
 class Application {
 
@@ -185,30 +184,24 @@ class Application {
     _initVue() {
         let section = SettingsService.get('client.ui.section.default');
 
-        router.addRoute({name: 'All', path: section === 'all' ? '/':'/all', param: [], components: {main: SectionAll}});
-        router.addRoute({path: '*', redirect: {name: section.capitalize()}});
+        router.addRoute({name: 'All', path: section === 'all' ? '/':'/all', components: {main: SectionAll}});
+        router.addRoute({path: '/:pathMatch(.*)*', redirect: {name: section.capitalize()}});
 
-        router.beforeEach((to, from, next) => {
+        router.beforeEach((to, from) => {
+            if(this.isAuthorized) closeAllDialogs();
             if(!this.isAuthorized && to.name !== 'Authorize' && to.name !== 'Help') {
                 let target = {name: to.name, path: to.path, hash: to.hash, params: to.params};
                 target = btoa(JSON.stringify(target));
-                next({name: 'Authorize', params: {target}});
+                return {name: 'Authorize', params: {target}};
             }
-            next();
             if(to.name !== from.name) {
                 this.sidebar = null;
             }
+            return true;
         });
 
-        Vue.mixin(
-            {
-                methods: {
-                    t: (t, v) => { return LocalisationService.translate(t, v); }
-                }
-            }
-        );
 
-        this._app = new Vue(App);
+        this._app = createApp(App).use(router).mount('#content');
     }
 }
 

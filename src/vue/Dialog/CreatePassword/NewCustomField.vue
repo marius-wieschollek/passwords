@@ -24,8 +24,9 @@
     import CustomFieldType from '@vue/Dialog/CreatePassword/CustomFields/CustomFieldType';
 
     export default {
-        components: {CustomFieldType, Translate},
         extends   : AbstractField,
+        components: {CustomFieldType, Translate},
+        emits: ['create'],
         data() {
             return {
                 label: '',

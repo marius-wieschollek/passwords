@@ -9,7 +9,7 @@
   -->
 
 <template>
-    <nc-app-navigation>
+    <nc-app-navigation :ariaLabel="t('Passwords')">
         <template #search>
             <app-navigation-search/>
         </template>
@@ -22,7 +22,7 @@
             <app-navigation-item-folders/>
             <app-navigation-item :name="t('Recent')" :to="{ name: 'Recent'}">
                 <template #icon>
-                    <clock-icon :size="20"/>
+                    <history-icon :size="20"/>
                 </template>
             </app-navigation-item>
             <app-navigation-item-favorites/>
@@ -43,7 +43,7 @@
     </nc-app-navigation>
 </template>
 <script>
-    import NcAppNavigation from '@nc/NcAppNavigation.js';
+    import NcAppNavigation from '@nc/NcAppNavigation';
     import AppNavigationItem from '@vc/Navigation/AppNavigationItem';
     import AppNavigationItemFavorites from '@vc/Navigation/AppNavigationItemFavorites';
     import AppNavigationItemFolders from '@vc/Navigation/AppNavigationItemFolders';
@@ -53,7 +53,7 @@
     import AppNavigationMore from '@vc/Navigation/AppNavigationMore';
     import AppNavigationSearch from '@vc/Navigation/AppNavigationSearch.vue';
     import SessionTimeout from '@vc/SessionTimeout';
-    import ClockIcon from '@icon/Clock';
+    import HistoryIcon from '@icon/History';
     import EarthIcon from '@icon/Earth';
     import MagnifyIcon from '@icon/Magnify';
 
@@ -68,7 +68,7 @@
             AppNavigationItemShared,
             AppNavigationItemTags,
             AppNavigationMore,
-            ClockIcon,
+            HistoryIcon,
             EarthIcon,
             MagnifyIcon,
             NcAppNavigation

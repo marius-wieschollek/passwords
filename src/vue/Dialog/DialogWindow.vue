@@ -17,7 +17,7 @@
                 </slot>
                 <div class="window-controls">
                     <slot name="window-controls"/>
-                    <icon icon="close" class="close" title="Close" @click="closeWindow()"/>
+                    <icon icon="close" class="close" title="Close" @click="$emit('close')"/>
                 </div>
             </div>
             <div class="content">
@@ -37,6 +37,7 @@
 
     export default {
         components: {Translate, Icon},
+        emits: ['close'],
         props: {
             title: {
                 type: String,
@@ -56,17 +57,9 @@
             document.getElementById('content-vue').style.zIndex = '2001';
         },
 
-        destroyed() {
+        unmounted() {
             document.getElementById('content-vue').style.zIndex = 'auto';
         },
-
-        methods: {
-            closeWindow() {
-                this.$emit('close');
-                this.$destroy();
-                this.$el.parentNode.removeChild(this.$el);
-            }
-        }
     };
 </script>
 

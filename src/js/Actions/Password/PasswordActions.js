@@ -16,7 +16,7 @@ import ToastService from "@js/Services/ToastService";
 import UtilityService from "@js/Services/UtilityService";
 import LocalisationService from "@js/Services/LocalisationService";
 import LoggingService from "@js/Services/LoggingService";
-import {spawnDialog} from "@nextcloud/vue/functions/dialog";
+import {spawnDialog} from "@js/Helper/vue";
 
 export default class PasswordActions {
     #password;
@@ -80,12 +80,9 @@ export default class PasswordActions {
     }
 
     async qrcode() {
-        const PasswordQrCode = await import(/* webpackChunkName: "QrCode" */ '@vue/Dialog/QrCode.vue');
-
         spawnDialog(
-            PasswordQrCode.default,
-            {password: this.#password},
-            {container: UtilityService.popupContainer()}
+            import(/* webpackChunkName: "QrCode" */ '@vue/Dialog/QrCode.vue'),
+            {password: this.#password}
         );
     }
 
@@ -94,12 +91,9 @@ export default class PasswordActions {
     }
 
     async openChangePasswordPage() {
-        const ChangePasswordPage = await import(/* webpackChunkName: "ChangePasswordPage" */ '@vue/Dialog/ChangePasswordPage.vue');
-
         spawnDialog(
-            ChangePasswordPage.default,
-            {password: this.#password},
-            {container: UtilityService.popupContainer()}
+            import(/* webpackChunkName: "ChangePasswordPage" */ '@vue/Dialog/ChangePasswordPage.vue'),
+            {password: this.#password}
         );
     }
 

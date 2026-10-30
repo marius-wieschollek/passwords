@@ -19,9 +19,9 @@
         data-pw-drop-type="favorite"
         v-on:update:open="loadFavorites">
         <template #icon>
-            <star-icon :size="20" />
+            <star-outline-icon :size="20" />
         </template>
-        <template>
+        <template #default>
             <app-navigation-item
                     v-for="folder in folders"
                     :key="folder.id"
@@ -33,7 +33,7 @@
                     data-pw-drop-type="folder"
             >
                 <template #icon>
-                    <folder-icon :size="20" :fill-color="folderIconColor(folder.id)"/>
+                    <folder-outline-icon :size="20" :fill-color="folderIconColor(folder.id)"/>
                 </template>
             </app-navigation-item>
             <app-navigation-item
@@ -56,9 +56,9 @@
 </template>
 <script>
     import AppNavigationItem from "@vc/Navigation/AppNavigationItem";
-    import NcLoadingIcon from "@nc/NcLoadingIcon.js";
-    import FolderIcon from "@icon/Folder";
-    import StarIcon from "@icon/Star";
+    import NcLoadingIcon from "@nc/NcLoadingIcon";
+    import FolderOutlineIcon from "@icon/FolderOutline";
+    import StarOutlineIcon from "@icon/StarOutline";
     import TagIcon from "@icon/Tag";
     import Events from "@js/Classes/Events";
     import API from "@js/Helper/api";
@@ -67,7 +67,7 @@
 
     export default {
         name      : 'app-navigation-item-favorites',
-        components: {AppNavigationItem, NcLoadingIcon, TagIcon, FolderIcon, StarIcon},
+        components: {AppNavigationItem, NcLoadingIcon, TagIcon, FolderOutlineIcon, StarOutlineIcon},
         data() {
             return {
                 open         : false,

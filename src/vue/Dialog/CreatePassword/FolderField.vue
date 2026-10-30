@@ -11,7 +11,7 @@
 <template>
     <div class="password-form-field-wrapper password-form-folder-wrapper">
         <translate tag="label" for="password-folder" say="Folder" icon="folder" class="area-label"/>
-        <input id="password-folder" type="button" class="area-input" :value="valueLabel" @click="chooseFolder">
+        <input id="password-folder" type="button" class="area-input" :value="label" @click="chooseFolder">
     </div>
 </template>
 
@@ -23,36 +23,41 @@
     import LoggingService from "@js/Services/LoggingService";
 
     export default {
-        components: {Translate},
         extends   : AbstractField,
+        components: {Translate},
+        emits     : ['update:modelValue'],
         props     : {
-            value: [String, Object]
-        },
-        data() {
-            let isObjectValue = typeof this.value !== 'string';
-
-            return {
-                isObjectValue,
-                valueLabel: isObjectValue ? this.value.label:this.value
-            };
+            modelValue: [String, Object]
         },
         mounted() {
             this.getFolderName().catch(LoggingService.catch);
         },
-        methods: {
-            async getFolderName() {
-                if(this.isObjectValue) return;
-                let folder = await API.showFolder(this.value);
+        computed: {
+            label() {
+                return this.modelValue?.label || '…';
+            },
+            folderId() {
+                if(this.modelValue?.id) return this.modelValue.id;
 
-                this.valueLabel = folder.label;
-                this.$emit('folder', folder);
+                return this.modelValue || '00000000-0000-0000-0000-000000000000';
+            }
+        },
+        methods : {
+            async getFolderName() {
+                if(this.modelValue?.id) return;
+                try {
+                    this.model = await API.showFolder(this.folderId);
+                } catch(e) {
+                    LoggingService.error(e);
+                    API.showFolder('00000000-0000-0000-0000-000000000000')
+                       .then((f) => {this.model = f;})
+                       .catch(LoggingService.catch);
+                }
             },
             async chooseFolder() {
-                let result = await FolderManager.selectFolder(this.model);
+                let result = await FolderManager.selectFolder(this.folderId);
                 if(result) {
-                    this.model = this.isObjectValue ? result:result.id;
-                    this.valueLabel = result.label;
-                    this.$emit('folder', result);
+                    this.model = result;
                 }
             }
         }

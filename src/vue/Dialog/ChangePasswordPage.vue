@@ -9,20 +9,20 @@
   -->
 
 <template>
-    <nc-modal :container="container" size="small" :name="t('PasswordActionChangePwPage')" v-on:close="close">
+    <nc-modal :container="container" size="small" :name="t('PasswordActionChangePwPage')" @close="$emit('close')">
         <div class="password-change-dialog">
             <nc-loading-icon :size="64" v-if="loading"/>
             <div v-else-if="passwordPageUrl">
                 <translate say="ChangePasswordPageText" :variables="password"/>
                 <pre>{{ passwordPageUrl }}</pre>
-                <nc-button :href="passwordPageUrl" target="_blank" type="primary" wide>
+                <nc-button :href="passwordPageUrl" target="_blank" variant="primary" wide>
                     {{ t('ChangePasswordPageLink') }}
                 </nc-button>
             </div>
             <div v-else>
                 <translate say="ChangePasswordPageFallback" :variables="password"/>
                 <br><br>
-                <nc-button :href="password.url" target="_blank" type="primary" wide>
+                <nc-button :href="password.url" target="_blank" variant="primary" wide>
                     {{ t('Open {label}', {label: password.host}) }}
                 </nc-button>
             </div>
@@ -33,10 +33,9 @@
 <script>
     import API from "@js/Helper/api";
     import Translate from '@vc/Translate';
-    import NcModal from '@nc/NcModal.js';
-    import NcButton from '@nc/NcButton.js';
-    import NcLoadingIcon from '@nc/NcLoadingIcon.js';
-    import UtilityService from "@js/Services/UtilityService";
+    import NcModal from '@nc/NcModal';
+    import NcButton from '@nc/NcButton';
+    import NcLoadingIcon from '@nc/NcLoadingIcon';
 
     export default {
         components: {
@@ -46,17 +45,22 @@
             NcLoadingIcon
         },
 
+        emits: ['close'],
+
         props: {
             password: {
                 type: Object
+            },
+            container: {
+                type: Object,
+                default: null
             }
         },
 
         data() {
             return {
                 loading        : true,
-                passwordPageUrl: null,
-                container      : UtilityService.popupContainer(true)
+                passwordPageUrl: null
             };
         },
 
@@ -77,10 +81,6 @@
                    .finally(() => {
                        this.loading = false;
                    });
-            },
-            close() {
-                this.$destroy();
-                if(this.$el.parentNode) this.$el.parentNode.removeChild(this.$el);
             }
         },
 

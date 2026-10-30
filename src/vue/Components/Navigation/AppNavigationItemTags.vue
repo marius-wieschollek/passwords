@@ -11,9 +11,9 @@
 <template>
     <app-navigation-item ref="navigation-item" :name="t('Tags')" :to="{ name: 'Tags'}" :allowCollapse="true" :exact="requiresExact" :open="open" :loading="loading" v-on:update:open="loadTags">
         <template #icon>
-            <tag-icon :size="20"/>
+            <tag-multiple-outline-icon :size="20"/>
         </template>
-        <template>
+        <template #default>
             <app-navigation-item
                     v-for="tag in tags"
                     :key="tag.id"
@@ -35,14 +35,15 @@
 <script>
     import API from '@js/Helper/api';
     import AppNavigationItem from "@vc/Navigation/AppNavigationItem";
-    import NcLoadingIcon from "@nc/NcLoadingIcon.js";
+    import NcLoadingIcon from "@nc/NcLoadingIcon";
+    import TagMultipleOutlineIcon from "@icon/TagMultipleOutline";
     import TagIcon from "@icon/Tag";
     import Events from "@js/Classes/Events";
     import {subscribe} from "@nextcloud/event-bus";
     import UtilityService from "@js/Services/UtilityService";
 
     export default {
-        components: {AppNavigationItem, TagIcon, NcLoadingIcon},
+        components: {AppNavigationItem, TagIcon, TagMultipleOutlineIcon, NcLoadingIcon},
         data() {
             return {
                 open     : false,

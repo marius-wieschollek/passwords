@@ -10,7 +10,7 @@
 
 import {loadState} from "@nextcloud/initial-state";
 import UtilityService from "@js/Services/UtilityService";
-import LocalisationService from "@js/Services/LocalisationService";
+import LoggingService from "@js/Services/LoggingService";
 
 export default new class Dashboard {
 
@@ -45,21 +45,18 @@ export default new class Dashboard {
             await this._initSettings();
             await this._initVue(api, el);
         } catch(e) {
+            LoggingService.error(e);
             el.innerText = e.message;
+        } finally {
+            el.classList.remove('loading');
         }
     }
 
     async _initVue(api, el) {
-        this._dependencies.vue.mixin(
-            {
-                methods: {
-                    t: (t, v) => { return LocalisationService.translate(t, v); }
-                }
-            }
-        );
-
-        const View = this._dependencies.vue.extend(this._dependencies.dashboardWidget);
-        this._app = new View({propsData: {api}}).$mount(el);
+        this._app = this._dependencies.createVueApp(
+            this._dependencies.dashboardWidget,
+            {api}
+        ).mount(el);
     }
 
     async _initApi() {

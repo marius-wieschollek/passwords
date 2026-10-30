@@ -29,7 +29,7 @@
                     <community-resources/>
                 </div>
             </article>
-            <nc-button class="handbook-exit" type="primary" :to="{path: '/'}" v-if="!isAuthorized">
+            <nc-button class="handbook-exit" variant="primary" :to="{path: '/'}" v-if="!isAuthorized">
                 <template #icon>
                     <arrow-left :size="20"/>
                 </template>
@@ -50,6 +50,8 @@
     import CommunityResources from "@vc/Handbook/CommunityResources.vue";
     import UtilityService from "@js/Services/UtilityService";
     import LocalisationService from "@js/Services/LocalisationService";
+    import {defineAsyncComponent} from "vue";
+    import {getRouteParameter} from "@js/Helper/router";
 
     // noinspection JSUnusedGlobalSymbols
     export default {
@@ -59,8 +61,8 @@
             Gallery,
             Translate,
             Breadcrumb,
-            'arrow-left': () => import(/* webpackChunkName: "ArrowLeftIcon" */ '@icon/ArrowLeft'),
-            'nc-button' : () => import(/* webpackChunkName: "NcButton" */ '@nc/NcButton.js')
+            'arrow-left': defineAsyncComponent(() => import(/* webpackChunkName: "ArrowLeftIcon" */ '@icon/ArrowLeft')),
+            'nc-button' : defineAsyncComponent(() => import(/* webpackChunkName: "NcButton" */ '@nc/NcButton'))
         },
 
         data() {
@@ -90,7 +92,7 @@
             }
         },
 
-        beforeDestroy() {
+        beforeUnmount() {
             document.getElementById('app-content-vue')
                     .removeEventListener('scroll', this.setActiveSection);
         },
@@ -100,13 +102,16 @@
         },
 
         computed: {
+            routePage() {
+                return getRouteParameter('page');
+            },
             getBreadcrumbIcons() {
                 let items = [
                     {path: {name: 'Help'}, label: LocalisationService.translate('Handbook')}
                 ];
 
-                if(this.$route.params.page === undefined) return items;
-                let path    = this.$route.params.page.split('/'),
+                if(this.routePage === null) return items;
+                let path    = this.routePage.split('/'),
                     current = [];
 
                 for(let i = 0; i < path.length; i++) {
@@ -122,14 +127,14 @@
                 return items;
             },
             getPageTitle() {
-                if(this.$route.params.page === undefined) return 'Handbook';
+                if(this.routePage === null) return 'Handbook';
                 let path  = this.page,
                     title = path.substr(path.lastIndexOf('/') + 1);
 
                 return title.replace(/-{1}/g, ' ');
             },
             showNavigation() {
-                return this.$route.params.page !== undefined && this.navigation.length > 0;
+                return this.routePage !== null && this.navigation.length > 0;
             },
             isAuthorized() {
                 return Application.isAuthorized;
@@ -138,10 +143,10 @@
 
         methods: {
             refreshView() {
-                if(this.$route.params.page === undefined) {
+                if(this.routePage === null) {
                     this.showPage('Index');
-                } else if(this.$route.params.page !== this.page) {
-                    this.showPage(this.$route.params.page);
+                } else if(this.routePage !== this.page) {
+                    this.showPage(this.routePage);
                 } else {
                     this.jumpToAnchor();
                 }

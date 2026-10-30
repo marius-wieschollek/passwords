@@ -20,7 +20,7 @@
 </template>
 
 <script>
-    import NcSelectUsers from '@nc/NcSelectUsers.js';
+    import NcSelectUsers from '@nc/NcSelectUsers';
     import API from "@js/Helper/api";
     import LocalisationService from "@js/Services/LocalisationService";
     import UtilityService from "@js/Services/UtilityService";
@@ -29,8 +29,9 @@
         components: {
             NcSelectUsers
         },
+        emits: ['update:modelValue'],
         props     : {
-            value: {
+            modelValue: {
                 type   : Array,
                 default: () => {
                     return [];
@@ -39,7 +40,7 @@
         },
         data() {
             return {
-                selectedUsers : UtilityService.arrayValues(this.value),
+                selectedUsers : UtilityService.arrayValues(this.modelValue),
                 availableUsers: []
             };
         },
@@ -69,13 +70,13 @@
                 this.availableUsers = users;
             },
             modelMatchesSelection() {
-                if(this.value.length !== this.selectedUsers.length) {
+                if(this.modelValue.length !== this.selectedUsers.length) {
                     return false;
                 }
 
 
-                for(let i = 0; i < this.value.length; i++) {
-                    if(!this.selectedUsers[i] || this.selectedUsers[i].id !== this.value[i].id) {
+                for(let i = 0; i < this.modelValue.length; i++) {
+                    if(!this.selectedUsers[i] || this.selectedUsers[i].id !== this.modelValue[i].id) {
                         return false;
                     }
                 }
@@ -85,7 +86,7 @@
         },
 
         watch: {
-            value(value) {
+            modelValue(value) {
                 if(!this.modelMatchesSelection()) {
                     this.selectedUsers = UtilityService.arrayValues(value);
                     this.fetchShareSuggestions('');
@@ -93,7 +94,7 @@
             },
             selectedUsers(selectedUsers) {
                 if(!this.modelMatchesSelection()) {
-                    this.$emit('input', selectedUsers);
+                    this.$emit('update:modelValue', selectedUsers);
                 }
             }
         }

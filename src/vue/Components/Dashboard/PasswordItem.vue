@@ -28,7 +28,7 @@
 </template>
 
 <script>
-    import NcListItem from '@nc/NcListItem.js';
+    import NcListItem from '@nc/NcListItem';
     import ShieldHalfFullIcon from "@icon/ShieldHalfFull";
     import SettingsService from "@js/Services/SettingsService";
     import Favicon from "@vc/Favicon";

@@ -4,7 +4,9 @@
                say="You will be logged out in {time} seconds"
                :variables="{time}"
                v-if="showTimer">
-        <timer-sand-icon slot="icon"/>
+        <template #icon>
+            <timer-sand-icon/>
+        </template>
     </translate>
 </template>
 <script>

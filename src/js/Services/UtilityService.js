@@ -315,20 +315,6 @@ export default new class UtilityService {
 
     /**
      *
-     * @returns {(HTMLDivElement|String)}
-     */
-    popupContainer(selector = false) {
-        let container = document.getElementById('app-popup'),
-            div       = document.createElement('div');
-
-        this.popupCounter++;
-        div.id = `passwords-popup-${this.popupCounter}${Math.round(Math.random() * 10)}`;
-        container.appendChild(div);
-        return selector ? `#app-popup div#${div.id}` : div;
-    }
-
-    /**
-     *
      * @param {String} hexColor
      * @returns {number}
      */

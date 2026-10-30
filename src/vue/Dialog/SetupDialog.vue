@@ -53,6 +53,8 @@
     export default {
         components: {UserSettings, Integrations, Encryption, Translate, GetHelp, Start, AdminSettings},
 
+        emits: ['close'],
+
         props: {
             enableSlides: {
                 type: Array,
@@ -176,8 +178,7 @@
             },
             closeWizard() {
                 SettingsService.set('client.setup.initialized', true);
-                this.$destroy();
-                this.$el.parentNode.removeChild(this.$el);
+                this.$emit('close');
                 if(this.redirect || !this.isDefaultRoute) router.push(this.route);
                 if(this._close) { this._close(); }
             },

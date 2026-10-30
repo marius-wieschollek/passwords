@@ -26,8 +26,9 @@
 
     export default {
         components: {Translate},
+        emits: ['update:modelValue'],
         props     : {
-            value: String,
+            modelValue: String,
             empty: {
                 type   : Boolean,
                 default: false
@@ -36,18 +37,18 @@
 
         data() {
             return {
-                model   : this.value,
+                model   : this.modelValue,
                 showData: SettingsService.get('client.ui.custom.fields.show.hidden', false)
             };
         },
 
         watch: {
-            value(value) {
+            modelValue(value) {
                 this.model = value;
             },
             model(value) {
-                if(this.value !== value) {
-                    this.$emit('input', value);
+                if(this.modelValue !== value) {
+                    this.$emit('update:modelValue', value);
                 }
             }
         }

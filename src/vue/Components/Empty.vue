@@ -1,12 +1,16 @@
 <template>
     <div class="empty-section">
         <nc-empty-content :name="t('There is nothing here')" :description="t(text)">
-            <key-variant-icon slot="icon" fill-color="var(--color-primary-text)" :size="64"/>
-            <div v-if="showSearchLink" slot="action">
-                <nc-button :to="searchRoute" id="global-search-link">
-                    {{ t('Search everywhere for "{query}"', {query: search.query}) }}
-                </nc-button>
-            </div>
+            <template #icon>
+                <key-variant-icon fill-color="var(--color-primary-text)" :size="64"/>
+            </template>
+            <template #action>
+                <div v-if="showSearchLink">
+                    <nc-button :to="searchRoute" id="global-search-link">
+                        {{ t('Search everywhere for "{query}"', {query: search.query}) }}
+                    </nc-button>
+                </div>
+            </template>
         </nc-empty-content>
     </div>
 </template>
@@ -14,9 +18,9 @@
 <script>
     import API from '@js/Helper/api';
     import SearchManager from '@js/Manager/SearchManager';
-    import NcButton from '@nc/NcButton.js';
+    import NcButton from '@nc/NcButton';
     import KeyVariantIcon from '@icon/KeyVariant';
-    import NcEmptyContent from '@nc/NcEmptyContent.js';
+    import NcEmptyContent from '@nc/NcEmptyContent';
 
     export default {
         components: {

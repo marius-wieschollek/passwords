@@ -11,7 +11,7 @@
 <template>
     <div class="password-form-field-wrapper password-form-tags-wrapper">
         <translate tag="label" for="password-tags" say="Tags" icon="tags" class="area-label"/>
-        <tags id="password-tags" class="area-input" :value="value" v-on:input="$emit('input', $event)" :no-wrap="true" />
+        <tags id="password-tags" class="area-input" v-bind:modelValue="modelValue" v-on:update:modelValue="update" :no-wrap="true" />
     </div>
 </template>
 
@@ -21,12 +21,18 @@
 
     export default {
         components: {Translate, Tags},
+        emits: ['update:modelValue'],
         props     : {
-            value: {
+            modelValue: {
                 type   : [Array, Object],
                 default: () => {
                     return [];
                 }
+            }
+        },
+        methods: {
+            update (modelValue) {
+                this.$emit('update:modelValue', modelValue);
             }
         }
     };

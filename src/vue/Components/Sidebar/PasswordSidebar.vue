@@ -22,50 +22,76 @@
     >
         <template #secondary-actions>
             <nc-action-button close-after-click @click="actions.edit()" class="passwords-password-edit" v-if="isEditable">
-                <pencil-icon slot="icon" :size="20"/>
+                <template #icon>
+                    <pencil-icon :size="20"/>
+                </template>
                 {{ t('Edit password') }}
             </nc-action-button>
             <nc-action-button close-after-click @click="actions.clone()" class="passwords-password-clone">
-                <content-copy-icon slot="icon" :size="20"/>
+                <template #icon>
+                    <content-copy-icon :size="20"/>
+                </template>
                 {{ t('Edit as new') }}
             </nc-action-button>
             <nc-action-button close-after-click @click="actions.move()" class="passwords-password-move">
-                <folder-move-icon slot="icon" :size="20"/>
+                <template #icon>
+                    <folder-move-icon :size="20"/>
+                </template>
                 {{ t('Move') }}
             </nc-action-button>
             <nc-action-button close-after-click @click="actions.openChangePasswordPage()" class="passwords-password-change-page">
-                <lock-reset-icon slot="icon" :size="20"/>
+                <template #icon>
+                    <lock-reset-icon :size="20"/>
+                </template>
                 {{ t('PasswordActionChangePwPage') }}
             </nc-action-button>
             <nc-action-button close-after-click @click="actions.qrcode()" class="passwords-password-qrcode">
-                <qrcode-icon slot="icon" :size="20"/>
+                <template #icon>
+                    <qrcode-icon :size="20"/>
+                </template>
                 {{ t('PasswordActionQrcode') }}
             </nc-action-button>
             <nc-action-button close-after-click @click="actions.print()" v-if="hasPrinting" class="passwords-password-print">
-                <printer-icon slot="icon" :size="20"/>
+                <template #icon>
+                    <printer-icon :size="20"/>
+                </template>
                 {{ t('PasswordActionPrint') }}
             </nc-action-button>
             <nc-action-button close-after-click @click="deleteAction" class="passwords-password-delete">
-                <trash-can-icon slot="icon" :size="20"/>
+                <template #icon>
+                    <trash-can-icon :size="20"/>
+                </template>
                 {{ t('Delete') }}
             </nc-action-button>
         </template>
         <template #tertiary-actions>
             <favicon class="icon" :domain="password.website"/>
             <nc-button class="password-details-favorite" :aria-label="t(password.favorite ? 'Remove from favorites':'Mark as favorite')" variant="tertiary" @click.prevent="actions.favorite()">
-                <star-icon slot="icon" fill-color="var(--color-element-warning)" v-if="password.favorite" :size="20"/>
-                <star-outline-icon slot="icon" v-else :size="20"/>
+                <template #icon>
+                    <star-icon fill-color="var(--color-element-warning)" v-if="password.favorite" :size="20"/>
+                    <star-outline-icon v-else :size="20"/>
+                </template>
             </nc-button>
         </template>
-        <div slot="header" v-if="!compact">
-            <preview :image="password.preview" :icon="password.icon" :link="password.url" :host="password.website"/>
-        </div>
-        <tags :value="password" slot="description"/>
+        <template v-if="!compact" #header>
+            <div>
+                <preview :image="password.preview" :icon="password.icon" :link="password.url" :host="password.website"/>
+            </div>
+        </template>
+        <template #description>
+            <tags v-model="password"/>
+        </template>
 
-        <nc-app-sidebar-tab icon="icon-info" :name="t('Details')" id="details-tab">
+        <nc-app-sidebar-tab :name="t('Details')" id="details-tab">
+            <template #icon>
+                <information-outline-icon />
+            </template>
             <pw-details :password="password"/>
         </nc-app-sidebar-tab>
-        <nc-app-sidebar-tab icon="icon-comment" :name="t('Notes')" id="notes-tab" v-if="password.notes">
+        <nc-app-sidebar-tab :name="t('Notes')" id="notes-tab" v-if="password.notes">
+            <template #icon>
+                <text-icon />
+            </template>
             <notes :password="password"/>
         </nc-app-sidebar-tab>
         <nc-app-sidebar-tab :name="t('Share')" id="share-tab" v-if="hasSharing">
@@ -74,7 +100,10 @@
                 <share-variant-icon />
             </template>
         </nc-app-sidebar-tab>
-        <nc-app-sidebar-tab icon="icon-history" :name="t('Revisions')" id="revisions-tab" v-if="password.revisions">
+        <nc-app-sidebar-tab :name="t('Revisions')" id="revisions-tab" v-if="password.revisions">
+            <template #icon>
+                <history-icon />
+            </template>
             <revisions :password="password"/>
         </nc-app-sidebar-tab>
     </nc-app-sidebar>
@@ -88,13 +117,13 @@
     import SettingsService from '@js/Services/SettingsService';
     import {emit} from '@nextcloud/event-bus';
     import Sidebar from "@js/Models/Sidebar/Sidebar";
-    import NcAppSidebar from '@nc/NcAppSidebar.js';
-    import NcAppSidebarTab from '@nc/NcAppSidebarTab.js';
+    import NcAppSidebar from '@nc/NcAppSidebar';
+    import NcAppSidebarTab from '@nc/NcAppSidebarTab';
     import Preview from '@vc/Sidebar/PasswordSidebar/Preview';
     import Tags from '@vc/Tags';
     import PwDetails from '@vc/Sidebar/PasswordSidebar/Tabs/Details';
-    import NcButton from '@nc/NcButton.js';
-    import NcActionButton from '@nc/NcActionButton.js';
+    import NcButton from '@nc/NcButton';
+    import NcActionButton from '@nc/NcActionButton';
     import PencilIcon from '@icon/Pencil';
     import Favicon from '@vc/Favicon';
     import StarIcon from '@icon/Star';
@@ -104,12 +133,16 @@
     import FolderMoveIcon from '@icon/FolderMove';
     import ContentCopyIcon from '@icon/ContentCopy';
     import LockResetIcon from '@icon/LockReset';
+    import HistoryIcon from '@icon/History';
+    import TextIcon from '@icon/Text';
+    import InformationOutlineIcon from "@icon/InformationOutline";
     import LocalisationService from "@js/Services/LocalisationService";
     import Revisions from '@vc/Sidebar/PasswordSidebar/Tabs/Revisions';
     import Share from '@vc/Sidebar/PasswordSidebar/Tabs/Share';
     import LoggingService from "@js/Services/LoggingService";
     import DeferredActivationService from "@js/Services/DeferredActivationService";
     import ShareVariantIcon from "@icon/ShareVariant.vue";
+    import {defineAsyncComponent, markRaw} from "vue";
 
     export default {
         components: {
@@ -123,9 +156,12 @@
             PencilIcon,
             LockResetIcon,
             ShareVariantIcon,
-            'printer-icon': () => import(/* webpackChunkName: "PrinterIcon" */ '@icon/Printer'),
+            TextIcon,
+            HistoryIcon,
+            InformationOutlineIcon,
+            'printer-icon': defineAsyncComponent(() => import(/* webpackChunkName: "PrinterIcon" */ '@icon/Printer')),
             Share,
-            'notes'       : () => import(/* webpackChunkName: "PasswordNotes" */ '@vc/Sidebar/PasswordSidebar/Tabs/Notes'),
+            'notes'       : defineAsyncComponent(() => import(/* webpackChunkName: "PasswordNotes" */ '@vc/Sidebar/PasswordSidebar/Tabs/Notes')),
             Revisions,
             Tags,
             Preview,
@@ -145,7 +181,7 @@
         data() {
             return {
                 password: this.sidebar.item,
-                actions : new PasswordActions(this.sidebar.item)
+                actions : markRaw(new PasswordActions(this.sidebar.item))
             };
         },
 
@@ -183,7 +219,7 @@
         methods: {
             async loadPassword() {
                 this.password = await API.showPassword(this.sidebar.item.id, 'model+folder+shares+tags+revisions');
-                this.actions = new PasswordActions(this.password);
+                this.actions = markRaw(new PasswordActions(this.password));
                 emit('passwords:sidebar:updated', this.sidebar);
             },
             close() {

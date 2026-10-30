@@ -10,27 +10,29 @@
 
 <template>
     <div class="passwords-password-controls">
-        <icon :icon="value ? 'eye':'eye-slash'" @click="$emit('input', !value)" title="Toggle visibility"/>
+        <icon :icon="modelValue ? 'eye':'eye-slash'" @click="$emit('update:modelValue', !modelValue)" title="Toggle visibility"/>
         <icon icon="refresh" :spin="generating" @click="generatePassword" title="Generate password"/>
         <dropdown-menu>
-            <ul slot="items">
-                <li :class="{active:numbers}">
-                    <translate :icon="numbers ? 'check-square':'square-o'" @click="numbers = !numbers" say="Numbers"/>
-                </li>
-                <li :class="{active:special}">
-                    <translate :icon="special ? 'check-square':'square-o'" @click="special = !special" say="Special Characters"/>
-                </li>
-                <li>
-                    <translate :for="id" tag="label" say="Strength"/>
-                    <select :id="id" v-model.number="strength">
-                        <translate tag="option" value="0" say="Low"/>
-                        <translate tag="option" value="1" say="Default"/>
-                        <translate tag="option" value="2" say="Medium"/>
-                        <translate tag="option" value="3" say="High"/>
-                        <translate tag="option" value="4" say="Ultra"/>
-                    </select>
-                </li>
-            </ul>
+            <template #items>
+                <ul>
+                    <li :class="{active:numbers}">
+                        <translate :icon="numbers ? 'check-square':'square-o'" @click="numbers = !numbers" say="Numbers"/>
+                    </li>
+                    <li :class="{active:special}">
+                        <translate :icon="special ? 'check-square':'square-o'" @click="special = !special" say="Special Characters"/>
+                    </li>
+                    <li>
+                        <translate :for="id" tag="label" say="Strength"/>
+                        <select :id="id" v-model.number="strength">
+                            <translate tag="option" value="0" say="Low"/>
+                            <translate tag="option" value="1" say="Default"/>
+                            <translate tag="option" value="2" say="Medium"/>
+                            <translate tag="option" value="3" say="High"/>
+                            <translate tag="option" value="4" say="Ultra"/>
+                        </select>
+                    </li>
+                </ul>
+            </template>
         </dropdown-menu>
     </div>
 </template>
@@ -44,8 +46,9 @@
 
     export default {
         components: {Translate, Icon, DropdownMenu},
+        emits: ['update:modelValue', 'generate'],
         props     : {
-            value: Boolean
+            modelValue: Boolean
         },
 
         data() {

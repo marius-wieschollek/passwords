@@ -1,5 +1,5 @@
 <template>
-    <nc-modal :name="localizedTitle" :size="size" v-on:close="cancel" v-if="modal">
+    <nc-modal :name="localizedTitle" :size="size" v-on:close="cancel">
         <form
                 ref="form"
                 class="passwords-form"
@@ -26,7 +26,7 @@
                 />
             </div>
             <div class="actions">
-                <nc-button type="primary" nativeType="button" size="large" @click="submit">
+                <nc-button variant="primary" type="button" size="large" @click="submit">
                     {{ t("Ok") }}
                 </nc-button>
             </div>
@@ -37,11 +37,12 @@
 <script>
     import Translate from "@vue/Components/Translate";
     import LocalisationService from "@js/Services/LocalisationService";
-    import NcButton from "@nextcloud/vue/components/NcButton";
-    import NcModal from "@nextcloud/vue/components/NcModal";
+    import NcButton from "@nc/NcButton";
+    import NcModal from "@nc/NcModal";
 
     export default {
         components: {NcButton, Translate, NcModal},
+        emits: ['submit', 'cancel', 'close'],
         props     : {
             id     : {
                 type: String
@@ -65,7 +66,6 @@
         },
         data() {
             return {
-                modal     : true,
                 hasActions: false,
                 models    : {}
             };
@@ -161,11 +161,10 @@
                     return false;
                 }
                 $event.preventDefault();
-                this.$emit('submit', this.models);
-                this.modal = false;
+                this.$emit('close', {action: 'submit', data: this.models});
             },
             cancel() {
-                this.$emit('cancel');
+                this.$emit('close', {action: 'cancel'});
             },
             executeButtonAction(field, $event) {
                 let $input = document.getElementById(field.attributes.id),

@@ -13,11 +13,13 @@
         <div class="app-content-left settings">
             <breadcrumb :show-add-new="false" :actions-on-right="true">
                 <div class="settings-level">
-                    <nc-checkbox-radio-switch :checked.sync="advanced">
+                    <nc-checkbox-radio-switch v-model="advanced">
                         {{ t('ExpertSettingsLabel') }}
                     </nc-checkbox-radio-switch>
                     <nc-button :to="{ name: 'Help', params: { page: 'Settings' }}" :title="t('Open the settings page in the handbook')" :aria-label="t('Handbook')">
-                        <help-circle-icon slot="icon"/>
+                        <template #icon>
+                            <help-circle-icon/>
+                        </template>
                     </nc-button>
                 </div>
             </breadcrumb>
@@ -424,12 +426,12 @@
     import SUM from '@js/Manager/SetupManager';
     import EncryptionManager from '@js/Manager/EncryptionManager';
     import {getCurrentUser} from '@nextcloud/auth';
-    import NcButton from '@nc/NcButton.js';
+    import NcButton from '@nc/NcButton';
     import HelpCircleIcon from '@icon/HelpCircle';
     import Translate from '@vue/Components/Translate';
     import Breadcrumb from '@vue/Components/Breadcrumb';
     import SettingsHelp from '@vue/Components/Settings/SettingsHelp';
-    import NcCheckboxRadioSwitch from '@nc/NcCheckboxRadioSwitch.js';
+    import NcCheckboxRadioSwitch from '@nc/NcCheckboxRadioSwitch';
     import MessageService from '@js/Services/MessageService';
     import UtilityService from '@js/Services/UtilityService';
     import LoggingService from "@js/Services/LoggingService";
@@ -484,7 +486,7 @@
             }
         },
 
-        beforeDestroy() {
+        beforeUnmount() {
             SettingsService.unobserve(Object.keys(this.settings), this.observer);
         },
 

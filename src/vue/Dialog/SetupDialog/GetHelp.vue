@@ -21,6 +21,7 @@
 
     export default {
         components: {Web, Translate},
+        emits: ['redirect'],
         methods   : {
             openHelp() {
                 this.$emit('redirect', {path: '/help'});

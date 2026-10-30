@@ -11,7 +11,7 @@
 <template>
     <nc-text-field
             class="passwords-widget-search"
-            :value.sync="value"
+            v-model:modelValue="value"
             :label="t('DashboardSearchLabel')"
             trailing-button-icon="close"
             :show-trailing-button="value !== ''"
@@ -22,7 +22,7 @@
 
 <script>
     import MagnifyIcon from '@icon/Magnify';
-    import NcTextField from '@nc/NcTextField.js';
+    import NcTextField from '@nc/NcTextField';
 
     export default {
         components: {NcTextField, MagnifyIcon},

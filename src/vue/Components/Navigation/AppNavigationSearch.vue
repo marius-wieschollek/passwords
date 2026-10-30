@@ -11,7 +11,7 @@
 <template>
     <nc-text-field
             ref="searchField"
-            :value="value"
+            :modelValue="value"
             :aria-label="t('SearchInputPlaceholder')"
             :placeholder="t('SearchInputPlaceholder')"
             :show-trailing-button="isFocused"
@@ -20,7 +20,7 @@
             pill
             @focus="handleFocus"
             @blur="handleBlur"
-            @update:value="updateValue"
+            @update:modelValue="updateValue"
             v-on:trailing-button-click="resetSearch"
             @keydown.esc="resetSearch"
             @keydown.enter="globalSearch"
@@ -32,7 +32,7 @@
 
 <script>
     import MagnifyIcon from '@icon/Magnify';
-    import NcTextField from '@nc/NcTextField.js';
+    import NcTextField from '@nc/NcTextField';
     import SearchManager from "@js/Manager/SearchManager";
     import {subscribe} from "@nextcloud/event-bus";
     import SettingsService from "@js/Services/SettingsService";

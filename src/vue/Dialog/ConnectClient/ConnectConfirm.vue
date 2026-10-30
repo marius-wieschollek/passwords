@@ -24,6 +24,7 @@
 
     export default {
         components: {Translate},
+        emits: ['reject', 'confirm'],
         props     : {
             client: Object
         },
@@ -39,7 +40,7 @@
             this.interval = setInterval(() => {this.timer();}, 1000);
         },
 
-        beforeDestroy() {
+        beforeUnmount() {
             clearInterval(this.interval);
         },
 

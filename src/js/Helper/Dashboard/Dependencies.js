@@ -8,9 +8,9 @@
  * created by Marius David Wieschollek.
  */
 import SettingsService from '@js/Services/SettingsService';
-import Vue from "vue";
 import Dashboard  from "@vue/Dashboard/Dashboard";
 import ClientService from "@js/Services/ClientService";
+import {createApp} from "@js/Helper/vue";
 
 export default class Dependencies {
 
@@ -26,11 +26,11 @@ export default class Dependencies {
         return SettingsService;
     }
 
-    get vue() {
-        return Vue;
-    }
-
     get dashboardWidget() {
         return Dashboard;
+    }
+
+    createVueApp(c,p) {
+        return createApp(c,p);
     }
 }

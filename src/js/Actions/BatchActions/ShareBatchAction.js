@@ -10,7 +10,7 @@
 
 import BatchAction from "@js/Actions/BatchActions/BatchAction";
 import UtilityService from "@js/Services/UtilityService";
-import {spawnDialog} from '@nextcloud/vue/functions/dialog';
+import {spawnDialog} from '@js/Helper/vue';
 import MessageService from "@js/Services/MessageService";
 import LoggingService from "@js/Services/LoggingService";
 import CreateShareAction from "@js/Actions/Share/CreateShareAction";
@@ -67,14 +67,12 @@ export default class ShareBatchAction extends BatchAction {
     #showShareDialog() {
         return new Promise(async (resolve) => {
             try {
-                const BatchShareDialog     = await import(/* webpackChunkName: "BatchShareDialog" */ '@vue/Dialog/BatchActions/BatchShareDialog.vue'),
-                      passwordsOnlyWarning = this._items.folders.length > 0 || this._items.tags.length > 0,
+                const passwordsOnlyWarning = this._items.folders.length > 0 || this._items.tags.length > 0,
                       cseDisableWarning =  this._items.passwords.some(password => password.cseType !== 'none');
 
                 spawnDialog(
-                    BatchShareDialog.default,
-                    {resolve, passwordsOnlyWarning, cseDisableWarning},
-                    {container: UtilityService.popupContainer()}
+                    import(/* webpackChunkName: "BatchShareDialog" */ '@vue/Dialog/BatchActions/BatchShareDialog.vue'),
+                    {resolve, passwordsOnlyWarning, cseDisableWarning}
                 );
             } catch(e) {
                 LoggingService.error(e);

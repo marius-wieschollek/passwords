@@ -16,6 +16,7 @@
     import Application from "@js/Init/Application";
     import UtilityService from "@js/Services/UtilityService";
     import LocalisationService from "@js/Services/LocalisationService";
+    import {getRouteParameter} from "@js/Helper/router";
 
     export default {
         extends: BaseSection,
@@ -40,7 +41,7 @@
             Events.on('data.changed', this.refreshViewIfRequired);
         },
 
-        beforeDestroy() {
+        beforeUnmount() {
             Events.off('data.changed', this.refreshViewIfRequired);
         },
 
@@ -83,18 +84,21 @@
                     folder    : this.currentFolder.id,
                     items
                 };
+            },
+            routeFolderId() {
+                return getRouteParameter('folder');
             }
         },
 
         methods: {
             refreshView          : function() {
-                if(this.$route.params.folder !== undefined && this.$route.params.folder !== this.currentFolder.id) {
+                if(this.routeFolderId && this.routeFolderId !== this.currentFolder.id) {
                     this.loading = true;
                     this.folders = [];
                     this.passwords = [];
                     Application.sidebar = null;
                     API.showFolder(this.$route.params.folder, this.model.folder).then(this.updateContentList);
-                } else if(this.$route.params.folder === undefined && this.defaultFolder !== this.currentFolder.id) {
+                } else if(this.routeFolderId === null && this.defaultFolder !== this.currentFolder.id) {
                     this.loading = true;
                     this.folders = [];
                     this.passwords = [];
@@ -139,7 +143,7 @@
                 this.loading = false;
                 if(folder.trashed) {
                     this.trashMode = true;
-                } else if(this.trashMode && this.$route.params.folder === undefined) {
+                } else if(this.trashMode && this.routeFolderId === null) {
                     this.trashMode = false;
                 }
 
