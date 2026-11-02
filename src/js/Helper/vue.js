@@ -18,17 +18,32 @@ import {getDialogBuilder} from "@nextcloud/dialogs";
 const dialogStatus = {
     counter: 0,
     dialogs: {}
-}
+};
 
 function addGlobalHelpers(app) {
     app.config.globalProperties.t = (t, v) => { return LocalisationService.translate(t, v); };
+    app.config.errorHandler = (error, instance, info) => {
+        LoggingService.error(error);
+        if(error?.name === 'ChunkLoadError') {
+            MessageService.alert(['Unable to load {module}', {module: error.component ?? 'component'}], 'Network error');
+        }
+    };
 }
 
-function handleChunkLoadingError(e, reject) {
+function handleChunkLoadingError(e, reject, dialog = null) {
     LoggingService.error(e);
 
-    let message = LocalisationService.translate('Unable to load {module}', {module: 'Dialog'});
-    let title = LocalisationService.translate('Network error');
+    let module = 'Dialog';
+    if(e.component) {
+        module = e.component;
+    } else if(dialog && dialog.__file) {
+        module = dialog.__file.substring(dialog.__file.lastIndexOf('/') + 1);
+        module = module.substring(0, module.lastIndexOf('.'));
+    }
+
+    const message = LocalisationService.translate('Unable to load {module}', {module}),
+          title   = LocalisationService.translate('Network error');
+
     getDialogBuilder(title)
         .setText(message)
         .setSeverity('warning')
@@ -74,14 +89,14 @@ function spawnDialog(dialog, props = {}, options = {}) {
                 let importedDialog = await dialog;
                 dialog = importedDialog.default;
             } catch(e) {
-                handleChunkLoadingError(e, reject);
+                handleChunkLoadingError(e, reject, dialog);
                 return;
             }
         }
 
         ncSpawnDialog(dialog, props, options)
             .then(resolve)
-            .catch(reject)
+            .catch(e => handleChunkLoadingError(e, reject, dialog))
             .finally(() => {
                 delete dialogStatus.dialogs[id];
             });

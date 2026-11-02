@@ -197,7 +197,7 @@ class ServiceApiController extends AbstractApiController {
     #[CORS]
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    #[UserRateLimit(limit: 10, period: 10)]
+    #[UserRateLimit(limit: 25, period: 10)]
     public function getHashes(string $range): JSONResponse {
         if(strlen($range) < 5 || strlen($range) > 40) {
             throw new ApiException('Invalid range', Http::STATUS_BAD_REQUEST);

@@ -7,107 +7,49 @@ import LoggingService from "@js/Services/LoggingService";
 import MessageService from "@js/Services/MessageService";
 import LocalisationService from "@js/Services/LocalisationService";
 
-function handleChunkLoadingError(e, module) {
-    LoggingService.error(e);
-    MessageService
-        .alert(['Unable to load {module}', {module}], 'Network error')
-        .finally(() => {
-            router.push('/');
-        });
-    throw e;
-}
+const SectionTrash = () => import(/* webpackChunkName: "TrashSection" */ '@vue/Section/Trash');
 
-const SectionTrash = async () => {
-    try {
-        return await import(/* webpackChunkName: "TrashSection" */ '@vue/Section/Trash');
-    } catch(e) {
-        handleChunkLoadingError(e, 'TrashSection');
-    }
-};
+const SectionSecurity = () => import(/* webpackChunkName: "SecuritySection" */ '@vue/Section/Security');
 
-const SectionSecurity = async () => {
-    try {
-        return await import(/* webpackChunkName: "SecuritySection" */ '@vue/Section/Security');
-    } catch(e) {
-        handleChunkLoadingError(e, 'SecuritySection');
-    }
-};
+const SectionSearch = () => import(/* webpackChunkName: "SearchSection" */ '@vue/Section/Search');
 
-const SectionSearch = async () => {
-    try {
-        return await import(/* webpackChunkName: "SearchSection" */ '@vue/Section/Search');
-    } catch(e) {
-        handleChunkLoadingError(e, 'SearchSection');
-    }
-};
+const SectionShared = () => import(/* webpackChunkName: "SharedSection" */ '@vue/Section/Shared');
 
-const SectionShared = async () => {
-    try {
-        return await import(/* webpackChunkName: "SharedSection" */ '@vue/Section/Shared');
-    } catch(e) {
-        handleChunkLoadingError(e, 'SharedSection');
-    }
-};
+const SectionAuthorize = () => import(/* webpackChunkName: "AuthorizeSection" */ '@vue/Section/Authorize');
 
-const SectionAuthorize = async () => {
-    try {
-        return await import(/* webpackChunkName: "AuthorizeSection" */ '@vue/Section/Authorize');
-    } catch(e) {
-        handleChunkLoadingError(e, 'AuthorizeSection');
-    }
-};
-
-const SectionHelp = async () => {
-    try {
-        return await import(/* webpackChunkName: "HelpSection" */ '@vue/Section/Help');
-    } catch(e) {
-        handleChunkLoadingError(e, 'HelpSection');
-    }
-};
+const SectionHelp = () => import(/* webpackChunkName: "HelpSection" */ '@vue/Section/Help');
 
 const SectionBackup = async () => {
-    try {
-        let section      = import(/* webpackChunkName: "BackupSection" */ '@vue/Section/Backup'),
-            translations = LocalisationService.loadSection('backups');
+    let section      = import(/* webpackChunkName: "BackupSection" */ '@vue/Section/Backup'),
+        translations = LocalisationService.loadSection('backups');
 
-        await Promise.all([section, translations]);
+    await Promise.all([section, translations]);
 
-        return section;
-    } catch(e) {
-        handleChunkLoadingError(e, 'BackupSection');
-    }
+    return section;
 };
 
 const SectionSettings = async () => {
-    try {
-        let section      = import(/* webpackChunkName: "SettingsSection" */ '@vue/Section/Settings'),
-            translations = LocalisationService.loadSection('settings');
+    let section      = import(/* webpackChunkName: "SettingsSection" */ '@vue/Section/Settings'),
+        translations = LocalisationService.loadSection('settings');
 
-        await Promise.all([section, translations]);
+    await Promise.all([section, translations]);
 
-        return section;
-    } catch(e) {
-        handleChunkLoadingError(e, 'SettingsSection');
-    }
+    return section;
 };
 
 const SectionApps = async () => {
-    try {
-        let section      = import(/* webpackChunkName: "AppsSection" */ '@vue/Section/Apps'),
-            translations = LocalisationService.loadSection('apps');
+    let section      = import(/* webpackChunkName: "AppsSection" */ '@vue/Section/Apps'),
+        translations = LocalisationService.loadSection('apps');
 
-        await Promise.all([section, translations]);
+    await Promise.all([section, translations]);
 
-        return section;
-    } catch(e) {
-        handleChunkLoadingError(e, 'AppsSection');
-    }
+    return section;
 };
 
 const router = createRouter(
     {
         history: createWebHashHistory(),
-        routes: [
+        routes : [
             {name: 'Folders', path: '/folders/:folder?', components: {main: SectionFolders}},
             {name: 'Tags', path: '/tags/:tag?', components: {main: SectionTags}},
             {name: 'Recent', path: '/recent', components: {main: SectionRecent}},
@@ -125,6 +67,13 @@ const router = createRouter(
     }
 );
 
+router.onError((error, to) => {
+    LoggingService.error(error);
+    MessageService
+        .alert(['Unable to load {module}', {module: to.name}], 'Network error')
+        .finally(() => router.push('/'));
+});
+
 function getRouteParameter(name) {
     let params = router.currentRoute?.value?.params || {};
 
@@ -140,4 +89,4 @@ export default router;
 export {
     router,
     getRouteParameter
-}
+};

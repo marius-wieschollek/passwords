@@ -9,12 +9,23 @@
   -->
 
 <template>
-    <nc-modal id="passwords-edit-dialog" size="large" @drop.stop.prevent="dragDrop" v-on:close="closeWindow">
-        <div class="header">
-            <translate tag="h1" :say="title"/>
-            <favorite-field v-model="password.favorite"/>
+    <nc-modal id="passwords-edit-dialog" :name="t(title)" :size="size" :closeOnClickOutside="false" v-on:close="closeWindow">
+        <password-edit-actions
+                v-model:favorite="password.favorite"
+                v-model:size="size"
+                v-on:submit="submitAction"
+                v-on:restore="password = $event"
+        />
+        <password-edit-tabs v-model:tab="tab"/>
+
+        <div class="passwords-edit-tab-content">
+            <password-edit-tab-general v-model="password" v-on:submit="promptSubmit" v-if="tab === 'general'"/>
+            <password-edit-tab-notes v-model="password" v-if="tab === 'notes'"/>
+            <password-edit-tab-advanced v-model="password" v-if="tab === 'advanced'"/>
         </div>
-        <div class="content">
+
+
+        <div class="content" v-if="tab === 'old'">
             <form class="password-form"
                   id="password-edit-form"
                   v-on:keydown.enter.prevent="false"
@@ -26,7 +37,7 @@
                     <text-field v-model="password.username" id="username" label="Username" icon="user" maxlength="64"/>
                     <text-field v-model="password.label" id="label" label="Name" icon="book" maxlength="64"/>
                     <url-field v-model="password.url" id="url" label="Website" icon="globe" maxlength="2048"/>
-                    <folder-field v-model="password.folder" />
+                    <folder-field v-model="password.folder"/>
                     <tags-field v-model="password.tags"/>
                     <checkbox-field v-model="password.hidden"
                                     id="hidden"
@@ -38,15 +49,11 @@
                     <custom-field v-model="password.customFields[i]" v-on:delete="removeCustomField(i)" v-for="(customField, i) in password.customFields" :key="i"/>
                     <new-custom-field @create="addCustomField" v-if="canAddField"/>
                 </div>
-                <notes-field v-model="password.notes"/>
                 <encryption-options class="encryption-options" :password="password"/>
             </form>
         </div>
-        <div class="buttons">
-            <div class="advanced-options">
-                <encryption-options :password="password"/>
-            </div>
-            <nc-button class="password-form-favorite btn-save" variant="primary" form="password-edit-form" type="submit" :wide="true">
+        <div class="passwords-edit-buttons">
+            <nc-button variant="primary" type="submit" wide>
                 {{ t('Save') }}
             </nc-button>
         </div>
@@ -54,19 +61,17 @@
 </template>
 
 <script>
-    import Icon from '@vc/Icon';
     import API from '@js/Helper/api';
     import Translate from '@vc/Translate';
     import SettingsService from '@js/Services/SettingsService';
     import PasswordField from '@vue/Dialog/CreatePassword/PasswordField';
     import TextField from '@vue/Dialog/CreatePassword/TextField';
-    import NotesField from '@vue/Dialog/CreatePassword/NotesField';
     import EncryptionOptions from '@vue/Dialog/CreatePassword/EncryptionOptions';
     import FavoriteField from '@vue/Dialog/CreatePassword/FavoriteField';
     import NewCustomField from '@vue/Dialog/CreatePassword/NewCustomField';
     import CustomField from '@vue/Dialog/CreatePassword/CustomField';
     import UrlField from '@vue/Dialog/CreatePassword/UrlField';
-    import CustomFieldsDragService from '@js/PasswordDialog/CustomFieldsDragService';
+    import CustomFieldsDragService from '@js/PasswordEdit/CustomFieldsDragService';
     import FolderField from '@vue/Dialog/CreatePassword/FolderField';
     import TagsField from '@vue/Dialog/CreatePassword/TagsField';
     import CheckboxField from '@vue/Dialog/CreatePassword/CheckboxField';
@@ -75,31 +80,54 @@
     import MessageService from "@js/Services/MessageService";
     import UtilityService from "@js/Services/UtilityService";
     import LoggingService from "@js/Services/LoggingService";
+    import PasswordEditTabs from "@vc/PasswordEdit/PasswordEditTabs.vue";
+    import PasswordEditActions from "@vc/PasswordEdit/PasswordEditActions.vue";
+    import PasswordEditTabGeneral from "@vc/PasswordEdit/Tabs/PasswordEditTabGeneral.vue";
+    import PasswordEditTabLoading from "@vc/PasswordEdit/Tabs/PasswordEditTabLoading.vue";
+    import {defineAsyncComponent, markRaw} from "vue";
+    import PasswordEditHistory from "@js/PasswordEdit/PasswordEditHistory";
+    import DeveloperToolsService from "@js/Services/DeveloperToolsService";
 
     export default {
         components: {
+            PasswordEditTabGeneral,
+            'password-edit-tab-notes'   : defineAsyncComponent(
+                {
+                    loader          : () => import(/* webpackChunkName: "PasswordEditTabNotes" */ '@vc/PasswordEdit/Tabs/PasswordEditTabNotes.vue'),
+                    loadingComponent: PasswordEditTabLoading,
+                    delay           : 0
+                }
+            ),
+            'password-edit-tab-advanced': defineAsyncComponent(
+                {
+                    loader          : () => import(/* webpackChunkName: "PasswordEditTabAdvanced" */ '@vc/PasswordEdit/Tabs/PasswordEditTabAdvanced.vue'),
+                    loadingComponent: PasswordEditTabLoading,
+                    delay           : 0
+                }
+            ),
             CheckboxField,
             TagsField,
             FolderField,
             UrlField,
             CustomField,
             NewCustomField,
-            Icon,
             FavoriteField,
             EncryptionOptions,
-            NotesField,
             TextField,
             PasswordField,
             Translate,
             NcModal,
-            NcButton
+            NcButton,
+            PasswordEditTabs,
+            PasswordEditActions
         },
 
         emits: ['close'],
 
         provide() {
             return {
-                dragService: this.dragService
+                dragService   : this.dragService,
+                historyService: this.historyService
             };
         },
 
@@ -121,11 +149,15 @@
         },
 
         data() {
-            let cseType     = SettingsService.get('user.encryption.cse') === 1 ? 'CSEv1r1':'none',
-                password    = Object.assign({cseType, notes: '', favorite: false, customFields: [], tags: [], hidden: false}, this.properties),
-                dragService = new CustomFieldsDragService(password);
+            let cseType        = SettingsService.get('user.encryption.cse') === 1 ? 'CSEv1r1':'none',
+                password       = Object.assign({cseType, notes: '', favorite: false, customFields: [], tags: [], hidden: false}, this.properties),
+                dragService    = markRaw(new CustomFieldsDragService(password)),
+                historyService = markRaw(new PasswordEditHistory(password));
 
-            return {password, dragService};
+            DeveloperToolsService.addComponent('historyService', historyService);
+            DeveloperToolsService.addComponent('dragService', dragService);
+
+            return {password, dragService, historyService, size: 'large', tab: 'general'};
         },
 
         computed: {
@@ -141,6 +173,10 @@
         },
 
         methods: {
+            promptSubmit() {
+                MessageService.confirm('Submit?', null, true)
+                              .then(res => {if(res) this.submit();});
+            },
             addCustomField($event) {
                 this.password.customFields.push($event);
             },
@@ -185,58 +221,29 @@
         },
 
         watch: {
-            password(password) {
-                if(typeof password.customFields === 'string') password.customFields = JSON.parse(password.customFields);
-                if(password.customFields === null) password.customFields = [];
-                this.dragService.setPassword(password);
+            password: {
+                deep: true,
+                handler(password) {
+                    if(typeof password.customFields === 'string') password.customFields = JSON.parse(password.customFields);
+                    if(password.customFields === null) password.customFields = [];
+                    this.historyService.record(password);
+                    this.dragService.setPassword(password);
+                }
             }
         }
     };
 </script>
 
 <style lang="scss">
-
 #passwords-edit-dialog {
     box-sizing : border-box;
 
-    .modal-container {
-        display        : flex;
-        flex-direction : column;
-        overflow       : hidden;
-
-        .modal-container__content {
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .button-vue.modal-container__close {
-            z-index : 3;
-        }
-
-        @media (min-width : $width-1366-above) {
-            height    : 88%;
-            max-width : 76vw;
-            width     : auto;
-        }
+    .passwords-edit-tab-content {
+        padding : 1rem .5rem 2rem;
     }
 
-    .header {
-        background-image : linear-gradient(40deg, #0082c9, #30b6ff);
-        background-color : var(--color-primary);
-        color            : var(--color-primary-text);
-        display          : flex;
-        flex-grow        : 0;
-        flex-shrink      : 0;
-        font-size        : 1.25rem;
-        position         : sticky;
-        top              : 0;
-        z-index          : 2;
-
-        h1 {
-            flex-grow : 1;
-            padding   : 1rem;
-        }
+    .passwords-edit-buttons {
+        padding : .5rem;
     }
 
     .content {
@@ -251,32 +258,13 @@
 
             .password-form-fields {
                 display               : grid;
-                grid-template-columns : 1fr 1fr 1fr;
+                grid-template-columns : 1fr 1fr;
                 grid-column-gap       : 2rem;
                 grid-row-gap          : 1rem;
                 margin-bottom         : 2rem;
 
-                @media all and (max-width : $width-1680) {
-                    grid-template-columns : 1fr 1fr;
-                }
-
                 @media all and (max-width : $width-small) {
                     grid-template-columns : 1fr;
-                }
-
-                @media all and (min-width : $width-1680-above) {
-                    .password-form-tags-wrapper {
-                        grid-row-start    : 2;
-                        grid-row-end      : 3;
-                        grid-column-start : 3;
-                        grid-column-end   : 4;
-                    }
-                    .password-form-folder-wrapper {
-                        grid-row-start    : 1;
-                        grid-row-end      : 2;
-                        grid-column-start : 3;
-                        grid-column-end   : 4;
-                    }
                 }
             }
 
@@ -300,29 +288,5 @@
         }
     }
 
-    .buttons {
-        display : flex;
-        margin  : 0 .5rem .5rem;
-
-        .advanced-options {
-            display     : flex;
-            align-items : flex-end;
-            flex-grow   : 1;
-
-            @media (max-width : $width-extra-small) {
-                display : none;
-            }
-        }
-
-        .btn-save {
-            font-size    : 1.1rem;
-            width        : 40%;
-            margin-right : 0;
-
-            @media (max-width : $width-extra-small) {
-                width : 100%;
-            }
-        }
-    }
 }
 </style>
