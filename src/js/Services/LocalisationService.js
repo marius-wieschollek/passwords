@@ -8,11 +8,11 @@
  * created by Marius David Wieschollek.
  */
 
-import {getLanguage, getLocale, translate, register} from '@nextcloud/l10n';
-import {generateFilePath, generateUrl}     from '@nextcloud/router';
-import relativeTime                        from 'dayjs/plugin/relativeTime';
-import localizedFormat                     from 'dayjs/plugin/localizedFormat';
-import dayjs                               from 'dayjs';
+import {getLanguage, getLocale, register, translate as ncTranslate} from '@nextcloud/l10n';
+import {generateFilePath, generateUrl} from '@nextcloud/router';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
+import dayjs from 'dayjs';
 
 import 'dayjs/locale/de';
 import 'dayjs/locale/fr';
@@ -56,7 +56,7 @@ if(['en', 'de', 'fr', 'it', 'es', 'nl'].indexOf(locale) !== -1) {
         });
 }
 
-export default new class LocalisationService {
+const LocalisationService = new class LocalisationService {
     #reportMissing;
     #missing;
 
@@ -75,7 +75,7 @@ export default new class LocalisationService {
     get baseLanguage() {
         let language = getLanguage();
         if(!language) return 'en';
-        return language.indexOf('-') === -1 ? language : language.substr(0, language.indexOf('-'));
+        return language.indexOf('-') === -1 ? language:language.substr(0, language.indexOf('-'));
     }
 
     get language() {
@@ -101,7 +101,7 @@ export default new class LocalisationService {
     translate(text, variables = {}) {
         if(text === undefined) return '';
         this.#checkMissing(text);
-        return translate('passwords', text, variables).replaceAll('&amp;', '&');
+        return ncTranslate('passwords', text, variables).replaceAll('&amp;', '&');
     }
 
     /**
@@ -109,7 +109,7 @@ export default new class LocalisationService {
      * @param {string} text
      */
     translateArray(text) {
-        return Array.isArray(text) ? this.translate(text[0], text[1]) : this.translate(text);
+        return Array.isArray(text) ? this.translate(text[0], text[1]):this.translate(text);
     }
 
     /**
@@ -208,4 +208,29 @@ export default new class LocalisationService {
         this.#missing.add(text);
         LoggingService.warn(`Missing translation for "${this.language}"`, text);
     }
+};
+
+function translate(text, variables = {}) {
+    return LocalisationService.translate(text, variables);
 }
+
+function translateArray(text) {
+    return LocalisationService.translateArray(text);
+}
+
+function formatDate(date) {
+    return LocalisationService.formatDate(date);
+}
+
+function formatDateTime(date) {
+    return LocalisationService.formatDateTime(date);
+}
+
+export default LocalisationService;
+
+export {
+    translate,
+    translateArray,
+    formatDate,
+    formatDateTime
+};

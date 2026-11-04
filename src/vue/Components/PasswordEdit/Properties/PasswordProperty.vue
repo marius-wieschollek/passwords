@@ -18,38 +18,26 @@
                 :error="isInsecure"
                 :success="isSecure"
                 :helper-text="helperText"
+                v-model:visible="showPassword"
         />
         <div class="options">
-            <nc-button variant="tertiary-no-background">
-                <template #icon>
-                    <sync-icon :size="20"/>
-                </template>
-            </nc-button>
-            <nc-actions force-menu>
-                <nc-action-button>test</nc-action-button>
-            </nc-actions>
+            <password-property-actions v-on:generate="setGenerated"/>
         </div>
     </div>
 </template>
 
 <script>
-    import NcButton from '@nc/NcButton';
-    import NcActions from '@nc/NcActions';
-    import NcInputField from '@nc/NcInputField';
-    import NcActionButton from '@nc/NcActionButton';
     import NcPasswordField from '@nc/NcPasswordField';
     import SecurityCheckService from "@js/Services/SecurityCheckService";
     import LoggingService from "@js/Services/LoggingService";
-    import LocalisationService from "@js/Services/LocalisationService";
+    import {translate} from "@js/Services/LocalisationService";
     import SyncIcon from "@icon/Sync";
+    import PasswordPropertyActions from "@vc/PasswordEdit/Properties/Password/PasswordPropertyActions.vue";
 
     export default {
         components: {
-            NcButton,
+            PasswordPropertyActions,
             SyncIcon,
-            NcActions,
-            NcInputField,
-            NcActionButton,
             NcPasswordField
         },
         emits     : ['update:modelValue'],
@@ -58,9 +46,10 @@
         },
         data() {
             return {
-                value  : this.modelValue,
-                secure : null,
-                timeout: null
+                value       : this.modelValue,
+                secure      : null,
+                timeout     : null,
+                showPassword: false
             };
         },
         mounted() {
@@ -74,7 +63,7 @@
                 return this.secure === true;
             },
             helperText() {
-                return this.secure === false ? LocalisationService.translate('PasswordPropertyBreachedHint'):null;
+                return this.secure === false ? translate('PasswordPropertyBreachedHint'):null;
             }
         },
         methods : {
@@ -101,9 +90,17 @@
                 }
 
                 this.timeout = setTimeout(
-                    () => {this.securityCheck();},
+                    () => {
+                        this.securityCheck();
+                        this.timeout = null;
+                    },
                     500
                 );
+            },
+            setGenerated(value) {
+                this.secure = true;
+                this.showPassword = true;
+                this.value = value;
             }
         },
         watch   : {
