@@ -65,7 +65,7 @@
         "cypress": "^16.1.0",
         "dayjs": "^1.11.23",
         "dompurify": "3.4.17",
-        "eventemitter3": "^4.0.7",
+        "eventemitter3": "^5.0.4",
         "file-loader": "^6.2.0",
         "font-awesome": "^4.7.0",
         "jimp": "^1.6.1",
@@ -80,13 +80,13 @@
         "sass": "^1.57.1",
         "sass-loader": "^17.0.1",
         "sass-resources-loader": "^2.2.5",
-        "uglify-js": "3.17.4",
+        "uglify-js": "3.19.3",
         "vue": "^3.5",
         "vue-loader": "^17",
         "vue-material-design-icons": "^5.1.2",
         "vue-router": "^5",
         "webpack": "^5.75.0",
-        "webpack-bundle-analyzer": "^4.7.0",
+        "webpack-bundle-analyzer": "^5.4.2",
         "webpack-cli": "^6.0.1",
         "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
     },
@@ -104,5 +104,13 @@
     ],
     "author": "Marius Wieschollek",
     "license": "SEE LICENSE IN LICENSE",
-    "_id": "ncpasswords@2026.12.0"
+    "_id": "ncpasswords@2026.12.0",
+    "overrides": {
+        "micromark-extension-math": {
+            "katex": "^0.19.1"
+        },
+        "webdav": {
+            "minimatch": "^11.0.5"
+        }
+    }
 }
