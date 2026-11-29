@@ -3478,7 +3478,7 @@
         "message": "Afficher uniquement"
     },
     "frontend-SharePermissionCustom": {
-        "message": "Autorisations douanières"
+        "message": "Autorisations personnalisées"
     },
     "frontend-ShareRevokeAccess": {
         "message": "Révoquer l'accès"
