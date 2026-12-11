@@ -12,6 +12,7 @@
 namespace OCA\Passwords\Services;
 
 use OC\Lock\NoopLockingProvider;
+use OCA\Passwords\Exception\Service\InvalidLockNameException;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Lock\ILockingProvider;
 use OCP\Lock\LockedException;
@@ -26,7 +27,7 @@ class LockService {
     public function __construct(
         protected ConfigurationService $config,
         protected ILockingProvider     $lockingProvider,
-        protected ITimeFactory        $timeFactory,
+        protected ITimeFactory         $timeFactory,
     ) {
     }
 
@@ -36,6 +37,8 @@ class LockService {
      * @return bool
      */
     public function isLocked(string $path): bool {
+        $this->validatePath($path);
+
         if($this->isLockingEnabled()) {
             return $this->lockingProvider->isLocked($path, ILockingProvider::LOCK_EXCLUSIVE);
         }
@@ -55,6 +58,8 @@ class LockService {
      * @throws LockedException
      */
     public function acquireLock(string $path): void {
+        $this->validatePath($path);
+
         if($this->isLockingEnabled()) {
             $this->lockingProvider->acquireLock($path, ILockingProvider::LOCK_EXCLUSIVE);
 
@@ -77,6 +82,8 @@ class LockService {
      * @return void
      */
     public function releaseLock(string $path): void {
+        $this->validatePath($path);
+
         if($this->isLockingEnabled()) {
             $this->lockingProvider->releaseLock($path, ILockingProvider::LOCK_EXCLUSIVE);
 
@@ -118,5 +125,17 @@ class LockService {
      */
     protected function getFallbackLockKey(string $path): string {
         return 'lock/'.sha1($path);
+    }
+
+    /**
+     * @param string $path
+     *
+     * @return void
+     * @throws InvalidLockNameException
+     */
+    protected function validatePath(string $path): void {
+        if(empty($path) || strlen($path) > 64) {
+            throw new InvalidLockNameException();
+        }
     }
 }

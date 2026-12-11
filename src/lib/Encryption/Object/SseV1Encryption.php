@@ -239,7 +239,7 @@ class SseV1Encryption implements ObjectEncryptionInterface {
      * @throws Exception
      */
     protected function generateUserKey(string $userId, int $retryCount = 0): string {
-        $lockName = 'passwords/SSEv1r1/GenerateUserKey/'.sha1($userId);
+        $lockName = 'pw/generateUserKey/'.sha1($userId);
 
         try {
             $this->lockService->acquireLock($lockName);
