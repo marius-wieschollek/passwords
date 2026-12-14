@@ -100,7 +100,7 @@
         "message": "Dosegli ste največjo dolžino 4096 znakov."
     },
     "frontend-000369": {
-        "message": "Nismo mogli najti ničesar za \"$QUERY$\"",
+        "message": "Za »$QUERY$« nismo našli ničesar",
         "placeholders": {
             "query": {
                 "content": "$1"
@@ -750,7 +750,7 @@
         "message": "Souporaba"
     },
     "frontend-000171": {
-        "message": "Predelave"
+        "message": "Revizije"
     },
     "frontend-000172": {
         "message": "Koda QR"
@@ -981,10 +981,10 @@
         }
     },
     "frontend-000245": {
-        "message": "Obnovitev revizije"
+        "message": "Obnovi to revizijo"
     },
     "frontend-000246": {
-        "message": "Obnovljena revizija"
+        "message": "Revizija obnovljena"
     },
     "frontend-000247": {
         "message": "Obnovitev revizije ni uspela"
@@ -993,10 +993,10 @@
         "message": "Ali želite obnoviti revizijo?"
     },
     "frontend-000249": {
-        "message": "V skupni rabi z vami"
+        "message": "V souporabi z vami"
     },
     "frontend-000250": {
-        "message": "V skupni rabi z vami"
+        "message": "V souporabi z drugimi"
     },
     "frontend-000251": {
         "message": "Statistika"
@@ -1008,7 +1008,7 @@
         "message": "Zadnja posodobitev"
     },
     "frontend-000254": {
-        "message": "$COUNT$ revizije",
+        "message": "$COUNT$ revizij",
         "placeholders": {
             "count": {
                 "content": "$1"
@@ -1081,7 +1081,7 @@
         "message": "Predpomnilnik gesel (0 datotek, 0 B)"
     },
     "frontend-000291": {
-        "message": "Spremenjeno"
+        "message": "Sprememba"
     },
     "frontend-000292": {
         "message": "Spremenjen"
@@ -1137,7 +1137,7 @@
         "message": "Tu se bodo prikazali izbrisani predmeti."
     },
     "frontend-000313": {
-        "message": "Gesla vam niso bila posredovana."
+        "message": "Z vami niso bila deljena nobena gesla."
     },
     "frontend-000314": {
         "message": "Niste delili nobenih gesel."
@@ -1225,7 +1225,7 @@
         "message": "Razvrsti po imenu"
     },
     "frontend-000334": {
-        "message": "Razvrsti po spremenjenem datumu"
+        "message": "Razvrsti po datumu spremembe"
     },
     "frontend-000335": {
         "message": "$PASSWORDS$ gesla",
@@ -1672,7 +1672,7 @@
         "message": "Odprite aplikacijo za gesla in jih spremenite."
     },
     "backend-000476": {
-        "message": "$STR_1$ z vami delil geslo.",
+        "message": "$STR_1$ je z vami delil geslo.",
         "placeholders": {
             "str_1": {
                 "content": "$1"
@@ -1680,7 +1680,7 @@
         }
     },
     "backend-000477": {
-        "message": "$STR_1$ z vami delil gesla za $STR_2$.",
+        "message": "$STR_1$ je z vami delil gesla $STR_2$.",
         "placeholders": {
             "str_1": {
                 "content": "$1"
@@ -1691,7 +1691,7 @@
         }
     },
     "backend-000478": {
-        "message": "$STRING_4$ in $STRING_3$ z vami delili gesla $STRING_1$.",
+        "message": "$STRING_4$ in $STRING_3$ sta z vami delila gesla $STRING_1$.",
         "placeholders": {
             "string_4": {
                 "content": "$4"
@@ -1705,7 +1705,7 @@
         }
     },
     "backend-000479": {
-        "message": "$STRING_5$, $STRING_4$ in $STRING_3$ z vami delijo gesla $STRING_1$.",
+        "message": "$STRING_5$, $STRING_4$ in $STRING_3$ so z vami delili gesla $STRING_1$.",
         "placeholders": {
             "string_5": {
                 "content": "$5"
@@ -1722,7 +1722,7 @@
         }
     },
     "backend-000480": {
-        "message": "$STRING_5$, $STRING_4$ in $STRING_2$ drugi so z vami delili gesla $STRING_1$.",
+        "message": "$STRING_5$, $STRING_4$ in $STRING_2$ drugih je z vami delilo gesla $STRING_1$.",
         "placeholders": {
             "string_5": {
                 "content": "$5"
@@ -1739,10 +1739,10 @@
         }
     },
     "backend-000481": {
-        "message": "Odprite aplikacijo Gesla in si jo oglejte."
+        "message": "Odprite aplikacijo Gesla, da si ga ogledate."
     },
     "backend-000482": {
-        "message": "Odprite aplikacijo z gesli in si jih oglejte."
+        "message": "Odprite aplikacijo Gesla, da si jih ogledate."
     },
     "backend-000483": {
         "message": "Geslo vam je bilo posredovano na $STR_1$",
@@ -1764,7 +1764,7 @@
         }
     },
     "backend-000485": {
-        "message": "Ogled gesel, ki jih imam v skupni rabi"
+        "message": "Ogled gesel, deljenih z mano"
     },
     "backend-000486": {
         "message": "Enega od vaših gesel ni bilo mogoče deliti, ker je prejemnik že imel dostop do njega."
@@ -2002,10 +2002,10 @@
         "message": "Pošiljanje e-poštnih sporočil za"
     },
     "frontend-000557": {
-        "message": "Varnostna vprašanja"
+        "message": "Varnostna opozorila"
     },
     "frontend-000558": {
-        "message": "Gesla, ki so mi bila posredovana"
+        "message": "Gesla, deljena z mano"
     },
     "frontend-000559": {
         "message": "Prikaži obvestila za"
@@ -2068,7 +2068,7 @@
         "message": "pošiljanje e-poštnih sporočil o ogroženih geslih in drugih varnostnih težavah."
     },
     "frontend-000582": {
-        "message": "vam pošilja e-poštna sporočila, ko drugi ljudje z vami delijo gesla."
+        "message": "Pošilja vam e-poštna sporočila, ko drugi ljudje z vami delijo gesla."
     },
     "frontend-000583": {
         "message": "V navigaciji vedno prikažite razdelek za globalno iskanje"
@@ -2077,7 +2077,7 @@
         "message": "obveščanje o ogroženih geslih in drugih varnostnih težavah."
     },
     "frontend-000585": {
-        "message": "vas obvesti, ko drugi ljudje z vami delijo gesla."
+        "message": "Obvesti vas, ko drugi ljudje z vami delijo gesla."
     },
     "frontend-000586": {
         "message": "Obvestilo o neuspešni operaciji v ozadju"
@@ -2278,7 +2278,7 @@
         "message": "Upravljanje naprav in aplikacij"
     },
     "backend-000644": {
-        "message": "Ogled skupnih gesel"
+        "message": "Ogled deljenih gesel"
     },
     "backend-000645": {
         "message": "Priporočena nadgradnja aplikacije"
@@ -2468,7 +2468,7 @@
         "message": "Sprememba gesla"
     },
     "settings-000694": {
-        "message": "Pogled podrobnosti gesel"
+        "message": "Ogled podrobnosti gesel"
     },
     "settings-000695": {
         "message": "Predogled spletne strani razstave"
@@ -2483,7 +2483,7 @@
         "message": "Staro geslo"
     },
     "settings-000699": {
-        "message": "Spremenjeno geslo"
+        "message": "Geslo spremenjeno"
     },
     "settings-000700": {
         "message": "Spreminjanje gesla ni uspelo"
@@ -2554,7 +2554,7 @@
         "message": "Vaše geslo je bilo uspešno spremenjeno."
     },
     "settings-000721": {
-        "message": "Omogočite možnost, da drugim uporabnikom privzeto omogočite urejanje skupnega gesla."
+        "message": "Omogočite možnost, da drugim uporabnikom privzeto omogočite urejanje deljenega gesla."
     },
     "settings-000722": {
         "message": "Omogočite možnost, da drugim uporabnikom privzeto omogočite skupno rabo gesla."
@@ -2849,7 +2849,7 @@
         "message": "Vaše geslo mora imeti vsaj 12 znakov, potrditveno geslo pa mora biti enako."
     },
     "backend-UserMigrationDescription": {
-        "message": "Dešifrirana podatkovna zbirka gesel z gesli, mapami, oznakami in nastavitvami. (Ne vključuje gesel, ki so vam bila posredovana. Ne deluje z omogočenim E2E)",
+        "message": "Dešifrirana podatkovna zbirka gesel z gesli, mapami, oznakami in nastavitvami. (Ne vključuje gesel, ki so vam bila posredovana. Ne deluje z omogočenim E2E šifriranjem.)",
         "description": "Description text for the password export option in the user migration app. Exports won't include items shared with the user and the export only works if end-to-end encryption is disabled."
     },
     "backend-ExportNotPossibleTitle": {
@@ -2877,7 +2877,7 @@
         "description": "Text of the loading animation while folders are being loaded"
     },
     "frontend-PasswordActionQrcode": {
-        "message": "Prikaži kodo Qr",
+        "message": "Prikaži kodo QR",
         "description": "Label of the action to show a qrcode for the password"
     },
     "frontend-PasswordTagAddExists": {
@@ -3174,7 +3174,7 @@
         "description": "Title of the message in the Nextcloud Dashboard Widget if current search query returns no results"
     },
     "frontend-DashboardNoResultsText": {
-        "message": "Ničesar nismo našli za \"$QUERY$\"",
+        "message": "Za »$QUERY$« nismo našli ničesar",
         "description": "Text of the message in the Nextcloud Dashboard Widget if current search query returns no results",
         "placeholders": {
             "query": {
@@ -3457,7 +3457,7 @@
         }
     },
     "frontend-CreateShareErrorAlreadyShared": {
-        "message": "\"$PASSWORD$\" se že deli z \"$RECIPIENT$\".",
+        "message": "\"$PASSWORD$\" je že deljeno z \"$RECIPIENT$\".",
         "placeholders": {
             "password": {
                 "content": "$1",
@@ -3470,7 +3470,7 @@
         }
     },
     "frontend-BatchActionShareCreatedToast": {
-        "message": "$TOTAL$ gesla deljeni $RECIPIENTS$ uporabniki.",
+        "message": "$TOTAL$ gesel deljeno $RECIPIENTS$ uporabniki.",
         "placeholders": {
             "total": {
                 "content": "$1",
@@ -3483,7 +3483,7 @@
         }
     },
     "frontend-BatchActionShareDeletedToast": {
-        "message": "Dostop preklican na $TOTAL$ gesla za $RECIPIENTS$ uporabnike.",
+        "message": "Dostop umaknjen za $TOTAL$ gesel za $RECIPIENTS$ uporabnikov.",
         "placeholders": {
             "total": {
                 "content": "$1",
@@ -3499,19 +3499,19 @@
         "message": "Deli izbrana gesla"
     },
     "frontend-BatchActionShareDialogPasswordsOnlyWarning": {
-        "message": "Delite lahko le gesla. Druge izbrane postavke ne bodo deljene"
+        "message": "Delite lahko le gesla. Druge izbrane postavke ne bodo deljene."
     },
     "frontend-BatchActionShareSelectUsersLabel": {
-        "message": "Izberite uporabnike za souporabo z"
+        "message": "Izberite uporabnike za delitev gesla"
     },
     "frontend-BatchActionShareSelectUsersPlaceholder": {
-        "message": "Vrsta za iskanje uporabnikov"
+        "message": "Vnesite ime uporabnika"
     },
     "frontend-SharePermissionView": {
-        "message": "Samo pogled"
+        "message": "Samo ogled"
     },
     "frontend-SharePermissionCustom": {
-        "message": "Lastna dovoljenja"
+        "message": "Prilagojena dovoljenja"
     },
     "frontend-ShareRevokeAccess": {
         "message": "Opomni dostop"
@@ -3523,13 +3523,13 @@
         "message": "Datum izteka"
     },
     "frontend-SharePermissionCanEdit": {
-        "message": "Uredi"
+        "message": "Lahko ureja"
     },
     "frontend-SharePermissionCanShare": {
-        "message": "Lahko delimo"
+        "message": "Lahko deli"
     },
     "frontend-BatchActionShareSubmitRevoke": {
-        "message": "Opomni dostop"
+        "message": "Odstrani dostop"
     },
     "frontend-ShareOptionsSharingOptions": {
         "message": "Možnosti souporabe"
@@ -3538,7 +3538,7 @@
         "message": "Dovoljenja"
     },
     "frontend-ShareOptionsOverwriteExisting": {
-        "message": "Nadomesti obstoječe delnice"
+        "message": "Prepiši obstoječe deljenje"
     },
     "frontend-CreateShareErrorNoPermission": {
         "message": "Nimate dovoljenja za delitev \"$PASSWORD$\" z \"$RECIPIENT$\".",
@@ -3563,10 +3563,10 @@
         "message": "Skupina uporabnikov"
     },
     "frontend-SharePermissionCanView": {
-        "message": "Pogled"
+        "message": "Lahko vidi"
     },
     "frontend-ShareDeletedToast": {
-        "message": "Delež izbrisan"
+        "message": "Delitev izbrisana"
     },
     "frontend-ShareExpirationHint": {
         "message": "Potek deleža"
@@ -3599,7 +3599,7 @@
         "message": "Geslo ni deljeno"
     },
     "frontend-SharingNoSharesText": {
-        "message": "Delnice z drugimi uporabniki se bodo pojavile tukaj."
+        "message": "Tukaj se bodo prikazale skupne rabe z drugimi uporabniki."
     },
     "frontend-ShareInfoEditable": {
         "message": "To geslo lahko uredite."
