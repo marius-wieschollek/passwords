@@ -38,7 +38,7 @@
         "message": "Izbor imena:"
     },
     "apps-000009": {
-        "message": "Kode niso skladne"
+        "message": "Kode se ne ujemajo"
     },
     "apps-000010": {
         "message": "Videti je v redu"
@@ -284,13 +284,13 @@
         "message": "Uvoz podpira samo CSV"
     },
     "backups-000042": {
-        "message": "Izvoz gesel"
+        "message": "Izvozi gesla"
     },
     "backups-000043": {
-        "message": "Izvoz map"
+        "message": "Izvozi mape"
     },
     "backups-000044": {
-        "message": "Izvozne oznake"
+        "message": "Izvozi oznake"
     },
     "backups-000045": {
         "message": "Polja po meri"
@@ -332,7 +332,7 @@
         "message": "Dodajanje vrstice za glavo"
     },
     "backups-000054": {
-        "message": "Izvozi gesla, ki so mi bila posredovana"
+        "message": "Izvozi gesla, deljena z mano"
     },
     "backups-000055": {
         "message": "Ne urejajte gesel, ki so mi bila posredovana"
@@ -341,10 +341,10 @@
         "message": "Ne uvažajte praznih polj"
     },
     "backups-000057": {
-        "message": "Zagnati izvoz"
+        "message": "Zaženi izvoz"
     },
     "backups-000058": {
-        "message": "Izvoz"
+        "message": "Izvozi"
     },
     "backups-000059": {
         "message": "Čakanje…"
@@ -361,7 +361,7 @@
         }
     },
     "backups-000062": {
-        "message": "Nič za izvoz"
+        "message": "Ni ničesar za izvoz"
     },
     "backups-000063": {
         "message": "Ni podatkov za izvoz"
@@ -545,7 +545,7 @@
         "message": "Neveljavno geslo"
     },
     "backups-000120": {
-        "message": "Neuspešno dešifriranje gesel"
+        "message": "Gesel ni bilo mogoče dešifrirati."
     },
     "backups-000121": {
         "message": "Neuspešno dešifriranje map"
@@ -667,7 +667,7 @@
         }
     },
     "backups-000143": {
-        "message": "$SERVICE$ je znano, da ustvarja napačne izvozne datoteke. Če datoteke ni mogoče razčleniti, poiščite pomoč v priročniku.",
+        "message": "Za $SERVICE$ je znano, da ustvarja napačne izvozne datoteke. Če datoteke ni mogoče razčleniti, poiščite pomoč v priročniku.",
         "placeholders": {
             "service": {
                 "content": "$1"
@@ -1146,7 +1146,7 @@
         "message": "Vaše priljubljene bodo prikazane tukaj."
     },
     "frontend-000316": {
-        "message": "Bolje je preveriti druge oddelke"
+        "message": "Bolje je preveriti druge razdelke"
     },
     "frontend-000317": {
         "message": "To je verjetno dober znak"
@@ -1426,10 +1426,10 @@
         "message": "Privzete nastavitve e-pošte"
     },
     "backend-000416": {
-        "message": "Pošiljanje e-poštnih sporočil za varnostne dogodke"
+        "message": "Pošiljaj e-pošto ob varnostnih dogodkih"
     },
     "backend-000417": {
-        "message": "Pošiljanje e-poštnih sporočil za souporabo dogodkov"
+        "message": "Pošiljaj e-pošto ob souporabi"
     },
     "backend-000418": {
         "message": "Druge nastavitve"
@@ -1784,7 +1784,7 @@
         "message": "Da bi to preprečili, teh gesel ne bomo delili."
     },
     "backend-000491": {
-        "message": "upravni dostop do vašega računa."
+        "message": "Skrbniški dostop do vašega računa."
     },
     "backend-000492": {
         "message": "$STR_1$ poskušal prijaviti v svoj račun na $STR_2$.",
@@ -1874,7 +1874,7 @@
         "message": "Izbrana storitev predogleda zahteva ključ api ali končno točko, vendar ta ni navedena."
     },
     "backend-000515": {
-        "message": "Odprite upraviteljske nastavitve in posodobite konfiguracijo ali izberite drugo storitev."
+        "message": "Odprite skrbniške nastavitve za spremembo konfiguracije ali izberite drugo storitev."
     },
     "backend-000516": {
         "message": "Odkrili smo več neuspešnih poskusov odklepanja vaše zbirke gesel s strani \"$STR_1$\".",
@@ -1888,7 +1888,7 @@
         "message": "To lahko pomeni, da nekdo poskuša vdreti v vaš račun."
     },
     "frontend-000562": {
-        "message": "Ponastavitev vseh nastavitev"
+        "message": "Ponastavi vse nastavitve"
     },
     "backend-000518": {
         "message": "Da bi preprečili nadaljnje poskuse, so bile poverilnice API tega odjemalca preklicane."
@@ -1939,7 +1939,7 @@
         "message": "Uporabniški vmesnik"
     },
     "frontend-000536": {
-        "message": "Začetni oddelek"
+        "message": "Začetni razdelek"
     },
     "frontend-000537": {
         "message": "Vsa gesla"
@@ -1954,13 +1954,13 @@
         "message": "Razvrsti po"
     },
     "frontend-000541": {
-        "message": "Polje z naslovom"
+        "message": "Naslov"
     },
     "frontend-000542": {
-        "message": "Ukrepanje z enim klikom"
+        "message": "Dejanje ob enojnem kliku"
     },
     "frontend-000543": {
-        "message": "Akcija z dvojnim klikom"
+        "message": "Dejanje ob dvojnem kliku"
     },
     "frontend-000544": {
         "message": "Kopiranje gesla"
@@ -1999,7 +1999,7 @@
         "message": "Obvestila"
     },
     "frontend-000556": {
-        "message": "Pošiljanje e-poštnih sporočil za"
+        "message": "Pošiljaj e-pošto za"
     },
     "frontend-000557": {
         "message": "Varnostna opozorila"
@@ -2017,7 +2017,7 @@
         "message": "Nevarno območje"
     },
     "frontend-000563": {
-        "message": "Ponastavitev"
+        "message": "Ponastavi"
     },
     "frontend-000564": {
         "message": "Izbriši vse"
@@ -2026,13 +2026,13 @@
         "message": "IZBRIŠITE VSE"
     },
     "frontend-000566": {
-        "message": "Zahtevana ponastavitev računa"
+        "message": "Zahtevana je ponastavitev računa"
     },
     "frontend-000569": {
-        "message": "označite gesla kot šibka, če se uporabljajo za več računov."
+        "message": "Označi gesla kot šibka, če se uporabljajo za več računov."
     },
     "frontend-000570": {
-        "message": "označite gesla kot šibka, če presežejo določeno število dni."
+        "message": "Označi gesla kot šibka, če presežejo določeno število dni."
     },
     "frontend-000571": {
         "message": "Večja moč pomeni daljša in bolj zapletena gesla."
@@ -2044,10 +2044,10 @@
         "message": "Razvrsti gesla po izbrani lastnosti, ko je izbrano razvrščanje po imenu"
     },
     "frontend-000574": {
-        "message": "Ukrep, ki se izvede ob kliku na geslo v pogledu seznama"
+        "message": "Dejanje ob kliku na geslo na seznamu"
     },
     "frontend-000575": {
-        "message": "Ukrep, ki se izvede ob dvojnem kliku na geslo v pogledu seznama"
+        "message": "Dejanje ob dvojnem kliku na geslo na seznamu"
     },
     "frontend-000576": {
         "message": "Prikaže možnosti za kopiranje gesla in uporabniškega imena v meniju"
@@ -2062,13 +2062,13 @@
         "message": "Prikaz oznak za vsako geslo v pogledu seznama. Poveča čas nalaganja"
     },
     "frontend-000580": {
-        "message": "Prikaz skritih polj po meri v obrazcu za urejanje in razdelku s podrobnostmi gesla"
+        "message": "Prikaz skritih polj po meri v obrazcu za urejanje in razdelku s podrobnostmi gesla."
     },
     "frontend-000581": {
-        "message": "pošiljanje e-poštnih sporočil o ogroženih geslih in drugih varnostnih težavah."
+        "message": "Pošiljanje e-poštnih sporočil o ogroženih geslih in drugih varnostnih težavah."
     },
     "frontend-000582": {
-        "message": "Pošilja vam e-poštna sporočila, ko drugi ljudje z vami delijo gesla."
+        "message": "Pošiljanje e-poštnih sporočila, ko drugi ljudje z vami delijo gesla."
     },
     "frontend-000583": {
         "message": "V navigaciji vedno prikažite razdelek za globalno iskanje"
@@ -2083,13 +2083,13 @@
         "message": "Obvestilo o neuspešni operaciji v ozadju"
     },
     "frontend-000587": {
-        "message": "Ponastavitev vseh nastavitev na tej strani na privzete vrednosti"
+        "message": "Ponastavi vse nastavitve na tej strani na privzete vrednosti."
     },
     "frontend-000588": {
         "message": "S tem bodo vse nastavitve ponastavljene na privzete vrednosti. Ali želite nadaljevati?"
     },
     "frontend-000589": {
-        "message": "Začnite znova in izbrišite vse konfiguracije, gesla, mape in oznake"
+        "message": "Začnite znova in izbrišite vse nastavitve, gesla, mape in oznake"
     },
     "frontend-000590": {
         "message": "Želite izbrisati vse nastavitve, gesla, mape in oznake?\nTega NE bo mogoče preklicati."
@@ -2323,19 +2323,19 @@
         "message": "Privzete varnostne nastavitve gesla"
     },
     "backend-000652": {
-        "message": "Varnostno preverjanje Hash"
+        "message": "Hash za varnostno preverjanje"
     },
     "backend-000653": {
-        "message": "Ne shranjujte gesel"
+        "message": "Ne shranjujte hashev"
     },
     "backend-000654": {
-        "message": "Shranjevanje 50 % vrednosti hasha"
+        "message": "Shrani 50 % hasha"
     },
     "backend-000655": {
-        "message": "Shranjevanje 75 % hash vrednosti"
+        "message": "Shrani 75 % hasha"
     },
     "backend-000656": {
-        "message": "Shranjevanje celotne vrednosti hash"
+        "message": "Shrani celoten hash"
     },
     "backend-000657": {
         "message": "Varnostna kopija se samodejno obnovi"
@@ -2489,7 +2489,7 @@
         "message": "Spreminjanje gesla ni uspelo"
     },
     "settings-000701": {
-        "message": "Upravna vprašanja"
+        "message": "Težave z upravljanjem"
     },
     "settings-000702": {
         "message": "Souporaba gesla"
@@ -2507,10 +2507,10 @@
         "message": "Neveljavna ponastavitvena koda"
     },
     "settings-000707": {
-        "message": "dodajanje številk v ustvarjena gesla"
+        "message": "Vključi številke v ustvarjena gesla."
     },
     "settings-000708": {
-        "message": "dodajanje posebnih znakov v ustvarjena gesla"
+        "message": "Vključi posebne znake v ustvarjena gesla."
     },
     "settings-000709": {
         "message": "Določite čas po zahtevi, preden se seja prekliče."
@@ -2519,7 +2519,7 @@
         "message": "Izberite vrsto šifriranja, ki se uporablja za šifriranje podatkov v strežniku."
     },
     "settings-000711": {
-        "message": "Zaženite čarovnika za namestitev in nastavite šifriranje gesel."
+        "message": "Zaženite čarovnika za namestitev, da nastavite šifriranje svojih gesel."
     },
     "settings-000712": {
         "message": "Spreminjanje gesla za šifriranje"
@@ -2528,7 +2528,7 @@
         "message": "V podrobnostih prikažite predogled povezanega spletnega mesta. (Ne v mobilnih telefonih)"
     },
     "settings-000714": {
-        "message": "vas obvešča o napakah v konfiguraciji in drugih upravnih težavah."
+        "message": "Obvešča vas o napakah v nastavitvah in drugih težavah pri upravljanju."
     },
     "settings-000715": {
         "message": "Vnesite \"$CODE$\" za ponastavitev računa in izbris vsega.",
@@ -2572,14 +2572,14 @@
         "message": "Izberite vrsto šifriranja, ki se uporablja za šifriranje podatkov v odjemalcu, preden se pošljejo v strežnik."
     },
     "settings-000726": {
-        "message": "SHA-1 hash se uporablja za preverjanje kršitve gesel. Delni hash lahko prepreči napade z grobo silo v primeru vdora v strežnik, vendar lahko tudi povzroči, da so varna gesla napačno prijavljena kot kršena."
+        "message": "Hash SHA-1 se uporablja za preverjanje razkritih gesel. Delni hash lahko prepreči napade z grobo silo, če je strežnik vdrt, vendar lahko povzroči tudi, da so varna gesla pomotoma prijavljena kot razkrita."
     },
     "settings-SettingsMouseWheelAction": {
-        "message": "Ukrep klikanja s koleščkom miške",
+        "message": "Dejanje ob kliku kolesca miške",
         "description": "Label in the settings for the option to select the action to be executed when a mouse wheel click is performed on a password entry"
     },
     "settings-SettingsMouseWheelActionHelp": {
-        "message": "Ukrep, ki se izvede, ko kliknete kolesce miške na vnos gesla",
+        "message": "Dejanje, ki se izvede ob kliku kolesca miške na zapis gesla",
         "description": "Help text in the settings for the option to select the action to be executed when a mouse wheel click is performed on a password entry"
     },
     "settings-SettingsCustomAction": {
@@ -2595,11 +2595,11 @@
         "description": "Label in the settings for the option to show the share tab in the details of an item"
     },
     "settings-SettingsRecoverItems": {
-        "message": "Obnovite skrite predmete",
+        "message": "Obnovi skrite zapise",
         "description": "Label of the action in the settings to recover items that are inaccessible because they were hidden"
     },
     "settings-SettingsRecoverItemsButton": {
-        "message": "Prevzem predmetov",
+        "message": "Obnovi zapise",
         "description": "Button to trigger the recover hidden items action dialog"
     },
     "settings-SettingsRecoverItemsHelp": {
@@ -2607,7 +2607,7 @@
         "description": "Help text of the action in the settings to recover items that are inaccessible because they were hidden"
     },
     "settings-RecoverItemsSelectTitle": {
-        "message": "Obnovite skrite predmete",
+        "message": "Obnovitev skritih zapisov",
         "description": "Title of the dialog where users can select which hidden items should be unhidden by the recover hidden items action"
     },
     "settings-RecoverItemsSelectText": {
@@ -2643,7 +2643,7 @@
         "description": "Label of the option to recover all hidden folders in the recover hidden items action"
     },
     "settings-RecoverItemsTagsTitle": {
-        "message": "Obnovite vse skrite oznake",
+        "message": "Obnovi vse skrite oznake",
         "description": "Title of the option to recover all hidden folders in the recover hidden items action"
     },
     "settings-RecoverItemsSuccessMessage": {
@@ -2795,7 +2795,7 @@
         "message": "Prikaži vse nastavitve"
     },
     "tutorial-000773": {
-        "message": "Preberite naše nasvete za upravitelje"
+        "message": "Preberite naše nasvete za skrbnike"
     },
     "tutorial-000774": {
         "message": "Geslo (najmanj 12 znakov)"
@@ -2857,7 +2857,7 @@
         "description": "Title of the notification when a user requested an export of the passwords app data trough the user migration app, but we can't export his data because it's end-to-end encrypted"
     },
     "backend-ExportNotPossibleText": {
-        "message": "Ker imate omogočeno šifriranje od konca do konca, gesel ni mogoče samodejno dodati v izvoz. Druga možnost je, da za izvoz podatkov uporabite funkcijo izvoza v aplikaciji.",
+        "message": "Ker imate omogočeno šifriranje od konca do konca, vaših gesel ni mogoče samodejno dodati v izvoz. Druga možnost je, da za izvoz podatkov uporabite funkcijo izvoza v aplikaciji.",
         "description": "Text of the notification when a user requested an export of the passwords app data trough the user migration app, but we can't export his data because it's end-to-end encrypted. The notification contains a link to the export feature in the app where the user can create an export manually."
     },
     "settings-SettingsPasswordPrint": {
@@ -3119,7 +3119,7 @@
         "description": "Label of the option to recover hidden items that are currently in the trash in the recover hidden items action"
     },
     "settings-RecoverItemsInvisibleTrashTitle": {
-        "message": "Obnovite skrite predmete, ki so trenutno v smeteh",
+        "message": "Obnovi skrite zapise, ki so trenutno v smeteh",
         "description": "Title of the option to recover hidden items that are currently in the trash in the recover hidden items action"
     },
     "frontend-WebAuthnLoginDisabled": {
@@ -3218,7 +3218,7 @@
         "description": "Label in the dialog to open the change password of the button to open that page"
     },
     "frontend-CSEPassphraseInsecureText": {
-        "message": "Aplikacija Gesla redno preverja, ali je geslo za šifriranje še vedno varno. Vaša trenutna geselska fraza ni varna in jo je treba takoj spremeniti."
+        "message": "Aplikacija Gesla redno preverja, ali je vaše šifrirno geslo še varno. Vaše trenutno šifrirno geslo ni varno in ga je treba takoj spremeniti."
     },
     "backend-CronSetupCheckName": {
         "message": "Preverjanje, ali strežnik izvaja opravila v ozadju s programom cron.",
@@ -3305,7 +3305,7 @@
         "message": "Dodaj med priljubljene"
     },
     "frontend-BatchActionManageTags": {
-        "message": "Upravljajte značke"
+        "message": "Upravljaj oznake"
     },
     "frontend-BatchActionDeleteItemsTitle": {
         "message": "Zbriši postavke"
@@ -3411,7 +3411,7 @@
         }
     },
     "frontend-TagPickerEmpty": {
-        "message": "Ni najdenih značk"
+        "message": "Ni najdenih oznak"
     },
     "frontend-TagPickerLoading": {
         "message": "Nalaganje"
