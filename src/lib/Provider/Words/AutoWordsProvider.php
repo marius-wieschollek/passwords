@@ -40,9 +40,11 @@ class AutoWordsProvider extends AbstractWordsProvider {
 
     public function getWords(int $strength, bool $addNumbers, bool $addSpecial): ?array {
         try {
-            $result = $this->leipzigCorporaHelper->getWords($strength, $addNumbers, $addSpecial);
-            if($result !== null) {
-                return $result;
+            if($this->leipzigCorporaHelper->isAvailable()) {
+                $result = $this->leipzigCorporaHelper->getWords($strength, $addNumbers, $addSpecial);
+                if($result !== null) {
+                    return $result;
+                }
             }
         } catch(\Throwable $e) {
             $this->logger->logException($e);
