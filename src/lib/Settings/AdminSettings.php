@@ -163,12 +163,6 @@ class AdminSettings implements ISettings {
                 'enabled' => $this->helperService->getWordsHelper(HelperService::WORDS_LOCAL)->isAvailable()
             ],
             [
-                'id'      => HelperService::WORDS_SNAKES,
-                'label'   => 'watchout4snakes.com',
-                'current' => $current === HelperService::WORDS_SNAKES,
-                'enabled' => $this->helperService->getWordsHelper(HelperService::WORDS_SNAKES)->isAvailable()
-            ],
-            [
                 'id'      => HelperService::WORDS_RANDOM,
                 'label'   => 'Random Characters',
                 'current' => $current === HelperService::WORDS_RANDOM,

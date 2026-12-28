@@ -269,11 +269,6 @@ class ServiceSettingsHelper extends AbstractSettingsHelper {
                 $this->helperService->getWordsHelper(HelperService::WORDS_LOCAL)->isAvailable()
             ),
             $this->generateOptionArray(
-                HelperService::WORDS_SNAKES,
-                $this->localisation->t('watchout4snakes.com'),
-                $this->helperService->getWordsHelper(HelperService::WORDS_SNAKES)->isAvailable()
-            ),
-            $this->generateOptionArray(
                 HelperService::WORDS_RANDOM,
                 $this->localisation->t('Random Characters'),
                 $this->helperService->getWordsHelper(HelperService::WORDS_RANDOM)->isAvailable()

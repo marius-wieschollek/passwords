@@ -15,6 +15,7 @@ use Exception;
 use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\RequestOptions;
 use OCA\Passwords\Exception\SecurityCheck\InvalidHibpApiResponseException;
+use OCA\Passwords\Services\CacheService;
 use OCA\Passwords\Services\ConfigurationService;
 use OCA\Passwords\Services\FileCacheService;
 use OCA\Passwords\Services\LoggingService;
@@ -40,9 +41,9 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
     protected CappedMemoryCache $checkedRanges;
 
     /**
-     * @var bool
+     * @var bool|null
      */
-    protected bool $isAvailable = false;
+    protected ?bool $isAvailable = null;
 
     /**
      * @param LoggingService       $logger
@@ -54,7 +55,8 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
         LoggingService           $logger,
         protected IClientService $httpClientService,
         FileCacheService         $fileCacheService,
-        ConfigurationService     $configurationService
+        ConfigurationService     $configurationService,
+        protected CacheService   $cache,
     ) {
         parent::__construct($logger, $fileCacheService, $configurationService);
         $this->checkedRanges = new CappedMemoryCache(self::RANGE_CACHE_SIZE);
@@ -67,12 +69,12 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
      * @throws Exception
      */
     public function isHashSecure(string $hash): bool {
-        if (!$this->hashStatusCache->hasKey($hash)) {
+        if(!$this->hashStatusCache->hasKey($hash)) {
             $isSecure = parent::isHashSecure($hash) && !$this->isHashInHibpDb($hash);
             $this->hashStatusCache->set($hash, $isSecure);
         }
 
-        return (bool)$this->hashStatusCache->get($hash);
+        return (bool) $this->hashStatusCache->get($hash);
     }
 
     /**
@@ -82,15 +84,15 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
     public function getHashRange(string $range): array {
         $hibpRange = $this->makeHibpRange($range);
 
-        if (!$this->checkedRanges->hasKey($hibpRange)) {
+        if(!$this->checkedRanges->hasKey($hibpRange)) {
             $hashes = $this->executeApiRequest($hibpRange);
         } else {
             $hashes = $this->checkedRanges->get($hibpRange);
         }
 
         $matchingHashes = [];
-        foreach ($hashes as $hash) {
-            if (str_starts_with($hash, $range)) {
+        foreach($hashes as $hash) {
+            if(str_starts_with($hash, $range)) {
                 $matchingHashes[] = $hash;
             }
         }
@@ -110,26 +112,33 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
      * @inheritdoc
      */
     public function isAvailable(): bool {
-        if ($this->isAvailable) {
-            return $this->isAvailable;
+        if(is_bool($this->isAvailable)) return $this->isAvailable;
+        $cached = $this->cache->get('HaveIBeenPwnedProvider::isAvailable');
+        if(is_bool($cached)) {
+            $this->isAvailable = $cached;
+
+            return $cached;
         }
 
         try {
-            $client = $this->httpClientService->newClient();
-            $response = $client->head(
+            $client    = $this->httpClientService->newClient();
+            $response  = $client->get(
                 $this->getApiUrl('fffff'),
                 [
-                    RequestOptions::HEADERS => ['User-Agent' => self::PASSWORDS_USER_AGENT],
-                    RequestOptions::TIMEOUT => 5
+                    RequestOptions::HEADERS     => ['User-Agent' => self::PASSWORDS_USER_AGENT],
+                    RequestOptions::HTTP_ERRORS => false,
+                    RequestOptions::TIMEOUT     => 5
                 ]
             );
-
-            $this->isAvailable = $response->getStatusCode() === 200;
-
-            return $this->isAvailable;
-        } catch (Throwable $e) {
-            return false;
+            $available = $response->getStatusCode() === 200;
+        } catch(Throwable $e) {
+            $available = false;
         }
+
+        $this->isAvailable = $available;
+        $this->cache->set('HaveIBeenPwnedProvider::isAvailable', $available, 300);
+
+        return $available;
     }
 
     /**
@@ -141,7 +150,7 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
     protected function isHashInHibpDb(string $hash): bool {
         $range = $this->makeHibpRange($hash);
 
-        if ($this->checkedRanges->hasKey($range)) {
+        if($this->checkedRanges->hasKey($range)) {
             return $this->checkForHashInHashes($this->checkedRanges->get($range), $hash);
         }
 
@@ -168,11 +177,11 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
      */
     protected function processResponse($response, $range): array {
         $response = explode("\n", $response);
-        $hashes = [];
-        foreach ($response as $line) {
+        $hashes   = [];
+        foreach($response as $line) {
             [$subhash,] = explode(':', $line);
 
-            $hashes[] = $range . strtolower($subhash);
+            $hashes[] = $range.strtolower($subhash);
         }
 
         return $hashes;
@@ -187,26 +196,31 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
      * @throws Exception
      */
     protected function executeApiRequest(string $range): array {
+        if(!$this->isAvailable()) throw new InvalidHibpApiResponseException();
+
         try {
-            $client = $this->httpClientService->newClient();
+            $client   = $this->httpClientService->newClient();
             $response = $client->get(
                 $this->getApiUrl($range),
-                [RequestOptions::HEADERS => ['User-Agent' => self::PASSWORDS_USER_AGENT]]
+                [
+                    RequestOptions::HEADERS     => ['User-Agent' => self::PASSWORDS_USER_AGENT],
+                    RequestOptions::TIMEOUT     => 5
+                ]
             );
-        } catch (ClientException $e) {
-            if ($e->getResponse()->getStatusCode() === 404 || $e->getResponse()->getStatusCode() === 502) {
+        } catch(ClientException $e) {
+            if($e->getResponse()->getStatusCode() === 404) {
                 $this->checkedRanges->set($range, []);
 
                 return [];
             }
 
             throw new InvalidHibpApiResponseException(null, $e);
-        } catch (Exception $e) {
+        } catch(Exception $e) {
             throw new InvalidHibpApiResponseException(null, $e);
         }
 
         $responseData = $response->getBody();
-        if (!$responseData) {
+        if(!$responseData) {
             throw new InvalidHibpApiResponseException($response);
         }
 

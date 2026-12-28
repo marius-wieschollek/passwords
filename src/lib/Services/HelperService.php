@@ -25,7 +25,6 @@ use OCA\Passwords\Provider\Words\AutoWordsProvider;
 use OCA\Passwords\Provider\Words\LeipzigCorporaProvider;
 use OCA\Passwords\Provider\Words\LocalWordsProvider;
 use OCA\Passwords\Provider\Words\RandomCharactersProvider;
-use OCA\Passwords\Provider\Words\SnakesWordsProvider;
 use OCA\Passwords\Provider\Words\WordsProviderInterface;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
@@ -54,7 +53,6 @@ class HelperService {
 
     const string WORDS_LOCAL  = 'local';
     const string WORDS_RANDOM = 'random';
-    const string WORDS_SNAKES = 'wo4snakes';
     const string WORDS_LEIPZIG = 'leipzig';
     const string WORDS_AUTO    = 'auto';
 
@@ -116,7 +114,6 @@ class HelperService {
         return match ($service) {
             self::WORDS_LOCAL => $this->container->get(LocalWordsProvider::class),
             self::WORDS_LEIPZIG => $this->container->get(LeipzigCorporaProvider::class),
-            self::WORDS_SNAKES => $this->container->get(SnakesWordsProvider::class),
             self::WORDS_RANDOM => $this->container->get(RandomCharactersProvider::class),
             default => $this->container->get(AutoWordsProvider::class),
         };
@@ -133,7 +130,7 @@ class HelperService {
      * @throws NotFoundExceptionInterface
      */
     public function getSecurityHelper(?string $service = null): SecurityCheckProviderInterface {
-        $service = $this->config->getAppValue('service/security', $service ?? self::SECURITY_HIBP);
+        if($service === null) $service = $this->config->getAppValue('service/security', self::SECURITY_HIBP);
 
         return match ($service) {
             self::SECURITY_BIG_LOCAL => $this->container->get(BigLocalDbSecurityCheckProvider::class),
