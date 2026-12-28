@@ -12,6 +12,7 @@
 namespace OCA\Passwords\Exception\Service;
 
 use Exception;
+use Throwable;
 
 class InvalidLockNameException extends Exception {
 

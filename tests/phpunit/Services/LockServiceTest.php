@@ -9,6 +9,7 @@ namespace OCA\Passwords\Services;
 
 use Exception;
 use OCA\Passwords\Encryption\Object\SseV1Encryption;
+use OCA\Passwords\Exception\Service\InvalidLockNameException;
 use OCA\Passwords\Helper\Settings\UserSettingsHelper;
 use OCA\Passwords\Helper\User\DeleteUserDataHelper;
 use OCA\Passwords\Db\SessionMapper;
@@ -107,8 +108,7 @@ class LockServiceTest extends TestCase {
     public function testRejectsInvalidLockNames(string $method, string $name): void {
         $this->lockingProvider->expects($this->never())->method($this->anything());
 
-        $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Invalid lock name length');
+        $this->expectException(InvalidLockNameException::class);
 
         $this->lockService->{$method}($name);
     }

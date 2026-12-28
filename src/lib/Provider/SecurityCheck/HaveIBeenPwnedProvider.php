@@ -69,12 +69,17 @@ class HaveIBeenPwnedProvider extends AbstractSecurityCheckProvider {
      * @throws Exception
      */
     public function isHashSecure(string $hash): bool {
-        if(!$this->hashStatusCache->hasKey($hash)) {
-            $isSecure = parent::isHashSecure($hash) && !$this->isHashInHibpDb($hash);
-            $this->hashStatusCache->set($hash, $isSecure);
-        }
+        try {
+            if(!$this->hashStatusCache->hasKey($hash)) {
+                $isSecure = parent::isHashSecure($hash) && !$this->isHashInHibpDb($hash);
+                $this->hashStatusCache->set($hash, $isSecure);
+            }
 
-        return (bool) $this->hashStatusCache->get($hash);
+            return (bool) $this->hashStatusCache->get($hash);
+        } catch(InvalidHibpApiResponseException $e) {
+            $this->hashStatusCache->remove($hash);
+            throw $e;
+        }
     }
 
     /**
