@@ -20,83 +20,11 @@ class PasswordManager {
      * @param tag
      * @returns {Promise}
      */
-    createPassword(folder = null, tag = null) {
-        return new Promise(async (resolve, reject) => {
-            let properties = this._createBlankPassword(folder, tag ? [tag]:[]),
-                _success   = (p) => {
-                    this.createPasswordFromData(p)
-                        .then(resolve)
-                        .catch(reject);
-                };
+    async createPassword(folder = null, tag = null) {
+        let properties = this.#createBlankPassword(folder, tag ? [tag]:[]),
+            _success   = async (p) => {await this.#createPasswordFromData(p);};
 
-            spawnDialog(
-                import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'),
-                {properties, _success}
-            );
-        });
-    }
-
-    _createBlankPassword(folderId = null, tags) {
-        let cseType = SettingsService.get('user.encryption.cse') === 1 ? 'CSEv1r1':'none',
-            folder  = folderId ?? '00000000-0000-0000-0000-000000000000';
-
-        return {
-            cseType,
-            username    : '',
-            password    : '',
-            label       : '',
-            url         : '',
-            folder,
-            notes       : '',
-            favorite    : false,
-            customFields: [],
-            tags,
-            hidden      : false
-        };
-    }
-
-    /**
-     *
-     * @param password
-     * @returns {Promise<any>}
-     */
-    createPasswordFromData(password) {
-        return new Promise((resolve, reject) => {
-            API.createPassword(password)
-               .then(async (data) => {
-                   ToastService.success('Password created');
-
-                   if(password.hasOwnProperty('tags')) {
-                       let model = await API.showPassword(data.id, '+tags');
-                       password.tags = model.tags;
-                   }
-
-                   password.id = data.id;
-                   password._encrypted = password.cseKey?.length > 0;
-                   password.cseKey = data.cseKey;
-                   password.cseType = data.cseType;
-                   password.status = 3;
-                   password.statusCode = 'NOT_CHECKED';
-                   password.editable = true;
-                   password.revision = data.revision;
-                   password.edited = password.created = password.updated = UtilityService.getTimestamp();
-                   if(!password.label) API._generatePasswordTitle(password);
-                   password = await API._processPassword(password);
-                   Events.fire('password.created', password);
-                   emitMultiple(['passwords:password:created', 'passwords:password:updated', 'passwords:item:updated'], password);
-                   API.showPassword(password.id)
-                      .then((data) => {
-                          password.status = data.status;
-                          password.statusCode = data.statusCode;
-                      });
-                   resolve(password);
-               })
-               .catch((e) => {
-                   LoggingService.error(e);
-                   ToastService.error('Creating password failed');
-                   reject(password);
-               });
-        });
+        this.#spawnPasswordDialog({properties, _success});
     }
 
     /**
@@ -105,48 +33,44 @@ class PasswordManager {
      * @returns {Promise}
      */
     editPassword(password) {
-        return new Promise(async (resolve, reject) => {
-            if(!password.tags) {
-                let tagData = await API.showPassword(password.id, 'model+tags');
-                password.tags = tagData.tags;
-            }
-
-            const _success = (p) => {
-                p = UtilityService.mergeObject(password, p);
-                if(!p.label) API._generatePasswordTitle(p);
-                if(password.password !== p.password) {
-                    p.edited = new Date();
+        return new Promise((resolve, reject) => {
+            const _success = async (editedPassword) => {
+                editedPassword = UtilityService.mergeObject(password, editedPassword);
+                if(!editedPassword.label) API._generatePasswordTitle(editedPassword);
+                if(password.password !== editedPassword.password) {
+                    editedPassword.edited = new Date();
                 } else {
-                    p.edited = password.edited;
+                    editedPassword.edited = password.edited;
                 }
 
-                API.updatePassword(p)
-                   .then((d) => {
-                       p.revision = d.revision;
-                       p.updated = new Date();
-                       if(password.hasOwnProperty('tags')) p.tags = password.tags;
-                       if(typeof p.customFields === 'string') p.customFields = JSON.parse(p.customFields);
+                try {
+                    let updateResult = await API.updatePassword(editedPassword);
+                    editedPassword.revision = updateResult.revision;
+                    editedPassword.updated = new Date();
 
-                       Events.fire('password.updated', p);
-                       emitMultiple(['passwords:password:updated', 'passwords:item:updated'], p);
-                       ToastService.success('Password saved');
-                       API.showPassword(p.id)
-                          .then((data) => {
-                              p.status = data.status;
-                              p.statusCode = data.statusCode;
-                          });
-                       resolve(p);
-                   })
-                   .catch((e) => {
-                       LoggingService.error(e);
-                       ToastService.error('Saving password failed');
-                       reject(password);
-                   });
+                    if(typeof editedPassword.customFields === 'string') editedPassword.customFields = JSON.parse(editedPassword.customFields);
+                } catch(e) {
+                    LoggingService.error(e);
+                    throw new Error('Saving password failed');
+                }
+
+                try {
+                    let updatedPassword = await API.showPassword(editedPassword.id);
+
+                    editedPassword.hash = updatedPassword.hash;
+                    editedPassword.status = updatedPassword.status;
+                    editedPassword.statusCode = updatedPassword.statusCode;
+                } catch(e) {
+                    LoggingService.error(e);
+                }
+
+                ToastService.success('Password saved');
+                Events.fire('password.updated', editedPassword);
+                emitMultiple(['passwords:password:updated', 'passwords:item:updated'], editedPassword);
+                resolve(editedPassword);
             };
 
-            let propsData = {properties: UtilityService.cloneObject(password), title: 'Edit password', _success, _fail: reject};
-
-            spawnDialog(import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'), propsData);
+            this.#spawnPasswordDialog({properties: UtilityService.cloneObject(password), title: 'Edit password', _success, _fail: reject});
         });
     }
 
@@ -156,36 +80,38 @@ class PasswordManager {
      * @return {Promise<unknown>}
      */
     clonePassword(password) {
-        return new Promise(async (resolve, reject) => {
-            let properties = UtilityService.cloneObject(password);
-            properties.id = null;
-            properties.status = null;
-            properties.statusCode = null;
-            properties.revision = null;
-            properties.password = null;
-            properties.updated = null;
-            properties.created = null;
-            properties.edited = null;
+        let properties = UtilityService.cloneObject(password);
+        delete properties.id;
+        delete properties.hash;
+        delete properties.status;
+        delete properties.statusCode;
+        delete properties.revision;
+        delete properties.updated;
+        delete properties.created;
+        delete properties.edited;
+        properties.password = '';
 
-            for(let customField of properties.customFields) {
-                if(customField.type === 'secret') {
-                    customField.value = '';
-                }
+        for(let customField of properties.customFields) {
+            if(customField.type === 'secret') {
+                customField.value = '';
             }
+        }
 
-            if(!properties.hasOwnProperty('tags')) {
-                let model = await API.showPassword(password.id, '+tags');
-                properties.tags = model.tags;
-            }
+        const _success = async (p) => {
+            await this.#createPasswordFromData(p);
+        };
 
-            let _success = (p) => {
-                this.createPasswordFromData(p)
-                    .then(resolve)
-                    .catch(reject);
-            };
 
-            spawnDialog(import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'), {properties, _success, _fail: reject});
-        });
+        if(properties.hasOwnProperty('tags')) {
+            this.#spawnPasswordDialog({properties, _success});
+
+        } else {
+            API.showPassword(password.id, '+tags')
+               .then((model) => {
+                   properties.tags = model.tags;
+                   this.#spawnPasswordDialog({properties, _success});
+               });
+        }
     }
 
     /**
@@ -371,6 +297,75 @@ class PasswordManager {
      */
     async viewRevision(password, revision) {
         spawnDialog(import(/* webpackChunkName: "ViewRevision" */ '@vue/Dialog/ViewRevision.vue'), {password, revision});
+    }
+
+    #createBlankPassword(folderId = null, tags) {
+        let cseType = SettingsService.get('user.encryption.cse') === 1 ? 'CSEv1r1':'none',
+            folder  = folderId ?? '00000000-0000-0000-0000-000000000000';
+
+        return {
+            cseType,
+            username    : '',
+            password    : '',
+            label       : '',
+            url         : '',
+            folder,
+            notes       : '',
+            favorite    : false,
+            customFields: [],
+            tags,
+            hidden      : false
+        };
+    }
+
+    /**
+     *
+     * @param password
+     * @returns {Promise<any>}
+     */
+    async #createPasswordFromData(password) {
+        try {
+            let newPassword = await API.createPassword(password);
+
+            password.tags = newPassword.tags;
+            password.id = newPassword.id;
+            password._encrypted = password.cseKey?.length > 0;
+            password.cseKey = newPassword.cseKey;
+            password.cseType = newPassword.cseType;
+            password.status = 3;
+            password.statusCode = 'NOT_CHECKED';
+            password.editable = true;
+            password.revision = newPassword.revision;
+            password.edited = password.created = password.updated = UtilityService.getTimestamp();
+            if(!password.label) API._generatePasswordTitle(password);
+            password = await API._processPassword(password);
+        } catch(e) {
+            LoggingService.error(e);
+            throw new Error('Saving password failed');
+        }
+
+        try {
+            let updatedPassword = await API.showPassword(password.id);
+
+            password.hash = updatedPassword.hash;
+            password.status = updatedPassword.status;
+            password.statusCode = updatedPassword.statusCode;
+        } catch(e) {
+            LoggingService.error(e);
+        }
+        ToastService.success('Password created');
+        Events.fire('password.created', password);
+        emitMultiple(['passwords:password:created', 'passwords:password:updated', 'passwords:item:updated'], password);
+
+        return password;
+    }
+
+    /**
+     *
+     * @param properties
+     */
+    #spawnPasswordDialog(properties) {
+        spawnDialog(import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'), properties);
     }
 }
 

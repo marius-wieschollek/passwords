@@ -264,7 +264,7 @@ export default new class UtilityService {
             let element = object[key];
 
             if(Array.isArray(element)) {
-                clone[key] = element.slice(0);
+                clone[key] = this.cloneObject(element);
             } else if(element instanceof Date) {
                 clone[key] = new Date(element.getTime());
             } else if(element === null) {

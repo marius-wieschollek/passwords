@@ -74,7 +74,7 @@
         "mermaid": "^12.2.0",
         "mini-css-extract-plugin": "^2.7.2",
         "node-polyfill-webpack-plugin": "4.0.0",
-        "passwords-client": "1.0.0-beta.6117",
+        "passwords-client": "1.0.0-beta.6186",
         "process": "^0.11.10",
         "qrcode.vue": "^3.11.0",
         "sass": "^1.57.1",
@@ -86,7 +86,7 @@
         "vue-material-design-icons": "^5.1.2",
         "vue-router": "^5",
         "webpack": "^5.75.0",
-        "webpack-bundle-analyzer": "^5.4.2",
+        "webpack-bundle-analyzer": "^5.4.3",
         "webpack-cli": "^6.0.1",
         "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
     },

@@ -62,7 +62,7 @@ export default class PasswordActions {
     }
 
     clone() {
-        return PasswordManager.clonePassword(this.#password);
+        PasswordManager.clonePassword(this.#password);
     }
 
     delete() {

@@ -28,13 +28,13 @@ export default new class SecurityCheckService {
     /**
      *
      * @param {String} value
-     * @returns {Promise<Boolean>}
+     * @returns {Promise<Object>}
      */
     async check(value) {
         let hash = await this.#hashService.getHash(value);
 
         if(this.#cache.hasOwnProperty(hash)) {
-            return this.#cache[hash];
+            return this.#makeResult(this.#cache[hash], hash);
         }
 
         let breachedHashes = await this.#hashService.getBreachedHashes(hash.substring(0, 5));
@@ -47,6 +47,21 @@ export default new class SecurityCheckService {
             this.#cache[hash] = false;
         }
 
-        return this.#cache[hash];
+        return this.#makeResult(this.#cache[hash], hash);
+    }
+
+    /**
+     *
+     * @param {Boolean} breached
+     * @param {String} hash
+     * @returns {{breached: boolean, hash: string, status: number, statusCode: string}}
+     */
+    #makeResult(breached, hash) {
+        return {
+            breached,
+            hash,
+            status    : breached ? 2:0,
+            statusCode: breached ? 'BREACHED':'GOOD'
+        };
     }
 };

@@ -11,9 +11,9 @@
 <template>
     <form autocomplete="off"
           v-on:keydown.enter.prevent="false"
-          v-on:submit.prevent="submitAction()"
-          v-on:keydown.ctrl.s.prevent.stop="submitAction()"
+          v-on:submit.prevent="$emit('submit')"
           class="password-edit-general"
+          ref="form"
     >
         <password-property v-model="password"/>
         <text-property v-model="username" label="UsernamePropertyLabel" placeholder="UsernamePropertyPlaceholder" maxlength="64"/>
@@ -41,7 +41,7 @@
             }
         },
 
-        emits: ['submit', 'update:modelValue'],
+        emits: ['submit', 'validity', 'update:modelValue'],
 
         data() {
             return {
@@ -54,9 +54,27 @@
             };
         },
 
+        mounted() {
+            this.$nextTick(() => {
+                this.reportValidity();
+            });
+        },
+
+        beforeUnmount() {
+            this.reportValidity();
+        },
+
         methods: {
-            submitAction() {
-                this.$emit('submit');
+            reportValidity() {
+                let validity = this.$refs.form.reportValidity();
+                this.$emit('validity', validity);
+                return validity;
+            },
+            emitUpdate(properties) {
+                this.$emit('update:modelValue', {...this.modelValue, ...properties});
+                this.$nextTick(() => {
+                    this.$emit('validity', this.$refs.form.checkValidity());
+                });
             }
         },
         watch  : {
@@ -73,32 +91,32 @@
             },
             password(password) {
                 if(password !== this.modelValue.password) {
-                    this.$emit('update:modelValue', {...this.modelValue, password});
+                    this.emitUpdate({password});
                 }
             },
             username(username) {
                 if(username !== this.modelValue.username) {
-                    this.$emit('update:modelValue', {...this.modelValue, username});
+                    this.emitUpdate({username});
                 }
             },
             label(label) {
                 if(label !== this.modelValue.label) {
-                    this.$emit('update:modelValue', {...this.modelValue, label});
+                    this.emitUpdate({label});
                 }
             },
             url(url) {
                 if(url !== this.modelValue.url) {
-                    this.$emit('update:modelValue', {...this.modelValue, url});
+                    this.emitUpdate({url});
                 }
             },
             tags(tags) {
                 if(tags !== this.modelValue.tags) {
-                    this.$emit('update:modelValue', {...this.modelValue, tags});
+                    this.emitUpdate({tags});
                 }
             },
             customFields(customFields) {
                 if(JSON.stringify(customFields) !== JSON.stringify(this.modelValue.customFields)) {
-                    this.$emit('update:modelValue', {...this.modelValue, customFields});
+                    this.emitUpdate({customFields});
                 }
             }
         }

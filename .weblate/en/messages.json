@@ -782,9 +782,6 @@
     "frontend-000226": {
         "message": "Password created"
     },
-    "frontend-000227": {
-        "message": "Creating password failed"
-    },
     "frontend-000228": {
         "message": "Edit password"
     },

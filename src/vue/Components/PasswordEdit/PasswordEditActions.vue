@@ -10,7 +10,7 @@
 
 <template>
     <div class="password-edit-actions">
-        <nc-button variant="tertiary" :ariaLabel="t('PasswordsEditSave')" :title="t('PasswordsEditSave')" @click="$emit('submit')">
+        <nc-button variant="tertiary" :ariaLabel="t('Save')" :title="t('Save')" @click="$emit('submit')" :disabled="!canSave">
             <template #icon>
                 <content-save-outline-icon :size="20"/>
             </template>
@@ -61,7 +61,8 @@
             size    : {
                 type     : String,
                 'default': 'large'
-            }
+            },
+            canSave : Boolean
         },
 
         computed: {

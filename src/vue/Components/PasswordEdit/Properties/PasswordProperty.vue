@@ -55,7 +55,7 @@
             },
             inputAttributes: {
                 type   : Object,
-                default: () => {return {required: true};}
+                default: () => {return {required: true, maxlength: 256};}
             }
         },
         data() {
@@ -95,7 +95,7 @@
                     .check(valueToCheck)
                     .then(result => {
                         if(this.value === valueToCheck) {
-                            this.secure = result === false;
+                            this.secure = result.breached === false;
                         }
                     })
                     .catch(LoggingService.catch);

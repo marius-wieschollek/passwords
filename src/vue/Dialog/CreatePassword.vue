@@ -9,22 +9,29 @@
   -->
 
 <template>
-    <nc-modal id="passwords-edit-dialog" :name="t(title)" :size="size" :closeOnClickOutside="false" v-on:close="closeWindow">
+    <nc-modal id="passwords-edit-dialog"
+              :name="t(title)"
+              :size="size"
+              :closeOnClickOutside="false"
+              v-on:keydown.ctrl.s.prevent.stop="promptSubmit"
+              v-on:close="closeWindow"
+    >
         <password-edit-actions
                 v-model:favorite="password.favorite"
                 v-model:size="size"
                 v-on:submit="submitAction"
                 v-on:restore="password = $event"
+                :can-save="saveEnabled"
         />
         <password-edit-tabs v-model:tab="tab"/>
 
         <div class="passwords-edit-tab-content">
-            <password-edit-tab-general v-model="password" v-on:submit="promptSubmit" v-if="tab === 'general'"/>
-            <password-edit-tab-notes v-model="password" v-if="tab === 'notes'"/>
-            <password-edit-tab-advanced v-model="password" v-if="tab === 'advanced'"/>
+            <password-edit-tab-general v-model="password" ref="general" v-on:validity="setValidity" v-on:submit="promptSubmit" v-show="tab === 'general'"/>
+            <password-edit-tab-notes v-model="password" v-show="tab === 'notes'"/>
+            <password-edit-tab-advanced v-model="password" v-show="tab === 'advanced'"/>
         </div>
         <div class="passwords-edit-buttons">
-            <nc-button variant="primary" type="submit" wide>
+            <nc-button variant="primary" type="button" wide @click="submitAction" :disabled="!saveEnabled">
                 {{ t('Save') }}
             </nc-button>
         </div>
@@ -34,7 +41,6 @@
 <script>
     import API from '@js/Helper/api';
     import Translate from '@vc/Translate';
-    import SettingsService from '@js/Services/SettingsService';
     import PasswordField from '@vue/Dialog/CreatePassword/PasswordField';
     import TextField from '@vue/Dialog/CreatePassword/TextField';
     import EncryptionOptions from '@vue/Dialog/CreatePassword/EncryptionOptions';
@@ -58,6 +64,7 @@
     import {defineAsyncComponent, markRaw} from "vue";
     import PasswordEditHistory from "@js/PasswordEdit/PasswordEditHistory";
     import DeveloperToolsService from "@js/Services/DeveloperToolsService";
+    import ToastService from "@js/Services/ToastService";
 
     export default {
         components: {
@@ -126,39 +133,75 @@
             DeveloperToolsService.addComponent('historyService', historyService);
             DeveloperToolsService.addComponent('dragService', dragService);
 
-            return {password: this.properties, dragService, historyService, size: 'large', tab: 'general'};
+            return {password: this.properties, dragService, historyService, size: 'large', tab: 'general', valid: false, saving: false, loading: true};
+        },
+
+        mounted() {
+            this.loadMissingFields();
+        },
+
+        computed: {
+            saveEnabled() {
+                return this.valid && !this.saving && !this.loading;
+            }
         },
 
         methods: {
+            setValidity(data) {
+                this.valid = data;
+            },
+            canSave() {
+                return !this.saving && !this.loading && this.valid && this.$refs.general.reportValidity();
+            },
+            async loadMissingFields() {
+                try {
+                    if(this.properties.id) {
+                        let missingFields = await API.showPassword(this.properties.id, 'shares+folder+tag-ids');
+                        this.password.tags = missingFields.tags ?? [];
+                        this.password.folder = missingFields.folder;
+                        this.password.share = missingFields.share ?? null;
+                        this.password.shares = missingFields.shares ?? [];
+                    } else {
+                        let folderId = this.properties.folder.hasOwnProperty('id') ? this.properties.folder.id:this.properties.folder;
+                        this.password.folder = await API.showFolder(folderId);
+                        this.password.share = null;
+                        this.password.shares = [];
+                    }
+                    this.loading = false;
+                } catch(e) {
+                    LoggingService.error(e);
+                    ToastService.error(e.message);
+                }
+            },
             promptSubmit() {
-                MessageService.confirm('Submit?', null, true)
-                              .then(res => {if(res) this.submit();});
+                if(!this.canSave()) return;
+
+                MessageService.confirm('PasswordEditSubmitText', 'PasswordEditSubmitTitle', true)
+                              .then(res => {if(res) this.submitAction();});
             },
             async submitAction() {
-                if(!this.$refs.form.checkValidity()) {
-                    return;
-                }
+                if(!this.canSave()) return;
+                this.saving = true;
 
-                let password = UtilityService.cloneObject(this.password);
-                password = API.flattenPassword(password);
-                password = API.validatePassword(password);
+                try {
+                    let password = API.validatePassword(API.flattenPassword(UtilityService.cloneObject(this.password)), true);
 
-                if(
-                    password.hidden &&
-                    this.password?.folder?.hidden === false &&
-                    !await MessageService.confirm('PwdSaveHiddenMessage', 'PwdSaveHiddenTitle', true)
-                ) {
-                    return;
-                }
-
-                if(this._success) {
-                    try {
-                        this._success(password);
-                        this.closeWindow(false);
-                    } catch(e) {
-                        LoggingService.error(e);
+                    if(password.hidden && this.password?.folder?.hidden === false &&
+                       !await MessageService.confirm('PwdSaveHiddenMessage', 'PwdSaveHiddenTitle', true)
+                    ) {
+                        this.saving = false;
+                        return;
                     }
+
+                    if(password.tags.length === 0) password.tags = [''];
+
+                    await this._success(password);
+                    this.closeWindow(false);
+                } catch(e) {
+                    LoggingService.error(e);
+                    ToastService.error('Saving password failed');
                 }
+                this.saving = false;
             },
             closeWindow(fail = true) {
                 if(fail && this._fail) {

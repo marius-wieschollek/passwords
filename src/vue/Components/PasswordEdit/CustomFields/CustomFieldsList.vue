@@ -35,6 +35,7 @@
         </template>
 
         <new-custom-field v-on:create="addCustomField" v-if="canAddNewField"/>
+        <input type="text" ref="validity" name="validity" tabindex="-1" aria-hidden="true"/>
     </div>
 </template>
 
@@ -113,8 +114,9 @@
 
                 return customFields;
             },
-            validateHardLimits(json) {
+            checkHardLimits(json) {
                 if(json.length > JSON_MAX_LIMIT) {
+                    this.$refs.validity.setCustomValidity('CustomFieldsJsonTooLongError');
                     if(Date.now() - 5000 > this.warnTime) {
                         this.warnTime = Date.now();
 
@@ -122,10 +124,9 @@
                             .alert('CustomFieldsJsonTooLongError')
                             .catch(LoggingService.catch);
                     }
-
-                    return false;
+                } else {
+                    this.$refs.validity.setCustomValidity('');
                 }
-                return true;
             }
         },
         watch   : {
@@ -134,10 +135,7 @@
                 handler(value) {
                     let flatValue  = this.flattenCustomFields(value),
                         jsonString = JSON.stringify(flatValue);
-
-                    if(!this.validateHardLimits(jsonString)) {
-                        return;
-                    }
+                    this.checkHardLimits(jsonString);
 
                     if(jsonString !== JSON.stringify(this.modelValue)) {
                         this.$emit('update:modelValue', flatValue);
@@ -155,6 +153,11 @@
 
 <style scoped lang="scss">
 .password-edit-custom-fields {
-    display : contents
+    display : contents;
+
+    input[name="validity"] {
+        position : absolute;
+        display  : none;
+    }
 }
 </style>
