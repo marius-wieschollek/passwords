@@ -13,6 +13,7 @@ import PasswordManager from "@js/Manager/PasswordManager";
 import TagManager from "@js/Manager/TagManager";
 import FolderManager from "@js/Manager/FolderManager";
 import ToastService from "@js/Services/ToastService";
+import MessageService from "@js/Services/MessageService";
 
 export default class DeleteItemsBatchAction extends BatchAction {
 

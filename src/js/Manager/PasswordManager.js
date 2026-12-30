@@ -7,6 +7,7 @@ import UtilityService from "@js/Services/UtilityService";
 import LoggingService from "@js/Services/LoggingService";
 import {emitMultiple} from "@js/Helper/event-bus";
 import {spawnDialog} from "@js/Helper/vue";
+import SettingsService from "@js/Services/SettingsService";
 
 /**
  *
@@ -21,25 +22,37 @@ class PasswordManager {
      */
     createPassword(folder = null, tag = null) {
         return new Promise(async (resolve, reject) => {
-            let properties = {},
+            let properties = this._createBlankPassword(folder, tag ? [tag]:[]),
                 _success   = (p) => {
                     this.createPasswordFromData(p)
                         .then(resolve)
                         .catch(reject);
                 };
 
-            if(folder) {
-                properties.folder = folder;
-            } else {
-                properties.folder = '00000000-0000-0000-0000-000000000000';
-            }
-            if(tag) properties.tags = [tag];
-
             spawnDialog(
                 import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'),
                 {properties, _success}
             );
         });
+    }
+
+    _createBlankPassword(folderId = null, tags) {
+        let cseType = SettingsService.get('user.encryption.cse') === 1 ? 'CSEv1r1':'none',
+            folder  = folderId ?? '00000000-0000-0000-0000-000000000000';
+
+        return {
+            cseType,
+            username    : '',
+            password    : '',
+            label       : '',
+            url         : '',
+            folder,
+            notes       : '',
+            favorite    : false,
+            customFields: [],
+            tags,
+            hidden      : false
+        };
     }
 
     /**

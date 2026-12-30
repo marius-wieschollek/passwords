@@ -16,6 +16,11 @@
           class="password-edit-general"
     >
         <password-property v-model="password"/>
+        <text-property v-model="username" label="UsernamePropertyLabel" placeholder="UsernamePropertyPlaceholder" maxlength="64"/>
+        <text-property v-model="label" label="LabelPropertyLabel" placeholder="LabelPropertyPlaceholder" maxlength="64"/>
+        <url-property v-model="url"/>
+        <tags-property v-model="tags"/>
+        <custom-fields-list v-model="customFields"/>
 
     </form>
 </template>
@@ -23,9 +28,13 @@
 
 <script>
     import PasswordProperty from "@vc/PasswordEdit/Properties/PasswordProperty.vue";
+    import TextProperty from "@vc/PasswordEdit/Properties/TextProperty.vue";
+    import TagsProperty from "@vc/PasswordEdit/Properties/TagsProperty.vue";
+    import UrlProperty from "@vc/PasswordEdit/Properties/UrlProperty.vue";
+    import CustomFieldsList from "@vc/PasswordEdit/CustomFields/CustomFieldsList.vue";
 
     export default {
-        components: {PasswordProperty},
+        components: {CustomFieldsList, UrlProperty, TagsProperty, TextProperty, PasswordProperty},
         props     : {
             modelValue: {
                 type: Object
@@ -36,7 +45,12 @@
 
         data() {
             return {
-                password: this.modelValue.password
+                password    : this.modelValue.password,
+                username    : this.modelValue.username,
+                label       : this.modelValue.label,
+                url         : this.modelValue.url,
+                tags        : this.modelValue.tags,
+                customFields: this.modelValue.customFields
             };
         },
 
@@ -46,9 +60,45 @@
             }
         },
         watch  : {
-            password(value) {
-                if(value !== this.modelValue.password) {
-                    this.$emit('update:modelValue', {...this.modelValue, password: value});
+            modelValue: {
+                deep: true,
+                handler(value) {
+                    this.password = value.password;
+                    this.username = value.username;
+                    this.label = value.label;
+                    this.url = value.url;
+                    this.tags = value.tags;
+                    this.customFields = value.customFields;
+                }
+            },
+            password(password) {
+                if(password !== this.modelValue.password) {
+                    this.$emit('update:modelValue', {...this.modelValue, password});
+                }
+            },
+            username(username) {
+                if(username !== this.modelValue.username) {
+                    this.$emit('update:modelValue', {...this.modelValue, username});
+                }
+            },
+            label(label) {
+                if(label !== this.modelValue.label) {
+                    this.$emit('update:modelValue', {...this.modelValue, label});
+                }
+            },
+            url(url) {
+                if(url !== this.modelValue.url) {
+                    this.$emit('update:modelValue', {...this.modelValue, url});
+                }
+            },
+            tags(tags) {
+                if(tags !== this.modelValue.tags) {
+                    this.$emit('update:modelValue', {...this.modelValue, tags});
+                }
+            },
+            customFields(customFields) {
+                if(JSON.stringify(customFields) !== JSON.stringify(this.modelValue.customFields)) {
+                    this.$emit('update:modelValue', {...this.modelValue, customFields});
                 }
             }
         }
@@ -58,6 +108,13 @@
 <style scoped lang="scss">
 .password-edit-general {
     display               : grid;
-    grid-template-columns : 1fr 1fr;
+    grid-template-columns : minmax(0, 1fr) minmax(0, 1fr);
+    grid-row-gap          : 1rem;
+    grid-column-gap       : 1rem;
+
+
+    @media (max-width : $width-small) {
+        grid-template-columns : 1fr;
+    }
 }
 </style>

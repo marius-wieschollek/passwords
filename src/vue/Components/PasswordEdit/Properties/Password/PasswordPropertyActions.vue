@@ -22,6 +22,7 @@
                 :options="strengthOptions"
                 :append-to-body="true"
                 :reduce="o => o.id"
+                :clearable="false"
                 uid="password-strength"
         />
         <nc-action-checkbox v-model="numbers">
@@ -30,6 +31,7 @@
         <nc-action-checkbox v-model="special">
             {{ t('Special Characters') }}
         </nc-action-checkbox>
+        <slot name="extra-actions"/>
     </nc-actions>
 </template>
 
@@ -54,9 +56,6 @@
             NcActionCheckbox
         },
         emits     : ['generate'],
-        props     : {
-            modelValue: Boolean
-        },
 
         data() {
             const client          = markRaw(ClientService.getClient().getInstance('service.password')),

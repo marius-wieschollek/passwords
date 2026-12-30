@@ -23,35 +23,6 @@
             <password-edit-tab-notes v-model="password" v-if="tab === 'notes'"/>
             <password-edit-tab-advanced v-model="password" v-if="tab === 'advanced'"/>
         </div>
-
-
-        <div class="content" v-if="tab === 'old'">
-            <form class="password-form"
-                  id="password-edit-form"
-                  v-on:keydown.enter.prevent="false"
-                  v-on:submit.prevent="submitAction()"
-                  v-on:keydown.ctrl.s.prevent.stop="submitAction()"
-                  ref="form">
-                <div class="password-form-fields">
-                    <password-field v-model="password.password" :autofocus="true"/>
-                    <text-field v-model="password.username" id="username" label="Username" icon="user" maxlength="64"/>
-                    <text-field v-model="password.label" id="label" label="Name" icon="book" maxlength="64"/>
-                    <url-field v-model="password.url" id="url" label="Website" icon="globe" maxlength="2048"/>
-                    <folder-field v-model="password.folder"/>
-                    <tags-field v-model="password.tags"/>
-                    <checkbox-field v-model="password.hidden"
-                                    id="hidden"
-                                    label="Hidden password"
-                                    checkbox-label="Don't show this password anywhere"
-                                    icon="eye-slash"
-                                    v-if="showHidden"/>
-
-                    <custom-field v-model="password.customFields[i]" v-on:delete="removeCustomField(i)" v-for="(customField, i) in password.customFields" :key="i"/>
-                    <new-custom-field @create="addCustomField" v-if="canAddField"/>
-                </div>
-                <encryption-options class="encryption-options" :password="password"/>
-            </form>
-        </div>
         <div class="passwords-edit-buttons">
             <nc-button variant="primary" type="submit" wide>
                 {{ t('Save') }}
@@ -149,39 +120,19 @@
         },
 
         data() {
-            let cseType        = SettingsService.get('user.encryption.cse') === 1 ? 'CSEv1r1':'none',
-                password       = Object.assign({cseType, notes: '', favorite: false, customFields: [], tags: [], hidden: false}, this.properties),
-                dragService    = markRaw(new CustomFieldsDragService(password)),
-                historyService = markRaw(new PasswordEditHistory(password));
+            let dragService    = markRaw(new CustomFieldsDragService()),
+                historyService = markRaw(new PasswordEditHistory(this.properties));
 
             DeveloperToolsService.addComponent('historyService', historyService);
             DeveloperToolsService.addComponent('dragService', dragService);
 
-            return {password, dragService, historyService, size: 'large', tab: 'general'};
-        },
-
-        computed: {
-            canAddField() {
-                return this.password.customFields.length < 20;
-            },
-            showHidden() {
-                return this.properties && this.properties.hidden;
-            },
-            isFolderHidden() {
-                return this.password?.folder?.hidden === true;
-            }
+            return {password: this.properties, dragService, historyService, size: 'large', tab: 'general'};
         },
 
         methods: {
             promptSubmit() {
                 MessageService.confirm('Submit?', null, true)
                               .then(res => {if(res) this.submit();});
-            },
-            addCustomField($event) {
-                this.password.customFields.push($event);
-            },
-            removeCustomField(index) {
-                this.password.customFields.splice(index, 1);
             },
             async submitAction() {
                 if(!this.$refs.form.checkValidity()) {
@@ -194,7 +145,7 @@
 
                 if(
                     password.hidden &&
-                    !this.isFolderHidden &&
+                    this.password?.folder?.hidden === false &&
                     !await MessageService.confirm('PwdSaveHiddenMessage', 'PwdSaveHiddenTitle', true)
                 ) {
                     return;
@@ -209,9 +160,6 @@
                     }
                 }
             },
-            dragDrop($event) {
-                this.dragService.end($event);
-            },
             closeWindow(fail = true) {
                 if(fail && this._fail) {
                     this._fail();
@@ -224,10 +172,7 @@
             password: {
                 deep: true,
                 handler(password) {
-                    if(typeof password.customFields === 'string') password.customFields = JSON.parse(password.customFields);
-                    if(password.customFields === null) password.customFields = [];
                     this.historyService.record(password);
-                    this.dragService.setPassword(password);
                 }
             }
         }

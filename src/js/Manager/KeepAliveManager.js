@@ -68,6 +68,7 @@ class KeepAliveManager {
     _cleanUp() {
         if(this._mode === 0) {
             clearInterval(this._timer);
+            this._timer = null;
         } else if(this._mode === 1) {
             clearInterval(this._timer);
             clearInterval(this._lockTimer);
@@ -75,9 +76,12 @@ class KeepAliveManager {
             document.body.removeEventListener('keypress', this._event, {passive: true});
             document.body.removeEventListener('click', this._event, {passive: true});
             API.events.off('api.request.before', this._event);
+            this._timer = null;
+            this._lockTimer = null;
         } else if(this._mode === 2) {
             API.events.off('api.request.before', this._event);
             clearInterval(this._lockTimer);
+            this._lockTimer = null;
         }
     }
 
@@ -89,6 +93,7 @@ class KeepAliveManager {
     _initPermanentKeepAlive() {
         this._hasTimeout = false;
         let timeout = SettingsService.get('user.session.lifetime') - 10;
+        if(this._timer) clearInterval(this._timer);
         this._timer = setInterval(() => { API.keepaliveSession(); }, timeout * 1000);
     }
 
@@ -108,6 +113,7 @@ class KeepAliveManager {
         this._event();
 
         this._lifeTime = SettingsService.get('user.session.lifetime') * 1000;
+        if(this._lockTimer) clearInterval(this._lockTimer);
         this._lockTimer = setInterval(() => { this._checkLockdown(); }, 1000);
     }
 
@@ -133,6 +139,8 @@ class KeepAliveManager {
         API.events.on('api.request.before', this._event);
         this._event();
 
+        if(this._timer) clearInterval(this._timer);
+        if(this._lockTimer) clearInterval(this._lockTimer);
         this._timer = setInterval(() => { this._sendKeepAlive(); }, 10000);
         this._lockTimer = setInterval(() => { this._checkLockdown(); }, 1000);
         this._lifeTime = SettingsService.get('user.session.lifetime') * 1000;

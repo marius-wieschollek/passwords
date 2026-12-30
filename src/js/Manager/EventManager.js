@@ -5,6 +5,7 @@ import ToastService from "@js/Services/ToastService";
 import SettingsService from '@js/Services/SettingsService';
 import MessageService from "@js/Services/MessageService";
 import LoggingService from "@js/Services/LoggingService";
+import BatchActionManager from "@js/Manager/BatchActionManager";
 
 class EventManager {
 
@@ -79,7 +80,7 @@ class EventManager {
         if(this.ignoreApiErrors) return;
 
         if(e.id === '4ad27488') {
-            API.clearSelectedItems();
+            API.clear();
 
             let current = router.currentRoute,
                 target  = {name: current.name, path: current.path, hash: current.hash, params: current.params};
@@ -90,6 +91,7 @@ class EventManager {
             router.push({name: 'Authorize', params: {target}});
 
             ToastService.error('The session has expired');
+            BatchActionManager.clearSelectedItems();
         } else if(e.response && e.response.status === 404 && e.response.url?.indexOf('service/hashes') !== -1) {
             LoggingService.info(e);
         } else if(e.response && e.response.status === 401) {

@@ -11,7 +11,7 @@
 <template>
     <div class="password-edit-property">
         <nc-password-field
-                :label="t('PasswordPropertyLabel')"
+                :label="label"
                 :placeholder="t('PasswordPropertyPlaceholder')"
                 v-model="value"
                 minlength="1"
@@ -19,9 +19,15 @@
                 :success="isSecure"
                 :helper-text="helperText"
                 v-model:visible="showPassword"
+                ref="input"
+                v-bind="inputAttributes"
         />
         <div class="options">
-            <password-property-actions v-on:generate="setGenerated"/>
+            <password-property-actions v-on:generate="setGenerated">
+                <template #extra-actions>
+                    <slot name="extra-actions"/>
+                </template>
+            </password-property-actions>
         </div>
     </div>
 </template>
@@ -42,7 +48,15 @@
         },
         emits     : ['update:modelValue'],
         props     : {
-            modelValue: String
+            modelValue     : String,
+            label          : {
+                type   : String,
+                default: () => translate('PasswordPropertyLabel')
+            },
+            inputAttributes: {
+                type   : Object,
+                default: () => {return {required: true};}
+            }
         },
         data() {
             return {
@@ -67,6 +81,9 @@
             }
         },
         methods : {
+            focus() {
+                this.$refs.input.focus();
+            },
             securityCheck() {
                 let valueToCheck = this.value;
                 if(!valueToCheck || valueToCheck?.length === 0) {

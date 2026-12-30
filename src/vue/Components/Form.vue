@@ -8,7 +8,7 @@
                 @submit="submit($event)"
                 :class="{ 'with-actions': this.hasActions }"
         >
-            <div class="message" v-if="message">{{localizedMessage}}</div>
+            <div class="message" v-if="message">{{ localizedMessage }}</div>
             <br v-else>
             <div
                     v-for="field in fields"
@@ -42,7 +42,7 @@
 
     export default {
         components: {NcButton, Translate, NcModal},
-        emits: ['submit', 'cancel', 'close'],
+        emits     : ['submit', 'cancel', 'close'],
         props     : {
             id     : {
                 type: String
@@ -54,7 +54,7 @@
                 type: String
             },
             message: {
-                type: String | Array
+                type: [String, Array]
             },
             form   : {
                 type: Object
@@ -107,7 +107,6 @@
                                     button,
                                     attributes: {
                                         name,
-                                        value,
                                         type,
                                         id,
                                         title,

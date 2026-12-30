@@ -9,63 +9,67 @@
  */
 
 export default class CustomFieldsDragService {
+    #dragEndEvent;
+    #customFields;
+    #currentFieldId;
+    #preventEventDefault;
 
     /**
-     * @param {Object} password
      */
-    constructor(password) {
-        this._field = null;
-        this._password = password;
-        this._mousemove = (e) => {
-            if(e.buttons === 0) this.end();
-        }
+    constructor() {
+        this.#currentFieldId = null;
+        this.#customFields = [];
+        this.#dragEndEvent = (e) => {this.end();}
+        this.#preventEventDefault = (e) => {e.preventDefault();}
     }
 
     /**
-     * Set the current password object with the custom fields
+     * Set the current custom fields array
      *
-     * @param {Object} password
+     * @param {Array<{Object}>} customFields
      */
-    setPassword(password) {
-        this._password = password;
+    setCustomFields(customFields) {
+        this.#customFields = customFields;
     }
 
     /**
      * Check if the given field is currently used for drag and drop
      *
-     * @param {Object} field
+     * @param {String} id
      * @returns {Boolean}
      */
-    isCurrent(field) {
-        return this._field !== null && this._field === field;
+    isCurrent(id) {
+        return this.#currentFieldId === id
     }
 
     /**
      * Start drag and drop for the given field
      *
      * @param {DragEvent} e
-     * @param {Object} field
+     * @param {String} currentFieldId
      * @param {Element} element
      */
-    start(e, field, element) {
+    start(e, currentFieldId, element) {
         e.dataTransfer.effectAllowed = 'all';
         e.dataTransfer.dropEffect = 'move';
         e.dataTransfer.setDragImage(element, 32, 32);
-        e.dataTransfer.setData('text', `${field.label}: ${field.value}`);
+        e.dataTransfer.setData( 'application/x-passwords-field', '');
 
-        this._field = field;
-        document.addEventListener('mousemove', this._mousemove, {passive: true});
+        this.#currentFieldId = currentFieldId;
+        document.addEventListener('dragend', this.#dragEndEvent, {passive: true});
+        document.addEventListener('drop', this.#preventEventDefault);
+        document.addEventListener('dragover', this.#preventEventDefault);
     }
 
     /**
      * Register drag and drop entering a custom field
      *
      * @param {DragEvent} e
-     * @param {Object} field
+     * @param {String} fieldId
      */
-    dragenter(e, field) {
-        if(!this.isCurrent(field)) {
-            this._move(this._password, this._field, field);
+    dragenter(e, fieldId) {
+        if(this.#currentFieldId && !this.isCurrent(fieldId)) {
+            this.#move(this.#customFields, this.#currentFieldId, fieldId);
         }
     }
 
@@ -73,32 +77,33 @@ export default class CustomFieldsDragService {
      * End drag and drop
      */
     end() {
-        this._field = null;
-        document.removeEventListener('mousemove', this._mousemove);
+        this.#currentFieldId = null;
+        document.removeEventListener('dragend', this.#dragEndEvent);
+        document.removeEventListener('drop', this.#preventEventDefault);
+        document.removeEventListener('dragover', this.#preventEventDefault);
     }
 
     /**
      * Moves the object to the position of target
      *
-     * @param {Object} password
-     * @param {Object} source
-     * @param {Object} target
+     * @param {Array<{Object}>} customFields
+     * @param {String} sourceId
+     * @param {String} targetId
      * @private
      */
-    _move(password, source, target) {
-        let sourceIndex = password.customFields.indexOf(source);
-        if(sourceIndex === -1) {
-            password.customFields.push(source);
-            return;
-        }
-        password.customFields.splice(sourceIndex, 1);
+    #move(customFields, sourceId, targetId) {
+        let sourceIndex = customFields.findIndex((field) => field.id === sourceId);
+        if(sourceIndex === -1) return;
 
-        let targetIndex = password.customFields.indexOf(target);
+        const sourceFields = customFields.splice(sourceIndex, 1),
+              sourceField = sourceFields[0];
+
+        let targetIndex = customFields.findIndex((field) => field.id === targetId);
         if(targetIndex !== -1) {
             if(targetIndex >= sourceIndex) targetIndex++;
-            password.customFields.splice(targetIndex, 0, source);
+            customFields.splice(targetIndex, 0, sourceField);
         } else {
-            password.customFields.push(source);
+            customFields.push(sourceField);
         }
     }
 }

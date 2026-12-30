@@ -74,7 +74,7 @@
 
                     this.breadcrumb = [
                         {path: {name: 'Backup'}, label: LocalisationService.translate('Backup and Restore')},
-                        {path: this.$route.path, label: LocalisationService.translate(data[0])}
+                        {path: this.$route.path, label: LocalisationService.translate(data)}
                     ];
                 } else {
                     this.breadcrumb = [{path: {name: 'Backup'}, label: LocalisationService.translate('Backup and Restore')}];

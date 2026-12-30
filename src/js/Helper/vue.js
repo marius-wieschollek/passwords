@@ -94,6 +94,8 @@ function spawnDialog(dialog, props = {}, options = {}) {
             }
         }
 
+        console.log(dialog);
+
         ncSpawnDialog(dialog, props, options)
             .then(resolve)
             .catch(e => handleChunkLoadingError(e, reject, dialog))
