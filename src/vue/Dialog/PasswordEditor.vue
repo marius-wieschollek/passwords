@@ -9,28 +9,27 @@
   -->
 
 <template>
-    <nc-modal id="passwords-edit-dialog"
+    <nc-modal id="passwords-editor-dialog"
               :name="t(title)"
               :size="size"
               :closeOnClickOutside="false"
               v-on:keydown.ctrl.s.prevent.stop="promptSubmit"
               v-on:close="closeWindow"
     >
-        <password-edit-actions
+        <password-editor-actions
                 v-model:favorite="password.favorite"
                 v-model:size="size"
                 v-on:submit="submitAction"
                 v-on:restore="password = $event"
                 :can-save="saveEnabled"
         />
-        <password-edit-tabs v-model:tab="tab"/>
-
-        <div class="passwords-edit-tab-content">
-            <password-edit-tab-general v-model="password" ref="general" v-on:validity="setValidity" v-on:submit="promptSubmit" v-show="tab === 'general'"/>
-            <password-edit-tab-notes v-model="password" v-show="tab === 'notes'"/>
-            <password-edit-tab-advanced v-model="password" v-show="tab === 'advanced'"/>
+        <password-editor-tabs v-model:tab="tab"/>
+        <div class="passwords-editor-tab-content">
+            <password-editor-tab-general v-model="password" ref="general" v-on:validity="setValidity" v-on:submit="promptSubmit" v-show="tab === 'general'"/>
+            <password-editor-tab-notes v-model="password" v-show="tab === 'notes'"/>
+            <password-editor-tab-advanced v-model="password" v-show="tab === 'advanced'"/>
         </div>
-        <div class="passwords-edit-buttons">
+        <div class="passwords-editor-buttons">
             <nc-button variant="primary" type="button" wide @click="submitAction" :disabled="!saveEnabled">
                 {{ t('Save') }}
             </nc-button>
@@ -40,64 +39,42 @@
 
 <script>
     import API from '@js/Helper/api';
-    import Translate from '@vc/Translate';
-    import PasswordField from '@vue/Dialog/CreatePassword/PasswordField';
-    import TextField from '@vue/Dialog/CreatePassword/TextField';
-    import EncryptionOptions from '@vue/Dialog/CreatePassword/EncryptionOptions';
-    import FavoriteField from '@vue/Dialog/CreatePassword/FavoriteField';
-    import NewCustomField from '@vue/Dialog/CreatePassword/NewCustomField';
-    import CustomField from '@vue/Dialog/CreatePassword/CustomField';
-    import UrlField from '@vue/Dialog/CreatePassword/UrlField';
-    import CustomFieldsDragService from '@js/PasswordEdit/CustomFieldsDragService';
-    import FolderField from '@vue/Dialog/CreatePassword/FolderField';
-    import TagsField from '@vue/Dialog/CreatePassword/TagsField';
-    import CheckboxField from '@vue/Dialog/CreatePassword/CheckboxField';
+    import CustomFieldsDragService from '@js/Vue/PasswordEditor/Services/CustomFieldsDragService';
     import NcModal from '@nc/NcModal';
     import NcButton from '@nc/NcButton';
     import MessageService from "@js/Services/MessageService";
     import UtilityService from "@js/Services/UtilityService";
     import LoggingService from "@js/Services/LoggingService";
-    import PasswordEditTabs from "@vc/PasswordEdit/PasswordEditTabs.vue";
-    import PasswordEditActions from "@vc/PasswordEdit/PasswordEditActions.vue";
-    import PasswordEditTabGeneral from "@vc/PasswordEdit/Tabs/PasswordEditTabGeneral.vue";
-    import PasswordEditTabLoading from "@vc/PasswordEdit/Tabs/PasswordEditTabLoading.vue";
+    import PasswordEditorTabs from "@vc/PasswordEditor/PasswordEditorTabs.vue";
+    import PasswordEditorActions from "@vc/PasswordEditor/PasswordEditorActions.vue";
+    import PasswordEditorTabGeneral from "@vc/PasswordEditor/Tabs/PasswordEditorTabGeneral.vue";
+    import PasswordEditorTabLoading from "@vc/PasswordEditor/Tabs/PasswordEditorTabLoading.vue";
     import {defineAsyncComponent, markRaw} from "vue";
-    import PasswordEditHistory from "@js/PasswordEdit/PasswordEditHistory";
+    import EditHistoryService from "@js/Vue/PasswordEditor/Services/EditHistoryService";
     import DeveloperToolsService from "@js/Services/DeveloperToolsService";
     import ToastService from "@js/Services/ToastService";
 
     export default {
         components: {
-            PasswordEditTabGeneral,
-            'password-edit-tab-notes'   : defineAsyncComponent(
+            PasswordEditorTabGeneral,
+            'password-editor-tab-notes'   : defineAsyncComponent(
                 {
-                    loader          : () => import(/* webpackChunkName: "PasswordEditTabNotes" */ '@vc/PasswordEdit/Tabs/PasswordEditTabNotes.vue'),
-                    loadingComponent: PasswordEditTabLoading,
+                    loader          : () => import(/* webpackChunkName: "PasswordEditTabNotes" */ '@vc/PasswordEditor/Tabs/PasswordEditorTabNotes.vue'),
+                    loadingComponent: PasswordEditorTabLoading,
                     delay           : 0
                 }
             ),
-            'password-edit-tab-advanced': defineAsyncComponent(
+            'password-editor-tab-advanced': defineAsyncComponent(
                 {
-                    loader          : () => import(/* webpackChunkName: "PasswordEditTabAdvanced" */ '@vc/PasswordEdit/Tabs/PasswordEditTabAdvanced.vue'),
-                    loadingComponent: PasswordEditTabLoading,
+                    loader          : () => import(/* webpackChunkName: "PasswordEditTabAdvanced" */ '@vc/PasswordEditor/Tabs/PasswordEditorTabAdvanced.vue'),
+                    loadingComponent: PasswordEditorTabLoading,
                     delay           : 0
                 }
             ),
-            CheckboxField,
-            TagsField,
-            FolderField,
-            UrlField,
-            CustomField,
-            NewCustomField,
-            FavoriteField,
-            EncryptionOptions,
-            TextField,
-            PasswordField,
-            Translate,
             NcModal,
             NcButton,
-            PasswordEditTabs,
-            PasswordEditActions
+            PasswordEditorTabs,
+            PasswordEditorActions
         },
 
         emits: ['close'],
@@ -128,7 +105,7 @@
 
         data() {
             let dragService    = markRaw(new CustomFieldsDragService()),
-                historyService = markRaw(new PasswordEditHistory(this.properties));
+                historyService = markRaw(new EditHistoryService(this.properties));
 
             DeveloperToolsService.addComponent('historyService', historyService);
             DeveloperToolsService.addComponent('dragService', dragService);
@@ -176,7 +153,7 @@
             promptSubmit() {
                 if(!this.canSave()) return;
 
-                MessageService.confirm('PasswordEditSubmitText', 'PasswordEditSubmitTitle', true)
+                MessageService.confirm('PasswordEditorSubmitText', 'PasswordEditorSubmitTitle', true)
                               .then(res => {if(res) this.submitAction();});
             },
             async submitAction() {
@@ -223,57 +200,15 @@
 </script>
 
 <style lang="scss">
-#passwords-edit-dialog {
+#passwords-editor-dialog {
     box-sizing : border-box;
 
-    .passwords-edit-tab-content {
+    .passwords-editor-tab-content {
         padding : 1rem .5rem 2rem;
     }
 
-    .passwords-edit-buttons {
+    .passwords-editor-buttons {
         padding : .5rem;
-    }
-
-    .content {
-        margin    : 1rem .5rem .5rem;
-        flex-grow : 1;
-
-        .password-form {
-            display        : flex;
-            flex-direction : column;
-            overflow-x     : auto;
-            height         : 100%;
-
-            .password-form-fields {
-                display               : grid;
-                grid-template-columns : 1fr 1fr;
-                grid-column-gap       : 2rem;
-                grid-row-gap          : 1rem;
-                margin-bottom         : 2rem;
-
-                @media all and (max-width : $width-small) {
-                    grid-template-columns : 1fr;
-                }
-            }
-
-            .encryption-options {
-                display : none;
-            }
-        }
-
-        @media (max-width : $width-extra-small) {
-            .password-form {
-                .encryption-options {
-                    display     : flex;
-                    align-items : center;
-                    margin-top  : .5rem;
-
-                    label {
-                        flex-grow : 1;
-                    }
-                }
-            }
-        }
     }
 
 }

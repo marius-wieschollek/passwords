@@ -19,7 +19,7 @@
 <script>
     import {markRaw} from "vue";
     import NcNoteCard from "@nc/NcNoteCard";
-    import MilkdownEditor from "@js/PasswordEdit/MilkdownEditor";
+    import MilkdownEditor from "@js/Vue/PasswordEditor/Components/MilkdownEditor";
 
     const MaxNotesLength = 4096;
 
@@ -263,5 +263,4 @@
         }
     }
 }
-
 </style>

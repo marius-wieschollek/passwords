@@ -31,9 +31,9 @@
         "docker:build": "docker compose build --parallel --pull && docker compose up -d",
         "shell": "docker compose exec -u www-data app bash",
         "shell:root": "docker compose exec -u www-data app bash",
-        "build": "webpack --node-env production --progress",
-        "dev": "webpack --node-env development --progress",
-        "watch": "webpack --node-env development --env features=true  --progress --watch",
+        "build": "webpack --config-node-env production --progress",
+        "dev": "webpack --config-node-env development --progress",
+        "watch": "webpack --config-node-env development --env features=true  --progress --watch",
         "build:stable": "webpack --mode=production",
         "build:testing": "webpack --mode=production --env features=true",
         "cron": "docker exec -u www-data passwords-php php -d memory_limit=2G /var/www/html/cron.php",
@@ -64,11 +64,11 @@
         "csv-hero": "^0.0.4",
         "cypress": "^16.1.0",
         "dayjs": "^1.11.23",
-        "dompurify": "3.4.17",
+        "dompurify": "3.5.2",
         "eventemitter3": "^5.0.4",
         "file-loader": "^6.2.0",
         "font-awesome": "^4.7.0",
-        "jimp": "^1.6.1",
+        "jimp": "^2.4.0",
         "jszip": "^3.10.2",
         "marked": "^4.2.2",
         "mermaid": "^12.2.0",
@@ -87,7 +87,7 @@
         "vue-router": "^5",
         "webpack": "^5.75.0",
         "webpack-bundle-analyzer": "^5.4.3",
-        "webpack-cli": "^6.0.1",
+        "webpack-cli": "^8.0.0",
         "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
     },
     "browser": {
@@ -106,11 +106,14 @@
     "license": "SEE LICENSE IN LICENSE",
     "_id": "ncpasswords@2026.12.0",
     "overrides": {
+        "@nextcloud/webpack-vue-config": {
+            "webpack-cli": "$webpack-cli"
+        },
         "micromark-extension-math": {
             "katex": "^0.19.1"
         },
         "webdav": {
-            "minimatch": "^11.0.5"
+            "minimatch": "^11.0.24"
         }
     }
 }

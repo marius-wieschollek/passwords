@@ -9,7 +9,7 @@
   -->
 
 <template>
-    <div class="password-edit-actions">
+    <div class="passwords-editor-actions">
         <nc-button variant="tertiary" :ariaLabel="t('Save')" :title="t('Save')" @click="$emit('submit')" :disabled="!canSave">
             <template #icon>
                 <content-save-outline-icon :size="20"/>
@@ -22,7 +22,7 @@
                 <star-outline-icon :size="20" v-else/>
             </template>
         </nc-button>
-        <nc-button variant="tertiary" :ariaLabel="t('PasswordEditActionExpand')" :title="t('PasswordEditActionExpand')" @click="changeSize">
+        <nc-button variant="tertiary" :ariaLabel="t('PasswordEditorActionExpand')" :title="t('PasswordEditorActionExpand')" @click="changeSize">
             <template #icon>
                 <arrow-expand-icon :size="20" v-if="size !== 'full'"/>
                 <arrow-collapse-icon :size="20" v-else/>
@@ -33,7 +33,7 @@
 
 <script>
     import NcButton from '@nc/NcButton';
-    import HistoryAction from '@vc/PasswordEdit/Actions/HistoryAction';
+    import HistoryAction from '@vc/PasswordEditor/Actions/HistoryAction';
     import ArrowExpandIcon from '@icon/ArrowExpand';
     import ArrowCollapseIcon from '@icon/ArrowCollapse';
     import StarIcon from "@icon/Star";
@@ -83,7 +83,7 @@
 </script>
 
 <style scoped lang="scss">
-.password-edit-actions {
+.passwords-editor-actions {
     background-color : var(--color-main-background);
     justify-content  : end;
     padding-top      : 4px;

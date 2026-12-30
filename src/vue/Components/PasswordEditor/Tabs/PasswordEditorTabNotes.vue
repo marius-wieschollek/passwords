@@ -15,7 +15,7 @@
 </template>
 
 <script>
-    import NotesEditor from "@vc/PasswordEdit/Notes/NotesEditor.vue";
+    import NotesEditor from "@vc/PasswordEditor/Notes/NotesEditor.vue";
 
     export default {
         components: {NotesEditor},
@@ -48,7 +48,3 @@
         }
     };
 </script>
-
-<style scoped lang="scss">
-
-</style>

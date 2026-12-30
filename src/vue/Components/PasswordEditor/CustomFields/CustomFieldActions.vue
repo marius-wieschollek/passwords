@@ -25,8 +25,8 @@
     import NcActions from '@nc/NcActions';
     import NcActionButton from '@nc/NcActionButton';
     import TrashCanOutlineIcon from "@icon/TrashCanOutline";
-    import CustomFieldType from "@vc/PasswordEdit/CustomFields/Actions/CustomFieldType.vue";
-    import CustomFieldLabel from "@vc/PasswordEdit/CustomFields/Actions/CustomFieldLabel.vue";
+    import CustomFieldType from "@vc/PasswordEditor/CustomFields/Actions/CustomFieldType.vue";
+    import CustomFieldLabel from "@vc/PasswordEditor/CustomFields/Actions/CustomFieldLabel.vue";
 
     export default {
         components: {

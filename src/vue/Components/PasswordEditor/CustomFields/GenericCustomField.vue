@@ -44,10 +44,10 @@
     import DragIcon from "@icon/Drag";
     import TextIcon from "@icon/Text";
     import PackageVariantClosedIcon from "@icon/PackageVariantClosed";
-    import CustomFieldActions from "@vc/PasswordEdit/CustomFields/CustomFieldActions.vue";
+    import CustomFieldActions from "@vc/PasswordEditor/CustomFields/CustomFieldActions.vue";
     import NcButton from '@nc/NcButton';
     import NcInputField from '@nc/NcInputField';
-    import AbstractCustomField from "@vc/PasswordEdit/CustomFields/AbstractCustomField.vue";
+    import AbstractCustomField from "@vc/PasswordEditor/CustomFields/AbstractCustomField.vue";
 
     export default {
         extends   : AbstractCustomField,

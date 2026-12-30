@@ -79,13 +79,13 @@ export default class MilkdownEditor {
     #getTopBarConfig() {
         return {
             headingOptions: [
-                {label: LocalisationService.translate('Paragraph'), level: null},
-                {label: LocalisationService.translate('Heading 1'), level: 1},
-                {label: LocalisationService.translate('Heading 2'), level: 2},
-                {label: LocalisationService.translate('Heading 3'), level: 3},
-                {label: LocalisationService.translate('Heading 4'), level: 4},
-                {label: LocalisationService.translate('Heading 5'), level: 5},
-                {label: LocalisationService.translate('Heading 6'), level: 6}
+                {label: LocalisationService.translate('NotesEditorParagraph'), level: null},
+                {label: LocalisationService.translate('NotesEditorHeading1'), level: 1},
+                {label: LocalisationService.translate('NotesEditorHeading2'), level: 2},
+                {label: LocalisationService.translate('NotesEditorHeading3'), level: 3},
+                {label: LocalisationService.translate('NotesEditorHeading4'), level: 4},
+                {label: LocalisationService.translate('NotesEditorHeading5'), level: 5},
+                {label: LocalisationService.translate('NotesEditorHeading6'), level: 6}
             ],
             buildTopBar   : (builder) => {
                 builder
@@ -112,8 +112,8 @@ export default class MilkdownEditor {
     #getCodeMirrorConfig() {
         return {
             languages,
-            searchPlaceholder: LocalisationService.translate('Search language'),
-            noResultText     : LocalisationService.translate('No result'),
+            searchPlaceholder: LocalisationService.translate('NotesEditorSearchLanguage'),
+            noResultText     : LocalisationService.translate('NotesEditorNoResult'),
             copyText         : LocalisationService.translate('Copy'),
             previewLabel     : LocalisationService.translate('Preview'),
             previewToggleText: (previewOnlyMode) => LocalisationService.translate(previewOnlyMode ? 'Edit':'Hide')
@@ -122,9 +122,9 @@ export default class MilkdownEditor {
 
     #getImageBlockConfig() {
         return {
-            blockUploadPlaceholderText : LocalisationService.translate('Paste URL'),
-            inlineUploadPlaceholderText: LocalisationService.translate('Paste URL'),
-            blockCaptionPlaceholderText: LocalisationService.translate('Add image caption'),
+            blockUploadPlaceholderText : LocalisationService.translate('NotesEditorPasteURL'),
+            inlineUploadPlaceholderText: LocalisationService.translate('NotesEditorPasteURL'),
+            blockCaptionPlaceholderText: LocalisationService.translate('NotesEditorAddImageCaption'),
             inlineConfirmButton        : LocalisationService.translate('Confirm'),
             blockConfirmButton         : LocalisationService.translate('Confirm')
         };

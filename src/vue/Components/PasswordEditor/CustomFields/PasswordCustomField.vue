@@ -41,12 +41,12 @@
     import NcButton from '@nc/NcButton';
     import NcActionButton from '@nc/NcActionButton';
     import NcActionSeparator from '@nc/NcActionSeparator';
-    import PasswordProperty from "@vc/PasswordEdit/Properties/PasswordProperty.vue";
+    import PasswordProperty from "@vc/PasswordEditor/Properties/PasswordProperty.vue";
     import DragIcon from "@icon/Drag.vue";
     import TrashCanOutlineIcon from "@icon/TrashCanOutline.vue";
-    import AbstractCustomField from "@vc/PasswordEdit/CustomFields/AbstractCustomField.vue";
-    import CustomFieldType from "@vc/PasswordEdit/CustomFields/Actions/CustomFieldType.vue";
-    import CustomFieldLabel from "@vc/PasswordEdit/CustomFields/Actions/CustomFieldLabel.vue";
+    import AbstractCustomField from "@vc/PasswordEditor/CustomFields/AbstractCustomField.vue";
+    import CustomFieldType from "@vc/PasswordEditor/CustomFields/Actions/CustomFieldType.vue";
+    import CustomFieldLabel from "@vc/PasswordEditor/CustomFields/Actions/CustomFieldLabel.vue";
 
     export default {
         extends   : AbstractCustomField,

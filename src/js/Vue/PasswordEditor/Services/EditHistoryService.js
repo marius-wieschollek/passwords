@@ -10,7 +10,7 @@
 
 import {reactive} from "vue";
 
-export default class PasswordEditHistory {
+export default class EditHistoryService {
     #historyLimit;
     #history;
     #current;

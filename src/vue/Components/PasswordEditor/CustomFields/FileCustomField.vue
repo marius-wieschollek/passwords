@@ -47,11 +47,11 @@
     import DragIcon from "@icon/Drag";
     import FolderOutlineIcon from "@icon/FolderOutline";
     import FileDocumentOutlineIcon from "@icon/FileDocumentOutline";
-    import CustomFieldActions from "@vc/PasswordEdit/CustomFields/CustomFieldActions.vue";
+    import CustomFieldActions from "@vc/PasswordEditor/CustomFields/CustomFieldActions.vue";
     import NcButton from '@nc/NcButton';
     import NcInputField from '@nc/NcInputField';
     import NcActionButton from '@nc/NcActionButton';
-    import AbstractCustomField from "@vc/PasswordEdit/CustomFields/AbstractCustomField.vue";
+    import AbstractCustomField from "@vc/PasswordEditor/CustomFields/AbstractCustomField.vue";
     import MessageService from "@js/Services/MessageService";
     import LoggingService from "@js/Services/LoggingService";
 

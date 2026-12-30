@@ -9,18 +9,18 @@
   -->
 
 <template>
-    <nc-radio-group class="password-edit-tabs" v-bind="{modelValue: tab}" v-on:update:modelValue="$emit('update:tab', $event)" hide-label>
-        <nc-radio-group-button :label="t('PasswordsEditTabGeneral')" value="general">
+    <nc-radio-group class="passwords-editor-tabs" v-bind="{modelValue: tab}" v-on:update:modelValue="$emit('update:tab', $event)" hide-label>
+        <nc-radio-group-button :label="t('PasswordsEditorTabGeneral')" value="general">
             <template #icon>
                 <account-key-outline-icon :size="20"/>
             </template>
         </nc-radio-group-button>
-        <nc-radio-group-button :label="t('PasswordsEditTabNotes')" value="notes">
+        <nc-radio-group-button :label="t('PasswordsEditorTabNotes')" value="notes">
             <template #icon>
                 <text-icon :size="20"/>
             </template>
         </nc-radio-group-button>
-        <nc-radio-group-button :label="t('PasswordsEditTabAdvanced')" value="advanced">
+        <nc-radio-group-button :label="t('PasswordsEditorTabAdvanced')" value="advanced">
             <template #icon>
                 <tune-variant-icon :size="20"/>
             </template>
@@ -56,7 +56,7 @@
 </script>
 
 <style scoped lang="scss">
-.password-edit-tabs {
+.passwords-editor-tabs {
     background-color : var(--color-main-background);
     position         : sticky;
     top              : 2.55rem;

@@ -38,7 +38,7 @@
     import LoggingService from "@js/Services/LoggingService";
     import {translate} from "@js/Services/LocalisationService";
     import SyncIcon from "@icon/Sync";
-    import PasswordPropertyActions from "@vc/PasswordEdit/Properties/Password/PasswordPropertyActions.vue";
+    import PasswordPropertyActions from "@vc/PasswordEditor/Properties/Password/PasswordPropertyActions.vue";
 
     export default {
         components: {

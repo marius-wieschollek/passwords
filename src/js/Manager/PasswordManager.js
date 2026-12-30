@@ -365,7 +365,7 @@ class PasswordManager {
      * @param properties
      */
     #spawnPasswordDialog(properties) {
-        spawnDialog(import(/* webpackChunkName: "CreatePassword" */ '@vue/Dialog/CreatePassword.vue'), properties);
+        spawnDialog(import(/* webpackChunkName: "PasswordEditor" */ '@vue/Dialog/PasswordEditor.vue'), properties);
     }
 }
 

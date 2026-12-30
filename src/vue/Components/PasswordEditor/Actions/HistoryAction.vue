@@ -61,12 +61,12 @@
                 }
 
                 let fields = historyEntry.changes.map(text => text.capitalize()).join(', '),
-                    text   = historyEntry.restored ? 'Restored {fields}':'Changed {fields}';
+                    text   = historyEntry.restored ? 'HistoryActionRestored':'HistoryActionChanged';
                 return LocalisationService.translate(text, {fields});
             },
             restoreRevision(historyEntry) {
                 MessageService.confirm(
-                    ['Restore version from {time}', {time: LocalisationService.formatDateTime(historyEntry.time)}]
+                    ['HistoryActionRestoreConfirm', {time: LocalisationService.formatDateTime(historyEntry.time)}]
                 ).then(() => {
                     let revision = this.historyService.rollback(historyEntry.id);
                     if(revision) {

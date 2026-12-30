@@ -9,7 +9,7 @@
   -->
 
 <template>
-    <div class="password-edit-loading">
+    <div class="passwords-editor-loading">
         <nc-loading-icon :size="64" />
     </div>
 </template>
@@ -23,7 +23,7 @@
 </script>
 
 <style scoped lang="scss">
-.password-edit-loading {
+.passwords-editor-loading {
     margin-top : 1rem;
 }
 </style>

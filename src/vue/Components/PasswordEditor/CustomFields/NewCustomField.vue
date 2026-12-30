@@ -73,7 +73,7 @@
     import NcInputField from '@nc/NcInputField';
     import CogOutlineIcon from "vue-material-design-icons/CogOutline";
     import LabelOutlineIcon from "vue-material-design-icons/LabelOutline";
-    import {options} from "@js/Vue/CustomFieldType";
+    import {options} from "@js/Vue/PasswordEditor/Mixins/CustomFieldType";
 
     export default {
         components: {

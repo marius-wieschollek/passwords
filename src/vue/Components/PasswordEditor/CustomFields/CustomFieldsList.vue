@@ -40,12 +40,12 @@
 </template>
 
 <script>
-    import NewCustomField from "@vc/PasswordEdit/CustomFields/NewCustomField.vue";
+    import NewCustomField from "@vc/PasswordEditor/CustomFields/NewCustomField.vue";
     import UuidHelper from "@js/Helper/UuidHelper";
-    import GenericCustomField from "@vc/PasswordEdit/CustomFields/GenericCustomField.vue";
-    import PasswordCustomField from "@vc/PasswordEdit/CustomFields/PasswordCustomField.vue";
-    import FileCustomField from "@vc/PasswordEdit/CustomFields/FileCustomField.vue";
-    import {showDataOption} from "@js/Vue/CustomFieldType";
+    import GenericCustomField from "@vc/PasswordEditor/CustomFields/GenericCustomField.vue";
+    import PasswordCustomField from "@vc/PasswordEditor/CustomFields/PasswordCustomField.vue";
+    import FileCustomField from "@vc/PasswordEditor/CustomFields/FileCustomField.vue";
+    import {showDataOption} from "@js/Vue/PasswordEditor/Mixins/CustomFieldType";
     import MessageService from "@js/Services/MessageService";
     import LoggingService from "@js/Services/LoggingService";
 

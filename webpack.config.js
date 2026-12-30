@@ -19,7 +19,7 @@ let webpack                    = require('webpack'),
     BundleAnalyzerPlugin       = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 
 module.exports = (env = {}, argv = {}) => {
-    // "build"/"watch" pass --node-env, "build:stable"/"build:testing" pass --mode
+    // "build"/"watch" pass --config-node-env, "build:stable"/"build:testing" pass --mode
     let mode       = argv.mode || process.env.NODE_ENV || 'production',
         production = mode === 'production';
     console.log('Production: ', production);

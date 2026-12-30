@@ -30,7 +30,7 @@
 <script>
     import NcActionInput from '@nc/NcActionInput';
     import CogOutlineIcon from "@icon/CogOutline";
-    import {options} from "@js/Vue/CustomFieldType";
+    import {options} from "@js/Vue/PasswordEditor/Mixins/CustomFieldType";
 
     export default {
         name      : "NcActionCustomFieldType",

@@ -12,7 +12,7 @@
     <form autocomplete="off"
           v-on:keydown.enter.prevent="false"
           v-on:submit.prevent="$emit('submit')"
-          class="password-edit-general"
+          class="passwords-editor-general"
           ref="form"
     >
         <password-property v-model="password"/>
@@ -27,11 +27,11 @@
 
 
 <script>
-    import PasswordProperty from "@vc/PasswordEdit/Properties/PasswordProperty.vue";
-    import TextProperty from "@vc/PasswordEdit/Properties/TextProperty.vue";
-    import TagsProperty from "@vc/PasswordEdit/Properties/TagsProperty.vue";
-    import UrlProperty from "@vc/PasswordEdit/Properties/UrlProperty.vue";
-    import CustomFieldsList from "@vc/PasswordEdit/CustomFields/CustomFieldsList.vue";
+    import PasswordProperty from "@vc/PasswordEditor/Properties/PasswordProperty.vue";
+    import TextProperty from "@vc/PasswordEditor/Properties/TextProperty.vue";
+    import TagsProperty from "@vc/PasswordEditor/Properties/TagsProperty.vue";
+    import UrlProperty from "@vc/PasswordEditor/Properties/UrlProperty.vue";
+    import CustomFieldsList from "@vc/PasswordEditor/CustomFields/CustomFieldsList.vue";
 
     export default {
         components: {CustomFieldsList, UrlProperty, TagsProperty, TextProperty, PasswordProperty},
@@ -124,7 +124,7 @@
 </script>
 
 <style scoped lang="scss">
-.password-edit-general {
+.passwords-editor-general {
     display               : grid;
     grid-template-columns : minmax(0, 1fr) minmax(0, 1fr);
     grid-row-gap          : 1rem;
