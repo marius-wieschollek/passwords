@@ -3635,5 +3635,176 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Bontás"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Jelszó mentése"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Kérjük, erősítse meg a jelszó mentését."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Jellemzők"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Megjegyzések"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Haladó"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Jelszó"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Jelszó hozzáadása"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Ez a jelszó szerepel az adatlopási esetekben, ezért ki kell cserélni"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Felhasználónév"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Felhasználónév hozzáadása"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Név"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "A jelszóbejegyzés neve"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Weboldal"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Weboldal hozzáadása"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Tulajdonság hozzáadása"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Hozzáadás"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Név"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Címke"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Típus"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Válassza ki a mezőtípust"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Tartalomjegyzék"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Kattintson a fájl kiválasztásához"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Fájl kiválasztása"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Az egyéni mezők adatai meghaladják az egyéni mezők maximális hosszát. A folytatáshoz kérjük, távolítson el mezőket, vagy rövidítse le az adatokat."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Szerkesztési előzmények"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Nincs változás"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "$FIELDS$ módosítva",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Visszaállítva $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Vissza szeretne térni a $TIME$ verzióra?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Bekezdés"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "1. sz. címsor"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "2. sz. címsor"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "3. sz. címsor"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "4. fejezet"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "5. fejezet"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "6. fejezet"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Keresési nyelv"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Nincs találat"
+    },
+    "frontend-Copy": {
+        "message": "Másolás"
+    },
+    "frontend-Preview": {
+        "message": "Előnézet"
+    },
+    "frontend-Hide": {
+        "message": "Elrejtés"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "URL beillesztése"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Képaláírás hozzáadása"
+    },
+    "frontend-Confirm": {
+        "message": "Megerősítés"
+    },
+    "frontend-Email": {
+        "message": "E-mail"
+    },
+    "frontend-Low": {
+        "message": "Alacsony"
+    },
+    "frontend-Medium": {
+        "message": "Közepes"
+    },
+    "frontend-High": {
+        "message": "Magas"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Ez a jelszó nem szerkeszthető"
     }
 }
