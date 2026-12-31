@@ -3540,5 +3540,146 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "展開"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "儲存密碼"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "請確認以儲存密碼資料。"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "進階"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "新增密碼"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "此密碼曾出現在資料外洩事件中，應予以更換"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "新增使用者名稱"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "密碼條目的名稱"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "新增網站"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "新增屬性"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "新增"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "選擇欄位類型"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "點擊以選取檔案"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "選擇檔案"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "自訂欄位的資料超過自訂欄位的最大長度限制。請刪除部分欄位或縮短資料長度，以便繼續操作。"
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "編輯歷史"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "沒有變更"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "已修改 $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "已還原 $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "還原至$TIME$ 所對應的版本嗎？",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "段落"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "標題 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "第二級標題"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "第 3 級標題"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "標題 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "第 5 節"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "標題 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "搜尋語言"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "沒有結果"
+    },
+    "frontend-Copy": {
+        "message": "複製"
+    },
+    "frontend-Preview": {
+        "message": "預覽"
+    },
+    "frontend-Hide": {
+        "message": "隱藏"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "貼上網址"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "新增圖片說明"
+    },
+    "frontend-Confirm": {
+        "message": "確認"
+    },
+    "frontend-Email": {
+        "message": "電子郵件"
+    },
+    "frontend-Low": {
+        "message": "低"
+    },
+    "frontend-Medium": {
+        "message": "中"
+    },
+    "frontend-High": {
+        "message": "高"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "此密碼無法編輯"
     }
 }
