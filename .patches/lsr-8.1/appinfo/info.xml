@@ -121,7 +121,7 @@ Sie können auch einzelne Passwörter mit anderen Nutzern teilen.
     <donation>https://ko-fi.com/mariusdavid</donation>
     <dependencies>
         <php min-version="8.1" max-version="8.6" />
-        <nextcloud min-version="30" max-version="36" />
+        <nextcloud min-version="30" max-version="35" />
     </dependencies>
     <background-jobs>
         <job>OCA\Passwords\Cron\CheckPasswordsJob</job>
