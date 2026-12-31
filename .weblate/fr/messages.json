@@ -545,9 +545,6 @@
     "frontend-000226": {
         "message": "Mot de passe créé"
     },
-    "frontend-000227": {
-        "message": "Le mot de passe n’a pas pu être créé"
-    },
     "frontend-000228": {
         "message": "Modifier le mot de passe"
     },
@@ -1193,9 +1190,6 @@
     },
     "backend-000403": {
         "message": "Caractères Aléatoires"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

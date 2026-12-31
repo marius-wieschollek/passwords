@@ -814,9 +814,6 @@
     "frontend-000226": {
         "message": "Utworzone hasło"
     },
-    "frontend-000227": {
-        "message": "Tworzenie hasła nie powiodło się"
-    },
     "frontend-000228": {
         "message": "Edytuj hasło"
     },
@@ -1431,9 +1428,6 @@
     },
     "backend-000403": {
         "message": "Losowe postacie"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Kolekcja Corpora Leipzig"

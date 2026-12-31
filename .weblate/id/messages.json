@@ -800,9 +800,6 @@
     "frontend-000226": {
         "message": "Kata sandi dibuat"
     },
-    "frontend-000227": {
-        "message": "Membuat kata sandi gagal"
-    },
     "frontend-000228": {
         "message": "Edit kata sandi"
     },
@@ -1417,9 +1414,6 @@
     },
     "backend-000403": {
         "message": "Karakter Acak"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Koleksi Leipzig Corpora"

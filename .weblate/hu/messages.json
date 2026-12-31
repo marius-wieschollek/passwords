@@ -795,9 +795,6 @@
     "frontend-000226": {
         "message": "Létrehozott jelszó"
     },
-    "frontend-000227": {
-        "message": "A jelszó létrehozása sikertelen"
-    },
     "frontend-000228": {
         "message": "Jelszó szerkesztése"
     },
@@ -1418,9 +1415,6 @@
     },
     "backend-000403": {
         "message": "Véletlenszerű karakterek"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Lipcsei Korpuszgyűjtemény"

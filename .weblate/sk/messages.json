@@ -786,9 +786,6 @@
     "frontend-000226": {
         "message": "Vytvorené heslo"
     },
-    "frontend-000227": {
-        "message": "Vytvorenie hesla zlyhalo"
-    },
     "frontend-000228": {
         "message": "Upraviť heslo"
     },
@@ -1409,9 +1406,6 @@
     },
     "backend-000403": {
         "message": "Náhodné znaky"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Lipská zbierka korpusov"

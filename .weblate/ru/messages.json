@@ -532,9 +532,6 @@
     "frontend-000226": {
         "message": "Пароль создан"
     },
-    "frontend-000227": {
-        "message": "Не удалось создать пароль"
-    },
     "frontend-000228": {
         "message": "Изменить пароль"
     },
@@ -1162,9 +1159,6 @@
     },
     "backend-000403": {
         "message": "Случайные символы"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

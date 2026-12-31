@@ -738,9 +738,6 @@
     "frontend-000226": {
         "message": "Heslo vytvořeno"
     },
-    "frontend-000227": {
-        "message": "Vytváření hesla se nezdařilo"
-    },
     "frontend-000228": {
         "message": "Upravit heslo"
     },
@@ -1347,9 +1344,6 @@
     },
     "backend-000403": {
         "message": "Náhodné znaky"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

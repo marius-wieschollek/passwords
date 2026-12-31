@@ -911,9 +911,6 @@
     "frontend-000226": {
         "message": "Ustvarjeno geslo"
     },
-    "frontend-000227": {
-        "message": "Ustvarjanje gesla ni uspelo"
-    },
     "frontend-000228": {
         "message": "Urejanje gesla"
     },
@@ -1388,9 +1385,6 @@
     },
     "backend-000403": {
         "message": "Naključni znaki"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipziška zbirka korpusov"

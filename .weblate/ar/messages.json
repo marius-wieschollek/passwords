@@ -1232,9 +1232,6 @@
     "backend-000403": {
         "message": "المصنفات العشوائية"
     },
-    "backend-000404": {
-        "message": "الساعة 4:"
-    },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"
     },
@@ -3076,9 +3073,6 @@
     },
     "frontend-000226": {
         "message": "كلمة سر خلقت"
-    },
-    "frontend-000227": {
-        "message": "اختراق كلمة السر"
     },
     "frontend-000231": {
         "message": "كلمة المرور"

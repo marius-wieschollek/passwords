@@ -734,9 +734,6 @@
     "frontend-000226": {
         "message": "Password creata"
     },
-    "frontend-000227": {
-        "message": "Impossibile creare password"
-    },
     "frontend-000228": {
         "message": "Modifica password"
     },
@@ -1343,9 +1340,6 @@
     },
     "backend-000403": {
         "message": "Caratteri casuali"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

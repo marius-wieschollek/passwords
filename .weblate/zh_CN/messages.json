@@ -1119,9 +1119,6 @@
     "frontend-000226": {
         "message": "密码已创建"
     },
-    "frontend-000227": {
-        "message": "创建密码失败"
-    },
     "frontend-000228": {
         "message": "编辑密码"
     },
@@ -1728,9 +1725,6 @@
     },
     "backend-000403": {
         "message": "随机字符"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

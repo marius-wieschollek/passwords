@@ -791,9 +791,6 @@
     "frontend-000226": {
         "message": "Salasana luotu"
     },
-    "frontend-000227": {
-        "message": "Salasanan luominen epäonnistui"
-    },
     "frontend-000228": {
         "message": "Muokkaa salasanaa"
     },
@@ -1411,9 +1408,6 @@
     },
     "backend-000403": {
         "message": "Satunnaisia merkkejä"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

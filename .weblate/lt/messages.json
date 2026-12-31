@@ -798,9 +798,6 @@
     "frontend-000226": {
         "message": "Sukurtas slaptažodis"
     },
-    "frontend-000227": {
-        "message": "Nepavyko sukurti slaptažodžio"
-    },
     "frontend-000228": {
         "message": "Redaguoti slaptažodį"
     },
@@ -1430,9 +1427,6 @@
     },
     "backend-000403": {
         "message": "Atsitiktiniai simboliai"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipcigo korpusų rinkinys"

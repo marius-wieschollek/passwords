@@ -607,9 +607,6 @@
     "frontend-000226": {
         "message": "Lösenord skapat"
     },
-    "frontend-000227": {
-        "message": "Misslyckadess med att skapa lösenord"
-    },
     "frontend-000228": {
         "message": "Editera lösenord"
     },
@@ -1298,9 +1295,6 @@
     },
     "backend-000403": {
         "message": "Slumpmässiga tecken"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

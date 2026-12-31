@@ -828,9 +828,6 @@
     "frontend-000226": {
         "message": "Passwort erstellt"
     },
-    "frontend-000227": {
-        "message": "Erstellen des Passworts fehlgeschlagen"
-    },
     "frontend-000228": {
         "message": "Passwort bearbeiten"
     },
@@ -1516,9 +1513,6 @@
     },
     "backend-000403": {
         "message": "Zufällige Buchstaben"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

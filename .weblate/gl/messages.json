@@ -782,9 +782,6 @@
     "frontend-000218": {
         "message": "Produciuse un fallo ao gardar a etiqueta"
     },
-    "frontend-000227": {
-        "message": "Produciuse un fallo ao crear o contrasinal"
-    },
     "frontend-000228": {
         "message": "Editar contrasinal"
     },
@@ -1450,9 +1447,6 @@
     },
     "backend-000403": {
         "message": "Caracteres ao chou"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Colección de corpus de Leipzig"

@@ -792,9 +792,6 @@
     "frontend-000226": {
         "message": "Adgangskode oprettet"
     },
-    "frontend-000227": {
-        "message": "Oprettelse af adgangskode mislykkedes"
-    },
     "frontend-000228": {
         "message": "Rediger adgangskode"
     },
@@ -1415,9 +1412,6 @@
     },
     "backend-000403": {
         "message": "Tilfældige tegn"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"

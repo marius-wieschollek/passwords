@@ -293,9 +293,6 @@
     "frontend-000226": {
         "message": "Senha criada"
     },
-    "frontend-000227": {
-        "message": "Falha ao criar senha"
-    },
     "frontend-000228": {
         "message": "Editar senha"
     },
@@ -944,9 +941,6 @@
     },
     "backend-000403": {
         "message": "Personagens Aleatórios"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Coleção Leipzig Corpora"

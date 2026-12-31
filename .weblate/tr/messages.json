@@ -839,9 +839,6 @@
     "frontend-000226": {
         "message": "Şifre oluşturuldu"
     },
-    "frontend-000227": {
-        "message": "Parola oluşturma başarısız oldu"
-    },
     "frontend-000228": {
         "message": "Parolayı düzenle"
     },
@@ -1442,9 +1439,6 @@
     },
     "backend-000403": {
         "message": "Rastgele Karakterler"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Koleksiyonu"

@@ -402,9 +402,6 @@
     "backend-000403": {
         "message": "Random Characters"
     },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
-    },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"
     },
@@ -2306,9 +2303,6 @@
     },
     "frontend-000226": {
         "message": "Password created"
-    },
-    "frontend-000227": {
-        "message": "Creating password failed"
     },
     "frontend-000228": {
         "message": "Edit password"
