@@ -3635,5 +3635,176 @@
                 "description": "Name of the recipient"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Perluas"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Simpan kata sandi"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Silakan konfirmasi untuk menyimpan entri kata sandi."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Sifat-sifat"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Catatan"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Lanjutan"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Kata sandi"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Tambahkan kata sandi"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Kata sandi ini muncul dalam kasus kebocoran data dan sebaiknya diganti"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Nama Pengguna"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Tambahkan nama pengguna"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nama"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Nama entri kata sandi"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Situs Web"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Tambahkan situs web"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Tambahkan properti"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Tambahkan"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nama"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Label"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Jenis"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Pilih jenis bidang"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Daftar Isi"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Klik untuk memilih berkas"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Pilih berkas"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Data pada kolom khusus melebihi batas panjang maksimum untuk kolom khusus. Silakan hapus beberapa kolom atau persingkat data tersebut agar dapat melanjutkan."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Riwayat pengeditan"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Tidak ada perubahan"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Diubah $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Dibatalkan $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Kembali ke versi dari $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Paragraf"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Judul 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Judul 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Judul 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Judul 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Judul 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Judul 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Pilih bahasa"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Tidak ada hasil"
+    },
+    "frontend-Copy": {
+        "message": "Salin"
+    },
+    "frontend-Preview": {
+        "message": "Pratinjau"
+    },
+    "frontend-Hide": {
+        "message": "Sembunyikan"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Tempelkan URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Tambahkan keterangan gambar"
+    },
+    "frontend-Confirm": {
+        "message": "Konfirmasi"
+    },
+    "frontend-Email": {
+        "message": "Email"
+    },
+    "frontend-Low": {
+        "message": "Rendah"
+    },
+    "frontend-Medium": {
+        "message": "Sedang"
+    },
+    "frontend-High": {
+        "message": "Tinggi"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Kata sandi ini tidak dapat diedit"
     }
 }
