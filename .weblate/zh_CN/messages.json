@@ -3665,5 +3665,146 @@
     },
     "frontend-CustomFieldValuePlaceholder": {
         "message": "内容"
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "展开"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "保存密码"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "请确认以保存密码信息。"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "添加密码"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "该密码出现在数据泄露事件中，应予以更换"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "添加用户名"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "密码条目的名称"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "添加网站"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "添加属性"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "添加"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "类型"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "选择字段类型"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "点击选择文件"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "选择文件"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "自定义字段的数据超出了自定义字段的最大长度限制。请删除字段或缩短数据长度，以便继续操作。"
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "编辑历史"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "无更改"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "已修改 $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "已撤销 $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "恢复到$TIME$的版本？",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "段落"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "标题 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "二级标题"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "三级标题"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "标题 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "标题 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "标题 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "搜索语言"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "没有结果"
+    },
+    "frontend-Copy": {
+        "message": "复制"
+    },
+    "frontend-Preview": {
+        "message": "预览"
+    },
+    "frontend-Hide": {
+        "message": "隐藏"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "粘贴网址"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "添加图片说明"
+    },
+    "frontend-Confirm": {
+        "message": "确认"
+    },
+    "frontend-Email": {
+        "message": "电子邮件"
+    },
+    "frontend-Low": {
+        "message": "低"
+    },
+    "frontend-Medium": {
+        "message": "中"
+    },
+    "frontend-High": {
+        "message": "高"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "此密码不可编辑"
     }
 }
