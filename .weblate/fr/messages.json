@@ -3791,5 +3791,20 @@
     },
     "frontend-High": {
         "message": "Haute"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Type"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Contenu"
+    },
+    "frontend-Email": {
+        "message": "Courriel :"
+    },
+    "frontend-Low": {
+        "message": "Faible"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
     }
 }
