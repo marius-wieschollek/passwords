@@ -3538,5 +3538,146 @@
                 "description": "Name of the recipient"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Expandir"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Desa la contrasenya"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Confirmeu per desar la introducció de la contrasenya."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Afegir contrasenya"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Aquesta contrasenya apareix en filtracions de dades i s'hauria de substituir."
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Afegeix nom d'usuari"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Nom de l'entrada de contrasenya"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Afegir lloc web"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Afegir propietat"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Afegeix"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Tipus"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Seleccioneu el tipus de camp"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Feu clic per seleccionar el fitxer"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Selecciona fitxer"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Les dades dels camps personalitzats superen la longitud màxima per als camps personalitzats. Si us plau, elimineu camps o escurçeu les dades per continuar."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Edita l'historial"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Sense canvis"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Canviat $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Revertit $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Tornar a la versió de $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Pàrraf"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Títol 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Títol 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Capçalera 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Capçalera 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Capçalera 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Capçalera 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Llenguatge de cerca"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Cap resultat"
+    },
+    "frontend-Copy": {
+        "message": "Copia"
+    },
+    "frontend-Preview": {
+        "message": "Previsualització"
+    },
+    "frontend-Hide": {
+        "message": "Amagar"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Pega l'URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Afegeix el peu de foto"
+    },
+    "frontend-Confirm": {
+        "message": "Confirma"
+    },
+    "frontend-Email": {
+        "message": "Correu electrònic"
+    },
+    "frontend-Low": {
+        "message": "Baix"
+    },
+    "frontend-Medium": {
+        "message": "Mitjà"
+    },
+    "frontend-High": {
+        "message": "Alt"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Aquesta contrasenya no és editable"
     }
 }
