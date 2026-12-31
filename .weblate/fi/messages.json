@@ -3635,5 +3635,176 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Laajenna"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Tallenna salasana"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Vahvista, jotta salasanatiedot tallennetaan."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Ominaisuudet"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Huomautukset"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Edistynyt"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Salasana"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Lisää salasana"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Tämä salasana on esiintynyt tietomurroissa, ja se tulisi vaihtaa"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Käyttäjätunnus"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Lisää käyttäjätunnus"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nimi"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Salasanan merkinnän nimi"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Verkkosivusto"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Lisää verkkosivusto"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Lisää kiinteistö"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Lisää"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nimi"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etiketti"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Tyyppi"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Valitse kentän tyyppi"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Sisällysluettelo"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Napsauta valitaksesi tiedoston"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Valitse tiedosto"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Mukautettujen kenttien tiedot ylittävät mukautettujen kenttien enimmäispituuden. Poista kenttiä tai lyhennä tietoja, jotta voit jatkaa."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Muokkaushistoria"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Ei muutoksia"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Muutettu $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Palautettu $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Palataanko $TIME$-versioon?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Kappale"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Otsikko 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Otsikko 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Otsikko 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Otsikko 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Otsikko 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Otsikko 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Hakukieli"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Ei tuloksia"
+    },
+    "frontend-Copy": {
+        "message": "Kopioi"
+    },
+    "frontend-Preview": {
+        "message": "Esikatselu"
+    },
+    "frontend-Hide": {
+        "message": "Piilota"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Liitä URL-osoite"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Lisää kuvan kuvateksti"
+    },
+    "frontend-Confirm": {
+        "message": "Vahvista"
+    },
+    "frontend-Email": {
+        "message": "Sähköposti"
+    },
+    "frontend-Low": {
+        "message": "Alhainen"
+    },
+    "frontend-Medium": {
+        "message": "Keskikokoinen"
+    },
+    "frontend-High": {
+        "message": "Korkea"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Tätä salasanaa ei voi muokata"
     }
 }
