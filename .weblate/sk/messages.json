@@ -3635,5 +3635,176 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Rozbaliť"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Uložiť heslo"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Potvrďte, prosím, uloženie hesla."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Vlastnosti"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Poznámky"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Pokročilé"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Heslo"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Pridať heslo"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Toto heslo sa objavuje v prípadoch úniku údajov a malo by sa zmeniť"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Používateľské meno"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Pridať používateľské meno"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Meno"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Názov položky hesla"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Webová stránka"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Pridať webovú stránku"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Pridať nehnuteľnosť"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Pridať"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Meno"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Názov"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Typ"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Vyberte typ poľa"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Obsah"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Kliknite na súbor, ktorý chcete vybrať"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Vyberte súbor"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Údaje vo vlastných poliach presahujú maximálnu dĺžku pre vlastné polia. Ak chcete pokračovať, odstráňte niektoré polia alebo skráťte údaje."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "História úprav"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Žiadne zmeny"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Zmenené $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Vrátené $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Vrátiť sa k verzii z $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Odsek"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Nadpis 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Nadpis 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Nadpis 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Nadpis 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Nadpis 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Nadpis 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Jazyk vyhľadávania"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Žiadny výsledok"
+    },
+    "frontend-Copy": {
+        "message": "Kopírovať"
+    },
+    "frontend-Preview": {
+        "message": "Náhľad"
+    },
+    "frontend-Hide": {
+        "message": "Skryť"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Vložte URL adresu"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Pridať popis obrázku"
+    },
+    "frontend-Confirm": {
+        "message": "Potvrdiť"
+    },
+    "frontend-Email": {
+        "message": "E-mail"
+    },
+    "frontend-Low": {
+        "message": "Nízka"
+    },
+    "frontend-Medium": {
+        "message": "Stredná"
+    },
+    "frontend-High": {
+        "message": "Vysoká"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Toto heslo nie je možné upravovať"
     }
 }
