@@ -3635,5 +3635,149 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Visa mer"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Spara lösenord"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Bekräfta för att spara lösenordsuppgiften."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Lägg till lösenord"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Detta lösenord förekommer i dataintrång och bör bytas ut"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Lägg till användarnamn"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Namn på lösenordsuppgiften"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Lägg till webbplats"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Lägg till fastighet"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Lägg till"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Typ"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Välj fälttyp"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Innehållsförteckning"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Klicka för att välja fil"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Välj fil"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Uppgifterna i de anpassade fälten överskrider den maximala längden för anpassade fält. Ta bort fält eller förkorta uppgifterna för att kunna fortsätta."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Redigeringshistorik"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Inga ändringar"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Ändrat $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Återställd $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Återgå till versionen från $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Stycke"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Rubrik 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Rubrik 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Rubrik 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Rubrik 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Rubrik 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Rubrik 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Sökspråk"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Inget resultat"
+    },
+    "frontend-Copy": {
+        "message": "Kopiera"
+    },
+    "frontend-Preview": {
+        "message": "Förhandsgranskning"
+    },
+    "frontend-Hide": {
+        "message": "Dölj"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Klistra in URL:en"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Lägg till bildtext"
+    },
+    "frontend-Confirm": {
+        "message": "Bekräfta"
+    },
+    "frontend-Email": {
+        "message": "E-post"
+    },
+    "frontend-Low": {
+        "message": "Låg"
+    },
+    "frontend-Medium": {
+        "message": "Medium"
+    },
+    "frontend-High": {
+        "message": "Hög"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Det här lösenordet går inte att ändra"
     }
 }
