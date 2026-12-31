@@ -3803,5 +3803,8 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "This password is not editable"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Passwords"
     }
 }
