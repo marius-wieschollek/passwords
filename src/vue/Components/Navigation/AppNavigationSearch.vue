@@ -17,7 +17,6 @@
             :show-trailing-button="isFocused"
             class="passwords-search-box"
             label-outside
-            pill
             @focus="handleFocus"
             @blur="handleBlur"
             @update:modelValue="updateValue"
@@ -26,7 +25,9 @@
             @keydown.enter="globalSearch"
             :disabled="!enabled"
     >
-        <magnify-icon :size="16"/>
+        <template #icon>
+            <magnify-icon :size="16"/>
+        </template>
     </nc-text-field>
 </template>
 

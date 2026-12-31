@@ -15,10 +15,10 @@
           class="passwords-editor-advanced"
           ref="form"
     >
-        <boolean-property :label="t('Favorite')" v-model="favorite"/>
-        <boolean-property :label="t('Hidden password')" :description="t('Don\'t show this password anywhere')"  v-model="hidden"/>
+        <boolean-property :label="t('Favorite')" :description="t('BatchActionAddFavorites')" v-model="favorite"/>
+        <boolean-property :label="t('Hidden password')" :description="t('Don\'t show this password anywhere')" :disabled="isShared" v-model="hidden"/>
         <folder-property v-model="folder"/>
-        <encryption-type :share="modelValue.share" v-model="cseType"/>
+        <encryption-type :shared="isShared" v-model="cseType"/>
     </form>
 </template>
 
@@ -26,13 +26,12 @@
     import FolderProperty from "@vc/PasswordEditor/Properties/FolderProperty.vue";
     import BooleanProperty from "@vc/PasswordEditor/Properties/BooleanProperty.vue";
     import EncryptionType from "@vc/PasswordEditor/Properties/EncryptionType.vue";
+    import {isPasswordShared} from "@js/Vue/PasswordEditor/Mixins/IsPasswordShared";
 
     export default {
         components: {EncryptionType, BooleanProperty, FolderProperty},
         props     : {
-            modelValue: {
-                type: Object
-            }
+            modelValue: Object
         },
 
         emits: ['submit', 'update:modelValue'],
@@ -44,6 +43,11 @@
                 hidden  : this.modelValue.hidden,
                 cseType : this.modelValue.cseType
             };
+        },
+        computed: {
+            isShared() {
+                return isPasswordShared(this.modelValue);
+            }
         },
         methods: {
             emitUpdate(properties) {
@@ -57,6 +61,7 @@
                     this.folder = value.folder;
                     this.favorite = value.favorite;
                     this.hidden = value.hidden;
+                    this.cseType = value.cseType;
                 }
             },
             folder    : {

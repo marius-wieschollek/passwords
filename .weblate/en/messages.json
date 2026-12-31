@@ -3929,5 +3929,9 @@
     "frontend-Ultra": {
         "message": "Ultra",
         "description": "Label of the ultra option in the password strength selection in the password edit dialog"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "This password is not editable",
+        "description": "Toast message when the user attempts to edit a readonly password."
     }
 }

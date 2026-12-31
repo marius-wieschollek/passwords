@@ -19,15 +19,21 @@
                 minlength="1"
                 maxlength="2048"
                 v-on:blur="blur"
-        />
+        >
+            <template #icon>
+                <web-icon :size="20" />
+            </template>
+        </nc-input-field>
     </div>
 </template>
 
 <script>
+    import WebIcon from '@icon/Web';
     import NcInputField from '@nc/NcInputField';
 
     export default {
         components: {
+            WebIcon,
             NcInputField
         },
         emits     : ['update:modelValue'],

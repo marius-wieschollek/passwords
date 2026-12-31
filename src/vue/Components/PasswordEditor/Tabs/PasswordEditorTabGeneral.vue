@@ -16,8 +16,16 @@
           ref="form"
     >
         <password-property v-model="password"/>
-        <text-property v-model="username" label="UsernamePropertyLabel" placeholder="UsernamePropertyPlaceholder" maxlength="64"/>
-        <text-property v-model="label" label="LabelPropertyLabel" placeholder="LabelPropertyPlaceholder" maxlength="64"/>
+        <text-property v-model="username" label="UsernamePropertyLabel" placeholder="UsernamePropertyPlaceholder" maxlength="64">
+            <template #icon>
+                <account-outline-icon :size="20"/>
+            </template>
+        </text-property>
+        <text-property v-model="label" label="LabelPropertyLabel" placeholder="LabelPropertyPlaceholder" maxlength="64">
+            <template #icon>
+                <label-outline-icon :size="20"/>
+            </template>
+        </text-property>
         <url-property v-model="url"/>
         <tags-property v-model="tags"/>
         <custom-fields-list v-model="customFields"/>
@@ -26,14 +34,16 @@
 
 
 <script>
-    import PasswordProperty from "@vc/PasswordEditor/Properties/PasswordProperty.vue";
-    import TextProperty from "@vc/PasswordEditor/Properties/TextProperty.vue";
-    import TagsProperty from "@vc/PasswordEditor/Properties/TagsProperty.vue";
-    import UrlProperty from "@vc/PasswordEditor/Properties/UrlProperty.vue";
-    import CustomFieldsList from "@vc/PasswordEditor/CustomFields/CustomFieldsList.vue";
+    import PasswordProperty from "@vc/PasswordEditor/Properties/PasswordProperty";
+    import TextProperty from "@vc/PasswordEditor/Properties/TextProperty";
+    import TagsProperty from "@vc/PasswordEditor/Properties/TagsProperty";
+    import UrlProperty from "@vc/PasswordEditor/Properties/UrlProperty";
+    import CustomFieldsList from "@vc/PasswordEditor/CustomFields/CustomFieldsList";
+    import LabelOutlineIcon from "@icon/LabelOutline";
+    import AccountOutlineIcon from "@icon/AccountOutline";
 
     export default {
-        components: {CustomFieldsList, UrlProperty, TagsProperty, TextProperty, PasswordProperty},
+        components: {CustomFieldsList, UrlProperty, TagsProperty, TextProperty, PasswordProperty, LabelOutlineIcon, AccountOutlineIcon},
         props     : {
             modelValue: {
                 type: Object
@@ -55,7 +65,7 @@
 
         mounted() {
             this.$nextTick(() => {
-                this.reportValidity();
+                this.$emit('validity', this.$refs.form.checkValidity());
             });
         },
 

@@ -55,11 +55,12 @@ class PasswordManager {
                 }
 
                 try {
-                    let updatedPassword = await API.showPassword(editedPassword.id);
+                    let updatedPassword = await API.showPassword(editedPassword.id, 'model+tags');
 
                     editedPassword.hash = updatedPassword.hash;
                     editedPassword.status = updatedPassword.status;
                     editedPassword.statusCode = updatedPassword.statusCode;
+                    editedPassword.tags = updatedPassword.tags;
                 } catch(e) {
                     LoggingService.error(e);
                 }
@@ -86,10 +87,13 @@ class PasswordManager {
         delete properties.status;
         delete properties.statusCode;
         delete properties.revision;
-        delete properties.updated;
-        delete properties.created;
-        delete properties.edited;
+        properties.updated = new Date();
+        properties.created = new Date();
+        properties.edited = new Date();
         properties.password = '';
+        properties.share = null;
+        properties.shares = {};
+        properties.shared = false;
 
         for(let customField of properties.customFields) {
             if(customField.type === 'secret') {
@@ -313,9 +317,14 @@ class PasswordManager {
             notes       : '',
             favorite    : false,
             customFields: [],
+            shares      : {},
             tags,
             hidden      : false,
-            share       : null
+            share       : null,
+            shared      : false,
+            edited      : new Date(),
+            created     : new Date(),
+            updated     : new Date()
         };
     }
 
@@ -346,11 +355,12 @@ class PasswordManager {
         }
 
         try {
-            let updatedPassword = await API.showPassword(password.id);
+            let updatedPassword = await API.showPassword(password.id, 'model+tags');
 
             password.hash = updatedPassword.hash;
             password.status = updatedPassword.status;
             password.statusCode = updatedPassword.statusCode;
+            password.tags = updatedPassword.tags;
         } catch(e) {
             LoggingService.error(e);
         }

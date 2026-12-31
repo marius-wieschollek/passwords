@@ -137,13 +137,18 @@
                         this.password.tags = missingFields.tags ?? [];
                         this.password.folder = missingFields.folder;
                         this.password.share = missingFields.share ?? null;
-                        this.password.shares = missingFields.shares ?? [];
+                        this.password.shared = missingFields.shared ?? false;
+                        this.password.shares = missingFields.shares ?? {};
                     } else {
-                        let folderId = this.properties.folder.hasOwnProperty('id') ? this.properties.folder.id:this.properties.folder;
-                        this.password.folder = await API.showFolder(folderId);
+                        let folderId = this.properties.folder.hasOwnProperty('id') ? this.properties.folder.id:this.properties.folder,
+                            folder   = await API.showFolder(folderId);
+                        this.password.folder = folder;
                         this.password.share = null;
-                        this.password.shares = [];
+                        this.password.shared = false;
+                        this.password.shares = {};
                     }
+                    this.historyService.record(this.password, true);
+                    this.historyService.clear();
                     this.loading = false;
                 } catch(e) {
                     LoggingService.error(e);

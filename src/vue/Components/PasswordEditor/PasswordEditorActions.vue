@@ -39,6 +39,7 @@
     import StarIcon from "@icon/Star";
     import StarOutlineIcon from "@icon/StarOutline";
     import ContentSaveOutlineIcon from "@icon/ContentSaveOutline";
+    import {translate} from "@js/Services/LocalisationService";
 
     export default {
         components: {
@@ -67,7 +68,7 @@
 
         computed: {
             favoriteLabel() {
-                return this.favorite ? t('BatchActionRemoveFavorites'):t('BatchActionAddFavorites');
+                return this.favorite ? translate('BatchActionRemoveFavorites'):translate('BatchActionAddFavorites');
             }
         },
 

@@ -9,6 +9,7 @@
  */
 
 import {reactive} from "vue";
+import UtilityService from "@js/Services/UtilityService";
 
 export default class EditHistoryService {
     #historyLimit;
@@ -40,7 +41,7 @@ export default class EditHistoryService {
      */
     record(model, force = false, restored = false) {
         let revision = this.#clone(model);
-        const changes = this.#diff(this.#current, model);
+        const changes = this.#diff(this.#current, revision);
 
         if(!force && changes.length === 0) {
             return;
@@ -78,9 +79,20 @@ export default class EditHistoryService {
         return model;
     }
 
+    clear() {
+        const current = this.#history.get(this.#index);
+        current.id = 0;
+        current.changes = [];
+
+        this.#history.clear();
+        this.#index = 0;
+        this.#history.set(0, current);
+        this.#current = current.model;
+    }
+
 
     #clone(model) {
-        return JSON.parse(JSON.stringify(model));
+        return UtilityService.cloneObject(model);
     }
 
     #diff(base, object) {
@@ -93,14 +105,34 @@ export default class EditHistoryService {
                 continue;
             }
 
+            if(key === 'edited' || key === 'updated' || key === 'created') {
+                if(base[key] instanceof Date && object[key] instanceof Date && base[key].getTime() !== object[key].getTime()) {
+                    changedKeys.push(key);
+                }
+                continue;
+            }
+            if(key === 'folder' || key === 'share') {
+                let baseId     = base[key]?.id || base[key],
+                    revisionId = object[key]?.id || object[key];
+                if(baseId !== revisionId) {
+                    changedKeys.push(key);
+                }
+                continue;
+            }
             if(key === 'customFields') {
                 if(JSON.stringify(base[key]) !== JSON.stringify(object[key])) {
                     changedKeys.push(key);
                 }
                 continue;
             }
-            if(key === 'tags') {
+            if(key === 'tags' || key === 'shares') {
                 if(!this.#compareIds(base[key], object[key])) {
+                    changedKeys.push(key);
+                }
+                continue;
+            }
+            if(Array.isArray(base[key]) && Array.isArray(object[key])) {
+                if(JSON.stringify(base[key]) !== JSON.stringify(object[key])) {
                     changedKeys.push(key);
                 }
                 continue;
@@ -133,6 +165,10 @@ export default class EditHistoryService {
 
     #idSet(list) {
         if(!Array.isArray(list)) {
+            if(typeof list === 'object') {
+                return new Set(Object.keys(list));
+            }
+
             return new Set();
         }
 

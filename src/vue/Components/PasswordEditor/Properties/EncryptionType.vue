@@ -31,7 +31,7 @@
         emits     : ['update:modelValue'],
         props     : {
             modelValue: String,
-            share     : Object
+            shared  : Boolean
         },
         data() {
             return {
@@ -49,7 +49,7 @@
                 return options;
             },
             canUseCse() {
-                return this.share === null && API.hasEncryption;
+                return !this.shared && API.hasEncryption;
             }
         },
         watch   : {

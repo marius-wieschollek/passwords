@@ -9,7 +9,7 @@
   -->
 
 <template>
-    <nc-checkbox-radio-switch type="switch" :description="description" v-model="value">{{ label }}</nc-checkbox-radio-switch>
+    <nc-checkbox-radio-switch type="switch" :description="description" :disabled="disabled" v-model="value">{{ label }}</nc-checkbox-radio-switch>
 </template>
 
 <script>
@@ -22,6 +22,10 @@
         emits     : ['update:modelValue'],
         props     : {
             modelValue : Boolean,
+            disabled   : {
+                type   : Boolean,
+                default: false
+            },
             label      : String,
             description: {
                 type   : String,

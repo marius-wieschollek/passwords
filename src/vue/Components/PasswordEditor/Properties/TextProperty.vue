@@ -16,7 +16,11 @@
                 v-model="value"
                 minlength="1"
                 :maxlength="maxlength"
-        />
+        >
+            <template #icon>
+                <slot name="icon"/>
+            </template>
+        </nc-input-field>
     </div>
 </template>
 

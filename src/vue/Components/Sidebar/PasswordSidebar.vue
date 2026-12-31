@@ -84,25 +84,25 @@
 
         <nc-app-sidebar-tab :name="t('Details')" id="details-tab">
             <template #icon>
-                <information-outline-icon />
+                <information-outline-icon/>
             </template>
             <pw-details :password="password"/>
         </nc-app-sidebar-tab>
         <nc-app-sidebar-tab :name="t('Notes')" id="notes-tab" v-if="password.notes">
             <template #icon>
-                <text-icon />
+                <text-icon/>
             </template>
             <notes :password="password"/>
         </nc-app-sidebar-tab>
         <nc-app-sidebar-tab :name="t('Share')" id="share-tab" v-if="hasSharing">
             <share :password="password"/>
             <template #icon>
-                <share-variant-icon />
+                <share-variant-icon/>
             </template>
         </nc-app-sidebar-tab>
         <nc-app-sidebar-tab :name="t('Revisions')" id="revisions-tab" v-if="password.revisions">
             <template #icon>
-                <history-icon />
+                <history-icon/>
             </template>
             <revisions :password="password"/>
         </nc-app-sidebar-tab>
@@ -189,6 +189,10 @@
             this.loadPassword().catch(LoggingService.catch);
         },
 
+        beforeUnmount() {
+            this.actions.destroyAction();
+        },
+
         computed: {
             subtitle() {
                 return LocalisationService.formatDate(this.password.edited);
@@ -219,6 +223,7 @@
         methods: {
             async loadPassword() {
                 this.password = await API.showPassword(this.sidebar.item.id, 'model+folder+shares+tags+revisions');
+                this.actions.destroyAction();
                 this.actions = markRaw(new PasswordActions(this.password));
                 emit('passwords:sidebar:updated', this.sidebar);
             },

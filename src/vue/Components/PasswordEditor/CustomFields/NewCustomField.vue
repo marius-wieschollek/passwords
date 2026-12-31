@@ -54,7 +54,7 @@
                     </nc-select>
                     <nc-button type="submit">
                         <template #icon @click.prevent="createField">
-                            <content-save-outline-icon :size="24"/>
+                            <plus-icon :size="24"/>
                         </template>
                         {{ t('CustomFieldAddLabel') }}
                     </nc-button>
@@ -66,7 +66,7 @@
 
 <script>
     import PencilPlusIcon from '@icon/PencilPlus';
-    import ContentSaveOutlineIcon from '@icon/ContentSaveOutline';
+    import PlusIcon from '@icon/Plus';
     import NcButton from '@nc/NcButton';
     import NcSelect from '@nc/NcSelect';
     import NcPopover from '@nc/NcPopover';
@@ -78,7 +78,7 @@
     export default {
         components: {
             PencilPlusIcon,
-            ContentSaveOutlineIcon,
+            PlusIcon,
             NcButton,
             NcPopover,
             NcSelect,

@@ -10,10 +10,11 @@
 
 <template>
     <nc-actions :inline="1">
-        <nc-action-button variant="tertiary-no-background" @click="generatePassword" :name="t('Generate password')">
+        <nc-action-button variant="tertiary-no-background" @click="generatePassword">
             <template #icon>
                 <sync-icon :class="{spinning: generating}" :size="20"/>
             </template>
+            {{t('Generate password')}}
         </nc-action-button>
         <nc-action-input
                 v-model="strength"

@@ -21,7 +21,11 @@
                 v-model:visible="showPassword"
                 ref="input"
                 v-bind="inputAttributes"
-        />
+        >
+            <template #icon>
+                <key-outline-icon :size="20" />
+            </template>
+        </nc-password-field>
         <div class="options">
             <password-property-actions v-on:generate="setGenerated">
                 <template #extra-actions>
@@ -33,6 +37,7 @@
 </template>
 
 <script>
+    import KeyOutlineIcon from '@icon/KeyOutline';
     import NcPasswordField from '@nc/NcPasswordField';
     import SecurityCheckService from "@js/Services/SecurityCheckService";
     import LoggingService from "@js/Services/LoggingService";
@@ -41,8 +46,9 @@
 
     export default {
         components: {
-            PasswordPropertyActions,
-            NcPasswordField
+            KeyOutlineIcon,
+            NcPasswordField,
+            PasswordPropertyActions
         },
         emits     : ['update:modelValue'],
         props     : {

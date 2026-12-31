@@ -47,7 +47,7 @@
         },
         methods : {
             async selectFolder() {
-                let result = await FolderManager.selectFolder(this.folderId);
+                let result = await FolderManager.selectFolder(this.value?.id ?? this.value);
                 if(result) this.value = result;
             }
         },
