@@ -3717,7 +3717,7 @@
         "description": "Label of the button in the password edit dialog to expand or collapse the dialog"
     },
     "frontend-PasswordEditorSubmitTitle": {
-        "message": "Save password",
+        "message": "Save password?",
         "description": "Title of the confirmation dialog when the form in the password edit dialog is submitted"
     },
     "frontend-PasswordEditorSubmitText": {
