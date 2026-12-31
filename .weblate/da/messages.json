@@ -3776,5 +3776,8 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Denne adgangskode kan ikke redigeres"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Egenskaber"
     }
 }
