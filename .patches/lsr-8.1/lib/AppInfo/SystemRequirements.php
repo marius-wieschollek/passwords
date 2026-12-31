@@ -21,12 +21,12 @@ class SystemRequirements {
     const APP_LSR = true;
 
     const NC_MINIMUM_ID      = 30;
-    const NC_NOTIFICATION_ID = 30;
-    const NC_UPGRADE_MINIMUM = '30';
+    const NC_NOTIFICATION_ID = 35;
+    const NC_UPGRADE_MINIMUM = '35';
 
     const PHP_MINIMUM             = '8.1.0';
     const PHP_MINIMUM_ID          = 80100;
-    const PHP_NOTIFICATION_ID     = 80100;
-    const PHP_UPGRADE_MINIMUM     = '8.4';
-    const PHP_UPGRADE_MINIMUM_LSR = '8.1';
+    const PHP_NOTIFICATION_ID     = 80300;
+    const PHP_UPGRADE_MINIMUM     = '8.5';
+    const PHP_UPGRADE_MINIMUM_LSR = '8.3';
 }

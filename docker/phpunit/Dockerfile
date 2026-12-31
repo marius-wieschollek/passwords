@@ -1,4 +1,4 @@
-FROM php:8.4-cli
+FROM php:8.5-cli
 
 RUN apt-get update -y && \
     apt-get install -y --no-install-recommends libicu-dev unzip && \

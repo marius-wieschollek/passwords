@@ -1,6 +1,26 @@
 ## [Unreleased]
+### Added
+- PHP 8.6 support
+- Undo history in the password edit dialog
+- Data breach warning while entering a password
+- Fullscreen mode for the password edit dialog
+### Changed
+- Redesigned password edit dialog
+- New markdown editor for notes
+- Migrated to Vue 3 and the latest Nextcloud design components
+- Cache status of external services to improve request times
 ### Fixed
 - Duplicate share notifications when using background job worker
+- Background jobs using outdated data when run by a background job worker
+- Lock names exceeding the maximum length (#838)
+- Unchecked passwords reported as secure when HIBP is offline
+- Slow password generation when the primary generator is offline
+- User settings compatibility in LSR release
+### Removed
+- watchout4snakes.com password generator
+### Security
+- Removed ToastUI editor with embedded vulnerable DOMPurify version
+- Updated DOMPurify and xlsx
 
 
 ## 2026.11.0 - Feature release

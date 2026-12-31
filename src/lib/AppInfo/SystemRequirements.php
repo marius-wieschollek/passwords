@@ -36,13 +36,13 @@ class SystemRequirements {
      * notification that this is the last version of passwords
      * for their version of Nextcloud
      */
-    const int NC_NOTIFICATION_ID = 32;
+    const int NC_NOTIFICATION_ID = 35;
 
     /**
      * Minimum version of NC that users must upgrade to in order
      * to get updates again.
      */
-    const string NC_UPGRADE_MINIMUM = '32';
+    const string NC_UPGRADE_MINIMUM = '35';
 
     /**
      * The PHP minimum version to be able to install this release
@@ -55,17 +55,17 @@ class SystemRequirements {
      * notification that this is the last version of passwords
      * for their version of Nextcloud
      */
-    const int PHP_NOTIFICATION_ID = 80400;
+    const int PHP_NOTIFICATION_ID = 80500;
 
     /**
      * Minimum version of PHP that users must upgrade to
      * in order to get regular updates again.
      */
-    const string PHP_UPGRADE_MINIMUM = '8.4';
+    const string PHP_UPGRADE_MINIMUM = '8.5';
 
     /**
      * Minimum version of PHP that users must upgrade to in order
      * to get LSR updates again.
      */
-    const string PHP_UPGRADE_MINIMUM_LSR = '8.1';
+    const string PHP_UPGRADE_MINIMUM_LSR = '8.3';
 }
