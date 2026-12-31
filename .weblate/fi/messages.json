@@ -3806,5 +3806,8 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Tätä salasanaa ei voi muokata"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Valitse tiedosto"
     }
 }
