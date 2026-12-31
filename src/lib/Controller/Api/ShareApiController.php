@@ -282,7 +282,7 @@ class ShareApiController extends AbstractApiController {
     #[CORS]
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    #[UserRateLimit(limit: 20, period: 30)]
+    #[UserRateLimit(limit: 30, period: 30)]
     public function recipients(string $search = '', int $limit = 5, bool $withGroups = true): JSONResponse {
         $this->checkAccessPermissions();
 
