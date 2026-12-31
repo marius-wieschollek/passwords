@@ -3638,10 +3638,10 @@
         "message": "Erweitern"
     },
     "frontend-PasswordEditorSubmitTitle": {
-        "message": "Passwort speichern"
+        "message": "Passwort speichern?"
     },
     "frontend-PasswordEditorSubmitText": {
-        "message": "Bitte bestätige, um den Passworteintrag zu speichern."
+        "message": "Soll das Passwort gespeichert werden?"
     },
     "frontend-PasswordPropertyPlaceholder": {
         "message": "Passwort hinzufügen"
@@ -3653,13 +3653,13 @@
         "message": "Benutzernamen hinzufügen"
     },
     "frontend-LabelPropertyPlaceholder": {
-        "message": "Name des Passwort-Eintrags"
+        "message": "Name des Passworts"
     },
     "frontend-UrlPropertyPlaceholder": {
         "message": "Website hinzufügen"
     },
     "frontend-CustomFieldAddTriggerLabel": {
-        "message": "Eigenschaft hinzufügen"
+        "message": "Feld hinzufügen"
     },
     "frontend-CustomFieldAddLabel": {
         "message": "Hinzufügen"
@@ -3668,13 +3668,13 @@
         "message": "Feldtyp auswählen"
     },
     "frontend-CustomFieldFilePlaceholder": {
-        "message": "Klick hier, um eine Datei auszuwählen"
+        "message": "Datei auswählen"
     },
     "frontend-CustomFieldFilePicker": {
         "message": "Datei auswählen"
     },
     "frontend-CustomFieldsJsonTooLongError": {
-        "message": "Die Daten in den benutzerdefinierten Feldern überschreiten die maximale Länge für benutzerdefinierte Felder. Bitte entferne Felder oder kürze die Daten, um fortzufahren."
+        "message": "Die Daten in den benutzerdefinierten Feldern überschreiten die maximale Länge für benutzerdefinierte Felder. Bitte entferne Felder oder kürze die Werte, um fortzufahren."
     },
     "frontend-PasswordsEditHistory": {
         "message": "Bearbeitungshistorie"
@@ -3683,7 +3683,7 @@
         "message": "Keine Änderungen"
     },
     "frontend-HistoryActionChanged": {
-        "message": "Geändert $FIELDS$",
+        "message": "$FIELDS$ geändert",
         "placeholders": {
             "fields": {
                 "content": "$1",
@@ -3692,7 +3692,7 @@
         }
     },
     "frontend-HistoryActionRestored": {
-        "message": "Zurückgesetzt $FIELDS$",
+        "message": "$FIELDS$ zurückgesetzt",
         "placeholders": {
             "fields": {
                 "content": "$1",
@@ -3701,7 +3701,7 @@
         }
     },
     "frontend-HistoryActionRestoreConfirm": {
-        "message": "Zur Version von $TIME$ zurückkehren?",
+        "message": "Version von $TIME$ wiederherstellen?",
         "placeholders": {
             "time": {
                 "content": "$1",
@@ -3731,7 +3731,7 @@
         "message": "Überschrift 6"
     },
     "frontend-NotesEditorSearchLanguage": {
-        "message": "Sprache für die Suche"
+        "message": "Sprache suchen"
     },
     "frontend-NotesEditorNoResult": {
         "message": "Kein Ergebnis"
@@ -3779,7 +3779,7 @@
         "message": "Notizen"
     },
     "frontend-PasswordsEditorTabAdvanced": {
-        "message": "Erweitert"
+        "message": "Weitere Optionen"
     },
     "frontend-PasswordPropertyLabel": {
         "message": "Passwort"
@@ -3803,6 +3803,6 @@
         "message": "Typ"
     },
     "frontend-CustomFieldValuePlaceholder": {
-        "message": "Inhalt"
+        "message": "Inhalt hinzufügen"
     }
 }
