@@ -3709,5 +3709,8 @@
     },
     "frontend-CustomFieldValuePlaceholder": {
         "message": "Contingut"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Tria un fitxer"
     }
 }
