@@ -3797,5 +3797,14 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Bu şifre düzenlenemez"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Parola"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Kullanıcı"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Url"
     }
 }
