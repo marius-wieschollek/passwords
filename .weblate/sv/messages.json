@@ -3806,5 +3806,8 @@
     },
     "frontend-CustomFieldNamePlaceholder": {
         "message": "Namn"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Välj en fil"
     }
 }
