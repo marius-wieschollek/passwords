@@ -3639,5 +3639,176 @@
                 "description": "Name of the recipient"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "توسيع"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "حفظ كلمة المرور"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "يرجى التأكيد لحفظ كلمة المرور التي أدخلتها."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "الخصائص"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "ملاحظات"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "متقدم"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "كلمة المرور"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "إضافة كلمة مرور"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "تظهر هذه الكلمة المرور في حالات تسرب البيانات، لذا يجب استبدالها"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "اسم المستخدم"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "أضف اسم المستخدم"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "الاسم"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "اسم حقل كلمة المرور"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "الموقع الإلكتروني"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "إضافة موقع إلكتروني"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "إضافة عقار"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "إضافة"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "الاسم"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "التسمية"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "النوع"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "اختر نوع الحقل"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "المحتويات"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "انقر لاختيار الملف"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "اختر ملفًا"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "تتجاوز بيانات الحقول المخصصة الحد الأقصى للطول المسموح به لهذه الحقول. يرجى حذف بعض الحقول أو تقصير البيانات للمتابعة."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "سجل التعديلات"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "لا توجد تغييرات"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "تم تغيير $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "تم التراجع عن التغيير $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "هل تريد الرجوع إلى الإصدار الموجود في $TIME$؟",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "فقرة"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "العنوان 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "العنوان 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "العنوان 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "العنوان 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "العنوان 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "العنوان 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "لغة البحث"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "لا توجد نتائج"
+    },
+    "frontend-Copy": {
+        "message": "نسخ"
+    },
+    "frontend-Preview": {
+        "message": "معاينة"
+    },
+    "frontend-Hide": {
+        "message": "إخفاء"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "الصق عنوان URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "إضافة تعليق على الصورة"
+    },
+    "frontend-Confirm": {
+        "message": "تأكيد"
+    },
+    "frontend-Email": {
+        "message": "البريد الإلكتروني"
+    },
+    "frontend-Low": {
+        "message": "منخفض"
+    },
+    "frontend-Medium": {
+        "message": "متوسط"
+    },
+    "frontend-High": {
+        "message": "مرتفع"
+    },
+    "frontend-Ultra": {
+        "message": "ألترا"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "هذه كلمة المرور غير قابلة للتعديل"
     }
 }
