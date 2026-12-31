@@ -3773,5 +3773,38 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Esta palavra-passe não pode ser editada"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Propriedades"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notas"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Avançado"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Senha"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Nome de usuário"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nome"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Webseite"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nome"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Rótulo"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Modelo"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Conteúdo"
     }
 }
