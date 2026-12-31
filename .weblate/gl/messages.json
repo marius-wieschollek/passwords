@@ -3770,5 +3770,53 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Esta contrasinal non é editable"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Propiedades"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notas"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Contrasinal"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Nome de usuario"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nome"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Sitio web"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nome"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etiqueta"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Tipo"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Contido"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Ningún resultado"
+    },
+    "frontend-Email": {
+        "message": "Correo-e"
+    },
+    "frontend-Low": {
+        "message": "Baixa"
+    },
+    "frontend-Medium": {
+        "message": "Medio"
+    },
+    "frontend-High": {
+        "message": "Alta"
+    },
+    "frontend-Ultra": {
+        "message": "Máxima"
     }
 }
