@@ -3806,5 +3806,8 @@
     },
     "frontend-PasswordPropertyLabel": {
         "message": "Passwords"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Pick a file"
     }
 }
