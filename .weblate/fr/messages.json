@@ -3635,5 +3635,128 @@
                 "description": "Name of the recipient"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Développer"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Enregistrer le mot de passe"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Veuillez confirmer pour enregistrer le mot de passe saisi."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Ajouter un mot de passe"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Ce mot de passe figure parmi ceux qui ont été compromis lors de fuites de données et doit être remplacé"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Ajouter un nom d'utilisateur"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Nom de l'entrée de mot de passe"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Ajouter un site web"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Ajouter une propriété"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Ajouter"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Sélectionner le type de champ"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Cliquez pour sélectionner un fichier"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Sélectionner un fichier"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Les données des champs personnalisés dépassent la longueur maximale autorisée pour ces champs. Veuillez supprimer des champs ou raccourcir les données pour continuer."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Historique des modifications"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Aucune modification"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Modifié $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Annulé $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Revenir à la version de $TIME$ ?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Paragraphe"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Titre 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Titre 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Titre 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Rubrique 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Rubrique 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Rubrique 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Langue de recherche"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Aucun résultat"
+    },
+    "frontend-Copy": {
+        "message": "Copier"
+    },
+    "frontend-Preview": {
+        "message": "Aperçu"
+    },
+    "frontend-Hide": {
+        "message": "Masquer"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Coller l'URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Ajouter une légende à l'image"
+    },
+    "frontend-Confirm": {
+        "message": "Confirmer"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Ce mot de passe n'est pas modifiable"
     }
 }
