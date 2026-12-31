@@ -12,7 +12,6 @@ import LocalisationService from "@js/Services/LocalisationService";
 import ToastService from "@js/Services/ToastService";
 import {getDialogBuilder, getFilePickerBuilder} from "@nextcloud/dialogs";
 import {spawnDialog} from "@js/Helper/vue";
-import LoggingService from "@js/Services/LoggingService";
 
 export default new (class MessageService {
     /**

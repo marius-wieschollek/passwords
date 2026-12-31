@@ -32,7 +32,6 @@
 </template>
 
 <script>
-    import Translate from '@vc/Translate';
     import NcSelect from '@nc/NcSelect';
     import API from '@js/Helper/api';
     import TagManager from '@js/Manager/TagManager';
@@ -41,7 +40,7 @@
     import UtilityService from "@js/Services/UtilityService";
 
     export default {
-        components: {TagIcon, Translate, NcSelect},
+        components: {TagIcon, NcSelect},
         emits: ['update:modelValue'],
         props     : {
             noWrap: {

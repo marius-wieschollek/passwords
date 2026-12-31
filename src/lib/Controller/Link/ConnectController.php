@@ -25,7 +25,6 @@ use OCA\Passwords\Services\SessionService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\AnonRateLimit;
-use OCP\AppFramework\Http\Attribute\CORS;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
@@ -43,9 +42,9 @@ class ConnectController extends Controller {
 
     const string PASSLINK_CONNECT_EXTENSION = "ext+passlink:%s/do/connect/%s";
     const string PASSLINK_CONNECT_DOMAIN    = "https://link.passwordsapp.org/open/%s/do/connect/%s";
-    const string PASSLINK_CONNECT_WEB    = "web+passlink:%s/do/connect/%s";
-    const string PASSLINK_CONNECT_PROTOCOL = "passlink:%s/do/connect/%s";
-    const string SESSION_KEY               = 'passlink.connect';
+    const string PASSLINK_CONNECT_WEB       = "web+passlink:%s/do/connect/%s";
+    const string PASSLINK_CONNECT_PROTOCOL  = "passlink:%s/do/connect/%s";
+    const string SESSION_KEY                = 'passlink.connect';
 
     /**
      * @var MailService
@@ -142,16 +141,16 @@ class ConnectController extends Controller {
         $this->session->save();
 
         $linkUrl = str_replace('https://', '', $this->serverSettings->get('baseUrl'));
-        $links = [
-            'web' => sprintf(self::PASSLINK_CONNECT_WEB, $linkUrl, $registration->getUuid()),
+        $links   = [
+            'web'       => sprintf(self::PASSLINK_CONNECT_WEB, $linkUrl, $registration->getUuid()),
             'extension' => sprintf(self::PASSLINK_CONNECT_EXTENSION, $linkUrl, $registration->getUuid()),
-            'domain' => sprintf(self::PASSLINK_CONNECT_DOMAIN, $linkUrl, $registration->getUuid()),
-            'protocol' => sprintf(self::PASSLINK_CONNECT_PROTOCOL, $linkUrl, $registration->getUuid())
+            'domain'    => sprintf(self::PASSLINK_CONNECT_DOMAIN, $linkUrl, $registration->getUuid()),
+            'protocol'  => sprintf(self::PASSLINK_CONNECT_PROTOCOL, $linkUrl, $registration->getUuid())
         ];
 
         $data = ['id' => $registration->getUuid(), 'links' => $links];
-        if (!empty($link) && isset($links[$link])) {
-            $data['link'] = $links[$link];
+        if(!empty($link) && isset($links[ $link ])) {
+            $data['link'] = $links[ $link ];
         }
 
         return new JSONResponse($data);
@@ -315,7 +314,6 @@ class ConnectController extends Controller {
             return new JSONResponse(['success' => false], Http::STATUS_NOT_FOUND);
         }
 
-
         return new JSONResponse($this->getTheme());
     }
 
@@ -369,12 +367,12 @@ class ConnectController extends Controller {
      */
     protected function getTheme(): array {
         return [
-            'label' => $this->serverSettings->get('theme.label'),
-            'logo' => $this->serverSettings->get('theme.logo'),
+            'label'      => $this->serverSettings->get('theme.label'),
+            'logo'       => $this->serverSettings->get('theme.logo'),
             'background' => $this->serverSettings->get('theme.background'),
-            'colors' => [
-                'primary' => $this->serverSettings->get('theme.color.primary'),
-                'text' => $this->serverSettings->get('theme.color.text'),
+            'colors'     => [
+                'primary'    => $this->serverSettings->get('theme.color.primary'),
+                'text'       => $this->serverSettings->get('theme.color.text'),
                 'background' => $this->serverSettings->get('theme.color.background')
             ]
         ];

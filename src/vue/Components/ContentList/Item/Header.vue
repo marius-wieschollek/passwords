@@ -25,7 +25,6 @@
 </template>
 
 <script>
-    import Translate from "@vue/Components/Translate";
     import NcButton from '@nc/NcButton';
     import BatchActionManager from "@js/Manager/BatchActionManager";
     import BatchActionToolbar from "@vue/Components/ContentList/Item/HeaderItem/BatchActionToolbar";
@@ -33,14 +32,12 @@
     import SortAlphabeticalDescendingIcon from "@icon/SortAlphabeticalDescending.vue";
     import SortCalendarAscendingIcon from "@icon/SortCalendarAscending.vue";
     import SortCalendarDescendingIcon from "@icon/SortCalendarDescending.vue";
-
     export default {
         components: {
             SortCalendarDescendingIcon,
             SortCalendarAscendingIcon,
             SortAlphabeticalDescendingIcon,
             SortAlphabeticalAscendingIcon,
-            Translate,
             NcButton,
             BatchActionToolbar
         },

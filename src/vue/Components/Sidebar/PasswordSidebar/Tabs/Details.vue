@@ -46,7 +46,6 @@
 </template>
 
 <script>
-    import Web from '@vc/Web';
     import API from '@js/Helper/api';
     import Translate from '@vc/Translate';
     import SettingsService from '@js/Services/SettingsService';
@@ -56,7 +55,6 @@
 
     export default {
         components: {
-            Web,
             DetailField,
             Translate,
             NcCheckboxRadioSwitch

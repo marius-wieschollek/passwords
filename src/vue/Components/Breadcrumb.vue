@@ -63,7 +63,6 @@
 </template>
 
 <script>
-    import Translate from '@vc/Translate';
     import TagManager from '@js/Manager/TagManager';
     import FolderManager from '@js/Manager/FolderManager';
     import PasswordManager from '@js/Manager/PasswordManager';
@@ -108,8 +107,6 @@
             FolderOutlineIcon,
             FolderPlusOutlineIcon,
             KeyIcon,
-            Translate,
-            BreadcrumbLoading,
             NcBreadcrumb,
             NcActions,
             NcActionButton,

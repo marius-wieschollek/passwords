@@ -54,7 +54,6 @@
     import LocalisationService from "@js/Services/LocalisationService";
     import {defineAsyncComponent} from "vue";
     import {getRouteParameter} from "@js/Helper/router";
-    import AppNavigationItem from "@vc/Navigation/AppNavigationItem.vue";
     import AccountOutlineIcon from "@icon/AccountOutline";
     import AccountGroupOutlineIcon from "@icon/AccountGroupOutline";
 
@@ -62,7 +61,6 @@
         extends: BaseSection,
 
         components: {
-            AppNavigationItem,
             Breadcrumb,
             FooterLine,
             GenericLine,

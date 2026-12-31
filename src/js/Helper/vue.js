@@ -14,6 +14,7 @@ import {createApp as vueCreateApp} from "vue";
 import LocalisationService from "@js/Services/LocalisationService";
 import LoggingService from "@js/Services/LoggingService";
 import {getDialogBuilder} from "@nextcloud/dialogs";
+import MessageService from "@js/Services/MessageService";
 
 const dialogStatus = {
     counter: 0,

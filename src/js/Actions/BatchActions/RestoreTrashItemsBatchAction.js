@@ -13,6 +13,7 @@ import PasswordManager from "@js/Manager/PasswordManager";
 import FolderManager from "@js/Manager/FolderManager";
 import TagManager from "@js/Manager/TagManager";
 import ToastService from "@js/Services/ToastService";
+import MessageService from "@js/Services/MessageService";
 
 export default class RestoreTrashItemsBatchAction extends BatchAction {
 

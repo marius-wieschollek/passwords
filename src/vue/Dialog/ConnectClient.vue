@@ -12,14 +12,13 @@
 </template>
 
 <script>
-    import Translate from '@vc/Translate';
     import ConnectLink from '@vue/Dialog/ConnectClient/ConnectLink';
     import ConnectConfirm from '@vue/Dialog/ConnectClient/ConnectConfirm';
     import ConnectResult from '@vue/Dialog/ConnectClient/ConnectResult';
-    import DialogWindow from "./DialogWindow";
+    import DialogWindow from "@vue/Dialog/DialogWindow";
 
     export default {
-        components: {DialogWindow, ConnectLink, ConnectConfirm, ConnectResult, Translate},
+        components: {DialogWindow, ConnectLink, ConnectConfirm, ConnectResult},
 
         emits: ['close'],
 

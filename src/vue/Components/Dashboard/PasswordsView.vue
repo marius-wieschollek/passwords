@@ -30,7 +30,6 @@
     import PasswordItem from '@vc/Dashboard/PasswordItem';
     import PasswordSearch from "@vc/Dashboard/PasswordSearch.vue";
     import PasswordList from "@js/Helper/Dashboard/PasswordList";
-    import {markRaw} from "vue";
 
     export default {
         components: {PasswordSearch, PasswordItem, NcLoadingIcon, NcEmptyContent, KeyVariantIcon},

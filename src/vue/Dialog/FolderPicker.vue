@@ -34,7 +34,6 @@
 
 <script>
     import API from '@js/Helper/api';
-    import Translate from '@vc/Translate';
     import PickerBreadcrumb from '@vue/Dialog/FolderPicker/PickerBreadcrumb';
     import PickerFolderList from '@vue/Dialog/FolderPicker/PickerFolderList';
     import NcModal from '@nc/NcModal';
@@ -44,7 +43,7 @@
     import LocalisationService from "@js/Services/LocalisationService";
 
     export default {
-        components: {PickerFolderList, PickerBreadcrumb, Translate, NcModal, NcButton, NcLoadingIcon},
+        components: {PickerFolderList, PickerBreadcrumb, NcModal, NcButton, NcLoadingIcon},
         emits: ['close'],
         props     : {
             folder        : {

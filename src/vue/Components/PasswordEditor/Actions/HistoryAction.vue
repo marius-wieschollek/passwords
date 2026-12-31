@@ -30,7 +30,6 @@
 <script>
     import NcActions from '@nc/NcActions';
     import NcActionButton from '@nc/NcActionButton';
-    import NcDateTime from '@nc/NcDateTime';
     import HistoryIcon from "@icon/History.vue";
     import {formatRelativeTime} from "@nextcloud/l10n";
     import LocalisationService from "@js/Services/LocalisationService";
@@ -39,7 +38,6 @@
     export default {
         components: {
             NcActions,
-            NcDateTime,
             HistoryIcon,
             NcActionButton
         },

@@ -10,7 +10,6 @@ namespace OCA\Passwords\Helper\Image;
 use Gmagick;
 use GmagickException;
 use Imagick;
-use ImagickException;
 use OCA\Passwords\Exception\Image\ImageConversionException;
 use OCA\Passwords\Exception\Image\ImageExportException;
 use Throwable;

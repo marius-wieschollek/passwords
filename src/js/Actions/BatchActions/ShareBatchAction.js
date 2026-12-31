@@ -9,7 +9,6 @@
  */
 
 import BatchAction from "@js/Actions/BatchActions/BatchAction";
-import UtilityService from "@js/Services/UtilityService";
 import {spawnDialog} from '@js/Helper/vue';
 import MessageService from "@js/Services/MessageService";
 import LoggingService from "@js/Services/LoggingService";
@@ -68,7 +67,7 @@ export default class ShareBatchAction extends BatchAction {
         return new Promise(async (resolve) => {
             try {
                 const passwordsOnlyWarning = this._items.folders.length > 0 || this._items.tags.length > 0,
-                      cseDisableWarning =  this._items.passwords.some(password => password.cseType !== 'none');
+                      cseDisableWarning    = this._items.passwords.some(password => password.cseType !== 'none');
 
                 spawnDialog(
                     import(/* webpackChunkName: "BatchShareDialog" */ '@vue/Dialog/BatchActions/BatchShareDialog.vue'),

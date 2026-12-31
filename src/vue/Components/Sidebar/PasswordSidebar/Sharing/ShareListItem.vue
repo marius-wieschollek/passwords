@@ -98,7 +98,6 @@
 
 <script>
     import API from '@js/Helper/api';
-    import Translate from '@vc/Translate';
     import SettingsService from "@js/Services/SettingsService";
     import LocalisationService from "@js/Services/LocalisationService";
     import NcListItem from '@nc/NcListItem';
@@ -120,7 +119,6 @@
 
     export default {
         components: {
-            Translate,
             NcAvatar,
             NcButton,
             NcActions,

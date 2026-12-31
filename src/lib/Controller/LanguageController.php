@@ -12,10 +12,9 @@
 namespace OCA\Passwords\Controller;
 
 use DateTime;
-use Exception;
-use OC;
-use OC\App\AppManager;
 use DateTimeInterface;
+use Exception;
+use OC\App\AppManager;
 use OCA\Passwords\AppInfo\Application;
 use OCA\Passwords\Services\LoggingService;
 use OCP\App\AppPathNotFoundException;
@@ -44,7 +43,7 @@ class LanguageController extends Controller {
     /**
      * @var LoggingService
      */
-    protected LoggingService     $logger;
+    protected LoggingService $logger;
 
     /**
      * @var IFactory
@@ -63,8 +62,8 @@ class LanguageController extends Controller {
     public function __construct($appName, IRequest $request, IFactory $l10nFactory, AppManager $appManager, LoggingService $logger) {
         parent::__construct($appName, $request);
         $this->l10nFactory = $l10nFactory;
-        $this->appManager = $appManager;
-        $this->logger     = $logger;
+        $this->appManager  = $appManager;
+        $this->logger      = $logger;
     }
 
     /**
@@ -112,7 +111,7 @@ class LanguageController extends Controller {
      * @throws AppPathNotFoundException
      */
     protected function readLanguageFile(string $section, string $language): ?object {
-        $basePath  = $this->appManager->getAppPath(Application::APP_NAME).DIRECTORY_SEPARATOR.'l10n';
+        $basePath = $this->appManager->getAppPath(Application::APP_NAME).DIRECTORY_SEPARATOR.'l10n';
         $filePath = $basePath.DIRECTORY_SEPARATOR.
                     $section.DIRECTORY_SEPARATOR.
                     $language.'.json';

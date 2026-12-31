@@ -45,6 +45,7 @@
         "mkcert": "mkdir -p docker/volumes/nginx && mkcert -cert-file docker/volumes/nginx/default.pem -key-file docker/volumes/nginx/default.key localhost passwords.local && chmod -R 777 docker/volumes/nginx/"
     },
     "devDependencies": {
+        "@codemirror/language-data": "^6.5.2",
         "@mdi/js": "^7.4.47",
         "@milkdown/crepe": "^7.23.0",
         "@milkdown/kit": "^7.23.0",

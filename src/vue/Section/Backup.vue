@@ -29,7 +29,6 @@
 <script>
     import Export from '@vc/Export';
     import Import from '@vc/Import';
-    import Translate from '@vc/Translate';
     import Breadcrumb from '@vc/Breadcrumb';
     import ImportIcon from '@icon/Import';
     import ExportIcon from '@icon/Export';
@@ -43,7 +42,6 @@
             Import,
             ImportIcon,
             ExportIcon,
-            Translate,
             Breadcrumb,
             GenericLine
         },

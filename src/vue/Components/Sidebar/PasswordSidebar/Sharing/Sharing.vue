@@ -47,7 +47,6 @@
 </template>
 
 <script>
-    import Field from '@vc/Field';
     import API from '@js/Helper/api';
     import Translate from '@vc/Translate';
     import ShareListItem from '@vc/Sidebar/PasswordSidebar/Sharing/ShareListItem';
@@ -66,7 +65,6 @@
 
     export default {
         components: {
-            Field,
             Translate,
             ShareEditForm,
             ShareListItem,

@@ -17,11 +17,9 @@
 <script>
     import StarIcon from "@icon/Star.vue";
     import TagIcon from "@icon/Tag.vue";
-    import Favicon from "@vc/Favicon.vue";
 
     export default {
         components: {
-            Favicon,
             TagIcon,
             StarIcon
         },

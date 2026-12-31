@@ -77,7 +77,6 @@
 
 <script>
     import API from '@js/Helper/api';
-    import Translate from '@vc/Translate';
     import Breadcrumb from '@vc/Breadcrumb';
     import FolderLine from '@vue/Components/ContentList/Item/Folder';
     import FooterLine from '@vue/Components/ContentList/Item/Footer';
@@ -95,7 +94,6 @@
         extends: BaseSection,
 
         components: {
-            Translate,
             Breadcrumb,
             FolderLine,
             FooterLine,

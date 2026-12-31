@@ -8,7 +8,6 @@
 namespace OCA\Passwords\Services;
 
 use Exception;
-use OCA\Passwords\Db\FolderRevision;
 use OCA\Passwords\Exception\ApiException;
 use OCA\Passwords\Services\Object\FolderService;
 use OCA\Test\Passwords\Entities\CreatesEntitiesTrait;
@@ -39,7 +38,7 @@ class ValidateFolderTest extends TestCase {
      *
      */
     protected function setUp(): void {
-        $container               = $this->createMock(ContainerInterface::class);
+        $container = $this->createMock(ContainerInterface::class);
 
         $this->challengeService = $this->createMock(UserChallengeService::class);
         $container->method('get')->willReturn($this->challengeService);
@@ -104,7 +103,7 @@ class ValidateFolderTest extends TestCase {
             [
                 'sseType' => EncryptionService::DEFAULT_SSE_ENCRYPTION,
                 'cseType' => EncryptionService::CSE_ENCRYPTION_NONE,
-                'cseKey' => 'cse-key',
+                'cseKey'  => 'cse-key',
             ]
         );
 
@@ -149,11 +148,10 @@ class ValidateFolderTest extends TestCase {
             [
                 'sseType' => EncryptionService::SSE_ENCRYPTION_NONE,
                 'cseType' => EncryptionService::CSE_ENCRYPTION_V1R1,
-                'cseKey' => '',
+                'cseKey'  => '',
             ]
         );
         $this->challengeService->method('hasChallenge')->willReturn(true);
-
 
         try {
             $this->validationService->validateFolder($mock);
@@ -196,9 +194,9 @@ class ValidateFolderTest extends TestCase {
             [
                 'sseType' => '',
                 'cseType' => EncryptionService::DEFAULT_CSE_ENCRYPTION,
-                'label' => 'label',
-                'parent' => FolderService::BASE_FOLDER_UUID,
-                'edited' => 1
+                'label'   => 'label',
+                'parent'  => FolderService::BASE_FOLDER_UUID,
+                'edited'  => 1
             ]
         );
 
@@ -216,9 +214,9 @@ class ValidateFolderTest extends TestCase {
             [
                 'sseType' => EncryptionService::DEFAULT_SSE_ENCRYPTION,
                 'cseType' => '',
-                'label' => 'label',
-                'parent' => FolderService::BASE_FOLDER_UUID,
-                'edited' => 1
+                'label'   => 'label',
+                'parent'  => FolderService::BASE_FOLDER_UUID,
+                'edited'  => 1
             ]
         );
 
@@ -236,9 +234,9 @@ class ValidateFolderTest extends TestCase {
             [
                 'sseType' => EncryptionService::DEFAULT_SSE_ENCRYPTION,
                 'cseType' => EncryptionService::DEFAULT_CSE_ENCRYPTION,
-                'label' => 'label',
-                'parent' => '1-2-3',
-                'edited' => 1
+                'label'   => 'label',
+                'parent'  => '1-2-3',
+                'edited'  => 1
             ]
         );
 
@@ -256,10 +254,10 @@ class ValidateFolderTest extends TestCase {
             [
                 'sseType' => EncryptionService::DEFAULT_SSE_ENCRYPTION,
                 'cseType' => EncryptionService::DEFAULT_CSE_ENCRYPTION,
-                'label' => 'label',
-                'parent' => '11111111-1111-1111-1111-111111111111',
-                'model' => '11111111-1111-1111-1111-111111111111',
-                'edited' => 1
+                'label'   => 'label',
+                'parent'  => '11111111-1111-1111-1111-111111111111',
+                'model'   => '11111111-1111-1111-1111-111111111111',
+                'edited'  => 1
             ]
         );
 
@@ -277,9 +275,9 @@ class ValidateFolderTest extends TestCase {
             [
                 'sseType' => EncryptionService::DEFAULT_SSE_ENCRYPTION,
                 'cseType' => EncryptionService::DEFAULT_CSE_ENCRYPTION,
-                'label' => 'label',
-                'parent' => FolderService::BASE_FOLDER_UUID,
-                'edited' => 0
+                'label'   => 'label',
+                'parent'  => FolderService::BASE_FOLDER_UUID,
+                'edited'  => 0
             ]
         );
 
@@ -296,9 +294,9 @@ class ValidateFolderTest extends TestCase {
             [
                 'sseType' => EncryptionService::DEFAULT_SSE_ENCRYPTION,
                 'cseType' => EncryptionService::DEFAULT_CSE_ENCRYPTION,
-                'label' => 'label',
-                'parent' => FolderService::BASE_FOLDER_UUID,
-                'edited' => strtotime('+2 hours')
+                'label'   => 'label',
+                'parent'  => FolderService::BASE_FOLDER_UUID,
+                'edited'  => strtotime('+2 hours')
             ]
         );
 

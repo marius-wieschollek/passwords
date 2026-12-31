@@ -14,7 +14,6 @@ namespace OCA\Passwords\Provider\SecurityCheck;
 use Exception;
 use GuzzleHttp\RequestOptions;
 use OCA\Passwords\Exception\SecurityCheck\InvalidHibpApiResponseException;
-use OCA\Passwords\Helper\SecurityCheck\UserRulesSecurityCheck;
 use OCA\Passwords\Services\CacheService;
 use OCA\Passwords\Services\ConfigurationService;
 use OCA\Passwords\Services\FileCacheService;
@@ -70,7 +69,7 @@ class HaveIBeenPwnedProviderTest extends TestCase {
         $this->fileCacheService->method('getCacheService')->willReturnSelf();
         $this->fileCacheService->method('hasFile')->willReturn(false);
         $this->config->method('getAppValue')->willReturnCallback(
-            function(string $key, $default = null) {
+            function (string $key, $default = null) {
                 return $default;
             }
         );
@@ -113,9 +112,9 @@ class HaveIBeenPwnedProviderTest extends TestCase {
      * fetched again instead of being reported as secure.
      */
     public function testCompromisedHashIsDetectedAfterRangeCacheEviction(): void {
-        $range     = 'abcde';
-        $hashOne   = $range.str_pad('1', 35, '0', STR_PAD_LEFT);
-        $hashTwo   = $range.str_pad('2', 35, '0', STR_PAD_LEFT);
+        $range   = 'abcde';
+        $hashOne = $range.str_pad('1', 35, '0', STR_PAD_LEFT);
+        $hashTwo = $range.str_pad('2', 35, '0', STR_PAD_LEFT);
         $this->mockHttpClient([$range => [$hashOne, $hashTwo]]);
         $provider = $this->createProvider();
 
@@ -257,7 +256,7 @@ class HaveIBeenPwnedProviderTest extends TestCase {
     protected function mockHttpClient(array $rangesWithHashes = []): void {
         $client = $this->createMock(IClient::class);
         $client->method('get')->willReturnCallback(
-            function(string $uri) use ($rangesWithHashes) {
+            function (string $uri) use ($rangesWithHashes) {
                 $range = substr($uri, strrpos($uri, '/') + 1);
                 $lines = [];
                 if(isset($rangesWithHashes[ $range ])) {

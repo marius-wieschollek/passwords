@@ -34,7 +34,6 @@
 <script>
     import Translate from '@vc/Translate';
     import QrCode from '@vc/QrCode';
-    import Icon from "@vc/Icon";
     import NcModal from '@nc/NcModal';
     import EyeOffIcon from "@icon/EyeOff";
     import SettingsService from '@js/Services/SettingsService';
@@ -43,7 +42,6 @@
     export default {
         components: {
             EyeOffIcon,
-            Icon,
             QrCode,
             Translate,
             NcModal

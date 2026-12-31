@@ -8,9 +8,6 @@
 namespace OCA\Passwords\Migration;
 
 use Exception;
-use OC\Files\SimpleFS\SimpleFile;
-use OC\Files\SimpleFS\SimpleFolder;
-use OC\Migration\SimpleOutput;
 use OCA\Passwords\Services\FileCacheService;
 use OCP\Files\SimpleFS\ISimpleFile;
 use OCP\Files\SimpleFS\ISimpleFolder;

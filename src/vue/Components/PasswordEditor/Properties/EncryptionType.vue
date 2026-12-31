@@ -40,7 +40,7 @@
         },
         computed: {
             options() {
-                let options = [{id: 'none', label: translate('On the Server')}];
+                let options = [{id: 'none', label: translate('On the server')}];
 
                 if(this.canUseCse) {
                     options.push({id: 'CSEv1r1', label: translate('Libsodium')});

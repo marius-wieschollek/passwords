@@ -40,7 +40,6 @@
 </template>
 
 <script>
-    import Web from '@vc/Web';
     import Gallery from '@vc/Gallery';
     import Translate from '@vc/Translate';
     import Breadcrumb from '@vc/Breadcrumb';
@@ -57,7 +56,6 @@
     export default {
         components: {
             CommunityResources,
-            Web,
             Gallery,
             Translate,
             Breadcrumb,

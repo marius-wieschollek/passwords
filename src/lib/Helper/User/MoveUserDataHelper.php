@@ -8,7 +8,6 @@
 namespace OCA\Passwords\Helper\User;
 
 use Exception;
-use OCA\Passwords\Db\EntityInterface;
 use OCA\Passwords\Db\SessionMapper;
 use OCA\Passwords\Helper\Settings\UserSettingsHelper;
 use OCA\Passwords\Services\ConfigurationService;
@@ -132,19 +131,19 @@ class MoveUserDataHelper {
      * @param PasswordTagRelationService $passwordTagRelationService
      */
     public function __construct(
-        TagService $tagService,
-        ShareService $shareService,
-        SessionMapper $sessionMapper,
-        UserSettingsHelper $settings,
-        FolderService $folderService,
-        ConfigurationService $config,
-        EnvironmentService $environment,
-        PasswordService $passwordService,
-        KeychainService $keychainService,
-        ChallengeService $challengeService,
-        TagRevisionService $tagRevisionService,
-        FolderRevisionService $folderRevisionService,
-        PasswordRevisionService $passwordRevisionService,
+        TagService                 $tagService,
+        ShareService               $shareService,
+        SessionMapper              $sessionMapper,
+        UserSettingsHelper         $settings,
+        FolderService              $folderService,
+        ConfigurationService       $config,
+        EnvironmentService         $environment,
+        PasswordService            $passwordService,
+        KeychainService            $keychainService,
+        ChallengeService           $challengeService,
+        TagRevisionService         $tagRevisionService,
+        FolderRevisionService      $folderRevisionService,
+        PasswordRevisionService    $passwordRevisionService,
         PasswordTagRelationService $passwordTagRelationService
     ) {
         $this->userId                     = $environment->getUserId();
@@ -160,7 +159,7 @@ class MoveUserDataHelper {
         $this->folderRevisionService      = $folderRevisionService;
         $this->passwordRevisionService    = $passwordRevisionService;
         $this->passwordTagRelationService = $passwordTagRelationService;
-        $this->sessionMapper = $sessionMapper;
+        $this->sessionMapper              = $sessionMapper;
     }
 
     /**

@@ -113,11 +113,16 @@ class EncryptionManager {
                 'You can use this dialog to change your master password.'
             );
         } catch(e) {
+            if(e instanceof Error) {
+                MessageService.alert(e.message, 'Changing password failed');
+            }
+
             return false;
         }
 
         if(data.password !== data.repeatPassword || data.password === data.oldPassword) {
-            MessageService.alert(e.message, 'Changing password failed');
+            MessageService.alert('Changing password failed');
+            return false;
         }
 
         try {

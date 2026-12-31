@@ -25,7 +25,6 @@
 </template>
 
 <script>
-    import Web from '@vue/Components/Web';
     import Translate from '@vue/Components/Translate';
     import Breadcrumb from '@vue/Components/Breadcrumb';
     import AppStoreService from '@js/Services/AppStoreService';
@@ -36,7 +35,6 @@
         components: {
             AppsListSection,
             AppsGridSection,
-            Web,
             Breadcrumb,
             Translate
         },

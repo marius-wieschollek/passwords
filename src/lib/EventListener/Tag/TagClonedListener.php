@@ -14,7 +14,6 @@ namespace OCA\Passwords\EventListener\Tag;
 use Exception;
 use OCA\Passwords\Db\TagRevision;
 use OCA\Passwords\Events\Tag\TagClonedEvent;
-use OCA\Passwords\Services\Object\PasswordRevisionService;
 use OCA\Passwords\Services\Object\PasswordTagRelationService;
 use OCA\Passwords\Services\Object\TagRevisionService;
 use OCP\EventDispatcher\Event;
@@ -44,11 +43,11 @@ class TagClonedListener implements IEventListener {
      * @param PasswordTagRelationService $relationService
      */
     public function __construct(
-        TagRevisionService $revisionService,
+        TagRevisionService         $revisionService,
         PasswordTagRelationService $relationService
     ) {
-        $this->revisionService         = $revisionService;
-        $this->relationService         = $relationService;
+        $this->revisionService = $revisionService;
+        $this->relationService = $relationService;
     }
 
     /**
@@ -59,7 +58,7 @@ class TagClonedListener implements IEventListener {
     public function handle(Event $event): void {
         if(!($event instanceof TagClonedEvent)) return;
         $originalTag = $event->getOriginal();
-        $clonedTag = $event->getClone();
+        $clonedTag   = $event->getClone();
 
         /** @var TagRevision[] $revisions */
         $revisions = $this->revisionService->findByModel($originalTag->getUuid());
