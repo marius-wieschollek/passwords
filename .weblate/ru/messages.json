@@ -3779,5 +3779,32 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Этот пароль нельзя изменить"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Свойства"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Примечание"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Расширенный"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Пароль"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Логин"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Название"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Вебсайт"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Название"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Метка"
     }
 }
