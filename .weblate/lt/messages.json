@@ -3635,5 +3635,176 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Išskleisti"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Išsaugoti slaptažodį"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Prašome patvirtinti, kad būtų išsaugotas slaptažodis."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Savybės"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Pastabos"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Išplėstinis"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Slaptažodis"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Įvesti slaptažodį"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Šis slaptažodis pasirodo duomenų nutekėjimo atvejais, todėl jį reikėtų pakeisti"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Vartotojo vardas"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Įvesti vartotojo vardą"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Vardas"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Slaptažodžio įrašo pavadinimas"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Svetainė"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Pridėti svetainę"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Pridėti objektą"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Pridėti"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Vardas"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etiketė"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Tipas"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Pasirinkite lauko tipą"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Turinys"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Spustelėkite, kad pasirinkite failą"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Pasirinkite failą"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Pasirinktinių laukelių duomenų ilgis viršija nustatytą maksimalią ribą. Norėdami tęsti, pašalinkite laukelius arba sutrumpinkite duomenis."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Redagavimo istorija"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Jokių pakeitimų"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Pakeista $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Atkurta $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Grįžti prie versijos iš $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Pastraipa"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "1 antraštė"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "2 antraštė"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "3 antraštė"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "4 skyrius"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "5 skyrius"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "6 skyrius"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Paieškos kalba"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Nerasta rezultatų"
+    },
+    "frontend-Copy": {
+        "message": "Kopijuoti"
+    },
+    "frontend-Preview": {
+        "message": "Peržiūra"
+    },
+    "frontend-Hide": {
+        "message": "Paslėpti"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Įklijuokite URL adresą"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Pridėti paveikslėlio antraštę"
+    },
+    "frontend-Confirm": {
+        "message": "Patvirtinti"
+    },
+    "frontend-Email": {
+        "message": "El. paštas"
+    },
+    "frontend-Low": {
+        "message": "Mažas"
+    },
+    "frontend-Medium": {
+        "message": "Vidutinis"
+    },
+    "frontend-High": {
+        "message": "Aukštas"
+    },
+    "frontend-Ultra": {
+        "message": "„Ultra“"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Šio slaptažodžio negalima redaguoti"
     }
 }
