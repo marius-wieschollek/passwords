@@ -3779,5 +3779,32 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Det här lösenordet går inte att ändra"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Egenskaper"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Noteringar"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Avancerat"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Lösenord"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Användarnamn"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Namn"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Webbsida"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Namn"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Namn"
     }
 }
