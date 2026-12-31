@@ -3635,5 +3635,35 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "用户名"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "属性"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "笔记"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "高级"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "密码"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "名字"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "网站"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "名字"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "标签"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "内容"
     }
 }
