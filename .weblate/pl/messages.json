@@ -3635,5 +3635,143 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Rozwiń"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Zapisz hasło"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Proszę potwierdzić, aby zapisać hasło."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Właściwości"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Zaawansowane"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Dodaj hasło"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "To hasło pojawia się w przypadkach wycieków danych i należy je zmienić"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Dodaj nazwę użytkownika"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Nazwa wpisu hasła"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Dodaj stronę internetową"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Dodaj nieruchomość"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Dodaj"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etykieta"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Typ"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Wybierz typ pola"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Spis treści"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Kliknij, aby wybrać plik"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Wybierz plik"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Dane w polach niestandardowych przekraczają maksymalną długość dozwoloną dla pól niestandardowych. Aby kontynuować, usuń pola lub skróć dane."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Historia zmian"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Brak zmian"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Zmieniono $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Cofnięto $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Przywrócić wersję z $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Akapit"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Nagłówek 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Nagłówek 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Nagłówek 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Nagłówek 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Nagłówek 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Nagłówek 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Język wyszukiwania"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Brak wyników"
+    },
+    "frontend-Copy": {
+        "message": "Kopiuj"
+    },
+    "frontend-Preview": {
+        "message": "Podgląd"
+    },
+    "frontend-Hide": {
+        "message": "Ukryj"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Wklej adres URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Dodaj podpis do zdjęcia"
+    },
+    "frontend-Confirm": {
+        "message": "Potwierdź"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Tego hasła nie można edytować"
     }
 }
