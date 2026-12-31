@@ -3773,5 +3773,38 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Questa password non è modificabile"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Proprietà"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Note"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Avanzate"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Password"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Utente"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nome"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Sito web"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nome"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etichetta"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Contenuti"
+    },
+    "frontend-Medium": {
+        "message": "Medio"
     }
 }
