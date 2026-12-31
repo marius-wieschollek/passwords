@@ -3679,5 +3679,35 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Aquesta contrasenya no és editable"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Propietats"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notes"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Completa"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Contrasenya"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Usuari"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nom"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Lloc web"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nom"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etiqueta"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Contingut"
     }
 }
