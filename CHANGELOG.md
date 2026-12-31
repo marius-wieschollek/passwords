@@ -1,4 +1,5 @@
 ## [Unreleased]
+## 2026.12.0 - Feature release
 ### Added
 - PHP 8.6 support
 - Undo history in the password edit dialog
@@ -21,7 +22,6 @@
 ### Security
 - Removed ToastUI editor with embedded vulnerable DOMPurify version
 - Updated DOMPurify and xlsx
-
 
 ## 2026.11.0 - Feature release
 ### Added
