@@ -3933,5 +3933,9 @@
     "frontend-PasswordNotEditableError": {
         "message": "This password is not editable",
         "description": "Toast message when the user attempts to edit a readonly password."
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Pick a file",
+        "description": "Default title of the Nextcloud file picker dialog."
     }
 }

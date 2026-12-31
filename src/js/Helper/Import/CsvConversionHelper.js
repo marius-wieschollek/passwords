@@ -203,11 +203,11 @@ export default class ImportCsvConversionHelper {
             }
 
             if(label.length < 1) label = type.capitalize();
-            if(label.length > 48) {
+            if(value.length + label.length > 368 || label.length > 48) {
                 this._logConversionError('The label of "{field}" exceeds 48 characters and was cut.', {field: label}, errors);
                 label = label.substr(0, 48);
             }
-            if(value.length > 320) {
+            if(value.length + label.length > 368) {
                 this._logConversionError('The value of "{field}" exceeds 320 characters and was cut.', {field: label}, errors);
                 value = value.substr(0, 320);
             }

@@ -10,8 +10,9 @@
 
 import LocalisationService from "@js/Services/LocalisationService";
 import ToastService from "@js/Services/ToastService";
-import {getDialogBuilder, getFilePickerBuilder} from "@nextcloud/dialogs";
+import {FilePickerClosed, getDialogBuilder, getFilePickerBuilder} from "@nextcloud/dialogs";
 import {spawnDialog} from "@js/Helper/vue";
+import LoggingService from "@js/Services/LoggingService";
 
 export default new (class MessageService {
     /**
@@ -188,25 +189,29 @@ export default new (class MessageService {
      * @returns {Promise<any>}
      */
     ncFilePicker(
-        title            = "Pick a file",
+        title            = "FilePickerDialogTitle",
         mime,
         multiselect      = false,
         allowDirectories = false
     ) {
         return new Promise((resolve) => {
-            getFilePickerBuilder(title)
+            getFilePickerBuilder(LocalisationService.translate(title))
                 .addButton({
-                               label  : LocalisationService.translate("Cancel"),
-                               variant: "error"
+                               label   : LocalisationService.translate("Cancel"),
+                               variant : "error",
+                               callback: () => {resolve();}
                            })
                 .addButton({
                                label   : LocalisationService.translate("Ok"),
                                callback: (nodes) => {
-                                   if(!multiselect && nodes[0]?.path) {
-                                       resolve(nodes[0].path);
-                                   } else {
+                                   if(multiselect) {
                                        resolve(nodes);
+                                       return;
+                                   } else if(nodes[0]?.path) {
+                                       resolve(nodes[0].path);
+                                       return;
                                    }
+                                   resolve();
                                },
                                variant : "primary"
                            })
@@ -214,7 +219,11 @@ export default new (class MessageService {
                 .setMimeTypeFilter(mime)
                 .setMultiSelect(multiselect)
                 .build()
-                .pick();
+                .pick()
+                .catch((error) => {
+                    if(!(error instanceof FilePickerClosed)) LoggingService.error(error);
+                    resolve();
+                });
         });
     }
 

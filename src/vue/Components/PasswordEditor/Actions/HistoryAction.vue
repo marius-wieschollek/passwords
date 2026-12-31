@@ -9,7 +9,7 @@
   -->
 
 <template>
-    <nc-actions force-menu :aria-label="t('PasswordsEditHistory')" :disabled="historyEntries.length <= 0">
+    <nc-actions force-menu :aria-label="t('PasswordsEditHistory')" :title="t('PasswordsEditHistory')" :disabled="historyEntries.length <= 0">
         <template #icon>
             <history-icon :size="20"/>
         </template>
@@ -32,7 +32,7 @@
     import NcActionButton from '@nc/NcActionButton';
     import HistoryIcon from "@icon/History.vue";
     import {formatRelativeTime} from "@nextcloud/l10n";
-    import LocalisationService from "@js/Services/LocalisationService";
+    import {formatDateTime, translate} from "@js/Services/LocalisationService";
     import MessageService from "@js/Services/MessageService";
 
     export default {
@@ -55,16 +55,16 @@
             formatRelativeTime,
             changesText(historyEntry) {
                 if(historyEntry.changes.length === 0) {
-                    return LocalisationService.translate('HistoryActionChangedNothing');
+                    return translate('HistoryActionChangedNothing');
                 }
 
-                let fields = historyEntry.changes.map(text => text.capitalize()).join(', '),
+                let fields = historyEntry.changes.map(text => translate(text.capitalize())).join(', '),
                     text   = historyEntry.restored ? 'HistoryActionRestored':'HistoryActionChanged';
-                return LocalisationService.translate(text, {fields});
+                return translate(text, {fields});
             },
             restoreRevision(historyEntry) {
                 MessageService.confirm(
-                    ['HistoryActionRestoreConfirm', {time: LocalisationService.formatDateTime(historyEntry.time)}]
+                    ['HistoryActionRestoreConfirm', {time: formatDateTime(historyEntry.time)}]
                 ).then(() => {
                     let revision = this.historyService.rollback(historyEntry.id);
                     if(revision) {
