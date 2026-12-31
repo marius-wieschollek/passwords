@@ -16,7 +16,6 @@ use OCA\Passwords\Db\ShareMapper;
 use OCA\Passwords\Helper\Uuid\UuidHelper;
 use OCA\Passwords\Services\EnvironmentService;
 use OCP\AppFramework\Db\DoesNotExistException;
-use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\EventDispatcher\IEventDispatcher;
@@ -170,9 +169,9 @@ class ShareService extends AbstractService {
         string $passwordId,
         string $receiverId,
         string $type,
-        bool $editable,
-        ?int $expires = null,
-        bool $shareable = true
+        bool   $editable,
+        ?int   $expires = null,
+        bool   $shareable = true
     ): Share {
         $model = $this->createModel($passwordId, $receiverId, $type, $editable, $expires, $shareable);
         $this->fireEvent('instantiated', $model);
@@ -194,9 +193,9 @@ class ShareService extends AbstractService {
         string $passwordId,
         string $receiverId,
         string $type,
-        bool $editable,
-        ?int $expires,
-        bool $shareable
+        bool   $editable,
+        ?int   $expires,
+        bool   $shareable
     ): Share {
 
         $model = new Share();

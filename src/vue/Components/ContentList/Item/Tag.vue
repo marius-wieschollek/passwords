@@ -10,14 +10,14 @@
 
 <template>
     <div
-        :class="className"
-        @contextmenu.stop.prevent="contextMenu = $event"
-        @click="openAction($event)"
-        @dragstart="dragStartAction($event)"
-        :data-pw-id="tag.id"
-        :data-pw-label="tag.label"
-        data-pw-item="tag"
-        data-pw-drop-type="tag"
+            :class="className"
+            @contextmenu.stop.prevent="contextMenu = $event"
+            @click="openAction($event)"
+            @dragstart="dragStartAction($event)"
+            :data-pw-id="tag.id"
+            :data-pw-label="tag.label"
+            data-pw-item="tag"
+            data-pw-drop-type="tag"
     >
         <tag-item-batch-toggle :item="tag" v-model="isSelected"/>
         <tag-item-favicon :favorite="tag.favorite" :color="tag.color" :title="tag.label"/>
@@ -41,73 +41,75 @@
 </template>
 
 <script>
-import DragManager from '@js/Manager/DragManager';
-import SearchManager from "@js/Manager/SearchManager";
-import TagItemFavicon from "@vc/ContentList/Item/TagItem/TagItemFavicon.vue";
-import NcDateTime from "@nextcloud/vue/components/NcDateTime";
-import TagActions from "@js/Actions/Tag/TagActions";
-import TagItemBatchToggle from "@vc/ContentList/Item/TagItem/TagItemBatchToggle.vue";
-import ContentItemMenuLoadingIcon from "@vc/ContentList/Item/ContentItem/ContentItemMenuLoadingIcon.vue";
-import LoggingService from "@js/Services/LoggingService";
+    import DragManager from '@js/Manager/DragManager';
+    import SearchManager from "@js/Manager/SearchManager";
+    import TagItemFavicon from "@vc/ContentList/Item/TagItem/TagItemFavicon.vue";
+    import NcDateTime from "@nc/NcDateTime";
+    import TagActions from "@js/Actions/Tag/TagActions";
+    import TagItemBatchToggle from "@vc/ContentList/Item/TagItem/TagItemBatchToggle.vue";
+    import ContentItemMenuLoadingIcon from "@vc/ContentList/Item/ContentItem/ContentItemMenuLoadingIcon.vue";
+    import LoggingService from "@js/Services/LoggingService";
+    import {defineAsyncComponent, markRaw} from "vue";
 
-export default {
-    components: {
-        TagItemBatchToggle,
-        TagItemFavicon,
-        NcDateTime,
-        'tag-item-action-menu': () => ({
-            component: import(/* webpackChunkName: "TagItemActionMenu" */ '@vc/ContentList/Item/TagItem/TagItemActionMenu.vue'),
-            loading: ContentItemMenuLoadingIcon,
-            delay: 0
-        })
-    },
+    export default {
+        components: {
+            TagItemBatchToggle,
+            TagItemFavicon,
+            NcDateTime,
+            'tag-item-action-menu': defineAsyncComponent({
+                loader          : () => import(/* webpackChunkName: "TagItemActionMenu" */ '@vc/ContentList/Item/TagItem/TagItemActionMenu.vue'),
+                loadingComponent: ContentItemMenuLoadingIcon,
+                delay           : 0
+            })
+        },
 
-    props: {
-        tag: {
-            type: Object
-        }
-    },
-
-    data() {
-        return {
-            isSelected : false,
-            contextMenu: null,
-            actions    : new TagActions(this.tag)
-        };
-    },
-
-    computed: {
-        className() {
-            let classNames = 'row tag';
-
-            if (this.isSelected) classNames += ' selected';
-            if (SearchManager.status.active) {
-                classNames += SearchManager.status.ids.indexOf(this.tag.id) !== -1 ? ' search-visible' : ' search-hidden';
+        props: {
+            tag: {
+                type: Object
             }
-
-            return classNames;
         },
-        hasCustomAction() {
-            return this.$slots.hasOwnProperty('custom-action');
+
+        data() {
+            return {
+                isSelected : false,
+                contextMenu: null,
+                actions    : markRaw(new TagActions(this.tag))
+            };
+        },
+
+        computed: {
+            className() {
+                let classNames = 'row tag';
+
+                if(this.isSelected) classNames += ' selected';
+                if(SearchManager.status.active) {
+                    classNames += SearchManager.status.ids.indexOf(this.tag.id) !== -1 ? ' search-visible':' search-hidden';
+                }
+
+                return classNames;
+            },
+            hasCustomAction() {
+                return this.$slots.hasOwnProperty('custom-action');
+            }
+        },
+
+        methods: {
+            openAction($event) {
+                if($event.target.closest('.checkbox-radio-switch') !== null) return;
+                this.$router.push({name: 'Tags', params: {tag: this.tag.id}});
+            },
+            dragStartAction($e) {
+                DragManager
+                    .start($e, this.tag)
+                    .then(async (data) => {
+                        if(data.dropType === 'favorite') {
+                            this.actions.favorite(true)
+                                .catch(LoggingService.catch);
+                        } else if(data.dropType === 'trash') {
+                            this.actions.delete().catch(LoggingService.catch);
+                        }
+                    });
+            }
         }
-    },
-
-    methods: {
-        openAction($event) {
-            if ($event.target.closest('.checkbox-radio-switch') !== null) return;
-            this.$router.push({name: 'Tags', params: {tag: this.tag.id}});
-        },
-        dragStartAction($e) {
-            DragManager
-                .start($e, this.tag)
-                .then(async (data) => {
-                    if(data.dropType === 'favorite') {
-                        this.tag = await this.actions.favorite(true);
-                    } else if(data.dropType === 'trash') {
-                        this.actions.delete().catch(LoggingService.catch);
-                    }
-                });
-        },
-    }
-};
+    };
 </script>

@@ -11,6 +11,7 @@
 
     export default {
         components: {Translate},
+        emits: ['close', 'restart'],
         props     : {
             status: Object
         },

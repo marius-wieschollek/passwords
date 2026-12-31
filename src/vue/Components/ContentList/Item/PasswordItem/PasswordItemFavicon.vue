@@ -16,8 +16,8 @@
 </template>
 
 <script>
-    import Favicon from "@vc/Favicon.vue";
-    import StarIcon from "@icon/Star.vue";
+    import Favicon from "@vc/Favicon";
+    import StarIcon from "@icon/Star";
 
     export default {
         components: {

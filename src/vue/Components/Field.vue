@@ -5,16 +5,14 @@
                ref="field"
                :placeholder="getPlaceholder"
                :title="getTitle"
-               @input="inputEvent()"
-               @keyup="fireEvent($event)"
-               @keydown="fireEvent($event)"
-               @keypress="fireEvent($event)"/>
+               @input="inputEvent()"/>
 </template>
 
 <script>
     import LocalisationService from "@js/Services/LocalisationService";
 
     export default {
+        emits: ['update:modelValue'],
         props   : {
             variables  : {
                 type     : Object,
@@ -24,7 +22,7 @@
                 type     : String,
                 'default': null
             },
-            value      : {
+            modelValue      : {
                 type     : String,
                 'default': ''
             },
@@ -43,7 +41,7 @@
         },
         data() {
             return {
-                userInput: this.value
+                userInput: this.modelValue
             }
         },
         computed: {
@@ -56,14 +54,11 @@
         },
         methods : {
             inputEvent() {
-                this.$emit('input', this.$refs.field.value)
-            },
-            fireEvent($event) {
-                this.$emit($event.type, $event)
+                this.$emit('update:modelValue', this.$refs.field.value)
             }
         },
         watch: {
-            value(value) {
+            modelValue(value) {
                 this.$refs.field.value = value;
                 this.userInput = value;
             }

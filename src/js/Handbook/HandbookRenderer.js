@@ -187,7 +187,7 @@ class HandbookRenderer {
      */
     static _processAnchorLink(href, title) {
         let hash  = HandbookRenderer._getLinkAnchor(href),
-            route = VueRouter.resolve({name: 'Help', params: {page: VueRouter.currentRoute.params.page}, hash});
+            route = VueRouter.resolve({name: 'Help', params: {page: VueRouter.currentRoute.value.params.page}, hash});
         if(title === null) title = LocalisationService.translate('Go to {href}', {href: href.substr(1).replace(/-{1}/g, ' ')});
 
         return [route.href, title, '_self'];

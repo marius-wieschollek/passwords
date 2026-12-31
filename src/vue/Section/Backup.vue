@@ -13,9 +13,14 @@
         <div class="app-content-left">
             <breadcrumb :showAddNew="false" :items="breadcrumb"/>
             <div class="item-list">
-                <generic-line v-if="$route.params.action === undefined" v-for="(data, index) in options" :key="index" :label="data[0]" :icon="data[1]" :params="{action: index}"/>
-                <export v-if="$route.params.action === 'export'"/>
-                <import v-if="$route.params.action === 'import'"/>
+                <generic-line v-if="routeAction === null" v-for="(label, index) in options" :key="index" :label="label" :params="{action: index}">
+                    <template #icon>
+                        <export-icon :size="32" v-if="index === 'export'" />
+                        <import-icon :size="32" v-else />
+                    </template>
+                </generic-line>
+                <export v-if="routeAction === 'export'"/>
+                <import v-if="routeAction === 'import'"/>
             </div>
         </div>
     </div>
@@ -24,16 +29,19 @@
 <script>
     import Export from '@vc/Export';
     import Import from '@vc/Import';
-    import Translate from '@vc/Translate';
     import Breadcrumb from '@vc/Breadcrumb';
+    import ImportIcon from '@icon/Import';
+    import ExportIcon from '@icon/Export';
     import GenericLine from '@vue/Components/ContentList/Item/Generic';
     import LocalisationService from "@js/Services/LocalisationService";
+    import {getRouteParameter} from "@js/Helper/router";
 
     export default {
         components: {
             Export,
             Import,
-            Translate,
+            ImportIcon,
+            ExportIcon,
             Breadcrumb,
             GenericLine
         },
@@ -42,7 +50,7 @@
             return {
                 breadcrumb: [],
                 options   : {
-                    export: ['Backup or export', 'download'], import: ['Restore or import', 'upload']
+                    export: 'Backup or export', import: 'Restore or import'
                 }
             };
         },
@@ -51,14 +59,20 @@
             this.updateRoute();
         },
 
+        computed: {
+            routeAction() {
+                return getRouteParameter('action');
+            }
+        },
+
         methods: {
             updateRoute() {
-                if(this.$route.params.action !== undefined) {
-                    let data = this.options[this.$route.params.action];
+                if(this.routeAction !== null) {
+                    let data = this.options[this.routeAction];
 
                     this.breadcrumb = [
                         {path: {name: 'Backup'}, label: LocalisationService.translate('Backup and Restore')},
-                        {path: this.$route.path, label: LocalisationService.translate(data[0])}
+                        {path: this.$route.path, label: LocalisationService.translate(data)}
                     ];
                 } else {
                     this.breadcrumb = [{path: {name: 'Backup'}, label: LocalisationService.translate('Backup and Restore')}];

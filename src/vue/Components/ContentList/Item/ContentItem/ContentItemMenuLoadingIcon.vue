@@ -15,7 +15,7 @@
 </template>
 
 <script>
-    import NcLoadingIcon from '@nc/NcLoadingIcon.js';
+    import NcLoadingIcon from '@nc/NcLoadingIcon';
 
     export default {
         components: {

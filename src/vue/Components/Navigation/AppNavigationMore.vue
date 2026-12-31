@@ -15,7 +15,7 @@
                 :title="t('Settings')"
                 :to="{ name: 'Settings'}">
             <template #icon>
-                <cog-icon :size="20"/>
+                <cog-outline-icon :size="20"/>
             </template>
         </NcButton>
         <NcButton
@@ -24,7 +24,7 @@
                 :to="{ name: 'Trash'}"
                 data-pw-drop-type="trash" icon="icon-delete">
             <template #icon>
-                <delete-icon :size="20"/>
+                <delete-outline-icon :size="20"/>
             </template>
         </NcButton>
         <NcButton
@@ -32,7 +32,7 @@
                 :title="t('Backup and Restore')"
                 :to="{ name: 'Backup'}">
             <template #icon>
-                <archive-icon :size="20"/>
+                <archive-outline-icon :size="20"/>
             </template>
         </NcButton>
         <NcButton
@@ -40,7 +40,7 @@
                 :title="t('Apps and Extensions')"
                 :to="{ name: 'Apps and Extensions'}">
             <template #icon>
-                <puzzle-icon :size="20"/>
+                <puzzle-outline-icon :size="20"/>
             </template>
         </NcButton>
         <NcButton
@@ -48,7 +48,7 @@
                 :title="t('Handbook')"
                 :to="{ name: 'Help'}">
             <template #icon>
-                <help-circle-icon :size="20"/>
+                <help-circle-outline-icon :size="20"/>
             </template>
         </NcButton>
         <NcButton
@@ -60,24 +60,24 @@
                 v-if="hasDonate"
         >
             <template #icon>
-                <cash-multiple :size="20"/>
+                <cash-multiple-icon :size="20"/>
             </template>
         </NcButton>
     </div>
 </template>
 
 <script>
-    import ArchiveIcon from '@icon/Archive';
-    import CogIcon from '@icon/Cog';
-    import HelpCircleIcon from '@icon/HelpCircle';
-    import PuzzleIcon from '@icon/Puzzle';
-    import CashMultiple from '@icon/CashMultiple';
-    import DeleteIcon from '@icon/Delete';
-    import NcButton from '@nc/NcButton.js';
+    import ArchiveOutlineIcon from '@icon/ArchiveOutline';
+    import CogOutlineIcon from '@icon/CogOutline';
+    import HelpCircleOutlineIcon from '@icon/HelpCircleOutline';
+    import PuzzleOutlineIcon from '@icon/PuzzleOutline';
+    import CashMultipleIcon from '@icon/CashMultiple';
+    import DeleteOutlineIcon from '@icon/DeleteOutline';
+    import NcButton from '@nc/NcButton';
     import DeferredActivationService from '@js/Services/DeferredActivationService.js';
 
     export default {
-        components: {CashMultiple, PuzzleIcon, ArchiveIcon, CogIcon, HelpCircleIcon, DeleteIcon, NcButton},
+        components: {CashMultipleIcon, PuzzleOutlineIcon, ArchiveOutlineIcon, CogOutlineIcon, HelpCircleOutlineIcon, DeleteOutlineIcon, NcButton},
         data() {
             return {
                 donateURL: 'https://github.com/marius-wieschollek/passwords/blob/master/Donate.md',

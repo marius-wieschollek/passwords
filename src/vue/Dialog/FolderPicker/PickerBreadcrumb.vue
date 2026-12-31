@@ -14,21 +14,24 @@
                 v-for="(folder, index) in hierarchy"
                 :key="folder.id"
                 :name="folder.label"
-                v-on:click.native="$emit('navigate', folder)"
+                v-on:click="$emit('navigate', folder)"
                 :disableDrop="true"
         >
-            <folder-icon v-if="index === 0" slot="icon"/>
+            <template #icon>
+                <folder-icon v-if="index === 0"/>
+            </template>
         </NcBreadcrumb>
     </nc-breadcrumbs>
 </template>
 
 <script>
-    import NcBreadcrumbs from '@nc/NcBreadcrumbs.js';
-    import NcBreadcrumb from '@nc/NcBreadcrumb.js';
+    import NcBreadcrumbs from '@nc/NcBreadcrumbs';
+    import NcBreadcrumb from '@nc/NcBreadcrumb';
     import FolderIcon from "@icon/Folder";
 
     export default {
         components: {FolderIcon, NcBreadcrumb, NcBreadcrumbs},
+        emits: ['navigate'],
         props   : {
             current: Object,
             folders: Array

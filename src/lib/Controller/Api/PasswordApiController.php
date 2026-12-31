@@ -229,6 +229,7 @@ class PasswordApiController extends AbstractObjectApiController {
             $notes        = $oldRevision->getNotes();
             $hash         = $oldRevision->getHash();
             $url          = $oldRevision->getUrl();
+            $hidden       = false;
         } else if($model->hasShares() || $model->getShareId()) {
             if($cseType !== EncryptionService::CSE_ENCRYPTION_NONE) {
                 throw new ApiException('CSE type does not support sharing', Http::STATUS_BAD_REQUEST);

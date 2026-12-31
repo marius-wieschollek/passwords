@@ -782,9 +782,6 @@
     "frontend-000226": {
         "message": "Password created"
     },
-    "frontend-000227": {
-        "message": "Creating password failed"
-    },
     "frontend-000228": {
         "message": "Edit password"
     },
@@ -1472,9 +1469,6 @@
     },
     "backend-000403": {
         "message": "Random Characters"
-    },
-    "backend-000404": {
-        "message": "watchout4snakes.com"
     },
     "backend-000405": {
         "message": "Leipzig Corpora Collection"
@@ -3717,5 +3711,227 @@
     "frontend-ShareInfoNotShareable": {
         "message": "You can not share this password.",
         "description": "Info in the sidebar share tab when the password is shared with the current user with no sharing permissions."
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Expand",
+        "description": "Label of the button in the password edit dialog to expand or collapse the dialog"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Save password",
+        "description": "Title of the confirmation dialog when the form in the password edit dialog is submitted"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Please confirm to save the password entry.",
+        "description": "Text of the confirmation dialog when the form in the password edit dialog is submitted"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Properties",
+        "description": "Label of the general tab in the password edit dialog"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notes",
+        "description": "Label of the notes tab in the password edit dialog"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Advanced",
+        "description": "Label of the advanced tab in the password edit dialog"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Password",
+        "description": "Label of the password field in the password edit dialog"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Add password",
+        "description": "Placeholder of the password field in the password edit dialog"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "This password appears in data breaches and should be replaced",
+        "description": "Hint below the password field in the password edit dialog when the password is breached"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Username",
+        "description": "Label of the username field in the password edit dialog"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Add username",
+        "description": "Placeholder of the username field in the password edit dialog"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Name",
+        "description": "Label of the name field in the password edit dialog"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Name of the password entry",
+        "description": "Placeholder of the name field in the password edit dialog"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Website",
+        "description": "Label of the website field in the password edit dialog"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Add website",
+        "description": "Placeholder of the website field in the password edit dialog"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Add property",
+        "description": "Label of the button in the password edit dialog to open the form for a new custom field"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Add",
+        "description": "Label of the submit button in the form for a new custom field in the password edit dialog"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Name",
+        "description": "Label of the input for the name of a custom field in the password edit dialog"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Label",
+        "description": "Placeholder of the input for the name of a custom field in the password edit dialog"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Type",
+        "description": "Label of the type selection of a custom field in the password edit dialog"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Select field type",
+        "description": "Placeholder of the type selection of a custom field in the password edit dialog"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Contents",
+        "description": "Placeholder of the value input of a custom field in the password edit dialog"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Click to select file",
+        "description": "Placeholder of the input of a file custom field in the password edit dialog"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Select file",
+        "description": "Label of the button to choose a file for a file custom field in the password edit dialog"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "The custom fields data exceeds the maximum length for custom fields. Please remove fields or shorten the data to continue.",
+        "description": "Error message in the password edit dialog when the custom fields exceed the maximum total size"
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Edit history",
+        "description": "Aria label of the history menu in the password edit dialog"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "No changes",
+        "description": "Text of an entry in the history menu of the password edit dialog when no fields were changed"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Changed $FIELDS$",
+        "description": "Text of an entry in the history menu of the password edit dialog when fields were changed",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Reverted $FIELDS$",
+        "description": "Text of an entry in the history menu of the password edit dialog when an earlier version was restored",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Revert to version from $TIME$?",
+        "description": "Text of the confirmation dialog to restore an earlier version in the password edit dialog",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Paragraph",
+        "description": "Label of the paragraph option in the text style selection of the notes editor"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Heading 1",
+        "description": "Label of the level 1 heading option in the text style selection of the notes editor"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Heading 2",
+        "description": "Label of the level 2 heading option in the text style selection of the notes editor"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Heading 3",
+        "description": "Label of the level 3 heading option in the text style selection of the notes editor"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Heading 4",
+        "description": "Label of the level 4 heading option in the text style selection of the notes editor"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Heading 5",
+        "description": "Label of the level 5 heading option in the text style selection of the notes editor"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Heading 6",
+        "description": "Label of the level 6 heading option in the text style selection of the notes editor"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Search language",
+        "description": "Placeholder of the language search in code blocks of the notes editor"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "No result",
+        "description": "Text in the language search in code blocks of the notes editor when no language was found"
+    },
+    "frontend-Copy": {
+        "message": "Copy",
+        "description": "Label of the button to copy the content of a code block in the notes editor"
+    },
+    "frontend-Preview": {
+        "message": "Preview",
+        "description": "Label of the preview of a code block in the notes editor"
+    },
+    "frontend-Hide": {
+        "message": "Hide",
+        "description": "Label of the button to hide the code of a code block with a preview in the notes editor"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Paste URL",
+        "description": "Placeholder of the url input for images in the notes editor"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Add image caption",
+        "description": "Placeholder of the caption input for images in the notes editor"
+    },
+    "frontend-Confirm": {
+        "message": "Confirm",
+        "description": "Default title of confirmation dialogs and label of the button to confirm an image in the notes editor"
+    },
+    "frontend-Email": {
+        "message": "Email",
+        "description": "Label of the email type in the type selection of a custom field and name of the email custom field created by imports"
+    },
+    "frontend-Low": {
+        "message": "Low",
+        "description": "Label of the low option in the password strength selection in the password edit dialog"
+    },
+    "frontend-Medium": {
+        "message": "Medium",
+        "description": "Label of the medium option in the password strength selection in the password edit dialog"
+    },
+    "frontend-High": {
+        "message": "High",
+        "description": "Label of the high option in the password strength selection in the password edit dialog"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra",
+        "description": "Label of the ultra option in the password strength selection in the password edit dialog"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "This password is not editable",
+        "description": "Toast message when the user attempts to edit a readonly password."
     }
 }

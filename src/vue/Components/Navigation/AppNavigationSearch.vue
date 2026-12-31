@@ -11,28 +11,29 @@
 <template>
     <nc-text-field
             ref="searchField"
-            :value="value"
+            :modelValue="value"
             :aria-label="t('SearchInputPlaceholder')"
             :placeholder="t('SearchInputPlaceholder')"
             :show-trailing-button="isFocused"
             class="passwords-search-box"
             label-outside
-            pill
             @focus="handleFocus"
             @blur="handleBlur"
-            @update:value="updateValue"
+            @update:modelValue="updateValue"
             v-on:trailing-button-click="resetSearch"
             @keydown.esc="resetSearch"
             @keydown.enter="globalSearch"
             :disabled="!enabled"
     >
-        <magnify-icon :size="16"/>
+        <template #icon>
+            <magnify-icon :size="16"/>
+        </template>
     </nc-text-field>
 </template>
 
 <script>
     import MagnifyIcon from '@icon/Magnify';
-    import NcTextField from '@nc/NcTextField.js';
+    import NcTextField from '@nc/NcTextField';
     import SearchManager from "@js/Manager/SearchManager";
     import {subscribe} from "@nextcloud/event-bus";
     import SettingsService from "@js/Services/SettingsService";

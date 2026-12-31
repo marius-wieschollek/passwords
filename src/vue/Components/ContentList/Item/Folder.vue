@@ -44,18 +44,19 @@
     import FolderItemFavicon from "@vc/ContentList/Item/FolderItem/FolderItemFavicon.vue";
     import FolderActions from "@js/Actions/Folder/FolderActions";
     import LoggingService from "@js/Services/LoggingService";
-    import NcDateTime from "@nextcloud/vue/components/NcDateTime";
+    import NcDateTime from "@nc/NcDateTime";
     import ContentItemMenuLoadingIcon from "@vc/ContentList/Item/ContentItem/ContentItemMenuLoadingIcon.vue";
+    import {defineAsyncComponent, markRaw} from "vue";
 
     export default {
         components: {
             NcDateTime,
             FolderItemFavicon,
             FolderItemBatchToggle,
-            'folder-item-action-menu': () => ({
-                component: import(/* webpackChunkName: "FolderItemActionMenu" */ '@vc/ContentList/Item/FolderItem/FolderItemActionMenu.vue'),
-                loading  : ContentItemMenuLoadingIcon,
-                delay    : 0
+            'folder-item-action-menu': defineAsyncComponent({
+                loader          : () => import(/* webpackChunkName: "FolderItemActionMenu" */ '@vc/ContentList/Item/FolderItem/FolderItemActionMenu.vue'),
+                loadingComponent: ContentItemMenuLoadingIcon,
+                delay           : 0
             })
         },
 
@@ -69,7 +70,7 @@
             return {
                 isSelected : false,
                 contextMenu: null,
-                actions    : new FolderActions(this.folder)
+                actions    : markRaw(new FolderActions(this.folder))
             };
         },
 
@@ -101,12 +102,13 @@
                         if(data.dropType === 'folder') {
                             this.actions.move(data.pwId);
                         } else if(data.dropType === 'favorite') {
-                            this.folder = await this.actions.favorite(true);
+                            this.actions.favorite(true)
+                                .catch(LoggingService.catch);
                         } else if(data.dropType === 'trash') {
                             this.actions.delete(this.folder).catch(LoggingService.catch);
                         }
                     });
             }
-        },
+        }
     };
 </script>

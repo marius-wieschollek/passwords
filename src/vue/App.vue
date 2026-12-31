@@ -10,51 +10,47 @@
 
 <template>
     <nc-content app-name="passwords" :data-passwords-main-version="APP_MAIN_VERSION" :data-passwords-version="APP_FEATURE_VERSION">
-        <app-navigation :has-timeout="hasTimeout" :is-mobile="isMobile" :is-search-visible="isSearchVisible" />
+        <app-navigation :has-timeout="hasTimeout" :is-mobile="isMobile" :is-search-visible="isSearchVisible"/>
 
         <nc-app-content data-pw-role="content">
-            <router-view name="main" />
+            <router-view name="main"/>
         </nc-app-content>
 
-        <password-sidebar v-if="sidebar && sidebar.type === 'password'" :sidebar="sidebar" />
-
-        <div id="app-popup">
-            <div></div>
-        </div>
-        <session-timeout scope="global" v-if="isMobile && hasTimeout" />
-        <star-chaser v-if="starChaser" />
-        <translate v-if="isBirthDay" icon="birthday-cake" id="birthday" @click="birthDayPopup" />
+        <password-sidebar v-if="sidebar && sidebar.type === 'password'" :sidebar="sidebar"/>
+        <session-timeout scope="global" v-if="isMobile && hasTimeout"/>
+        <star-chaser v-if="starChaser"/>
+        <translate v-if="isBirthDay" icon="birthday-cake" id="birthday" @click="birthDayPopup"/>
     </nc-content>
 </template>
 
 <script>
     import '@scss/app';
-    import Translate            from '@vc/Translate';
-    import router               from '@js/Helper/router';
-    import SettingsService      from '@js/Services/SettingsService';
-    import NcContent            from '@nc/NcContent.js';
-    import NcAppContent         from '@nc/NcAppContent.js';
+    import Translate from '@vc/Translate';
+    import SettingsService from '@js/Services/SettingsService';
+    import NcContent from '@nc/NcContent';
+    import NcAppContent from '@nc/NcAppContent';
     import AppNavigationLoading from '@vc/Navigation/AppNavigationLoading';
-    import Application          from '@js/Init/Application';
-    import KeepAliveManager     from '@js/Manager/KeepAliveManager';
-    import {subscribe}          from "@nextcloud/event-bus";
+    import Application from '@js/Init/Application';
+    import KeepAliveManager from '@js/Manager/KeepAliveManager';
+    import {subscribe} from "@nextcloud/event-bus";
     import MessageService from "@js/Services/MessageService";
+    import {defineAsyncComponent} from "vue";
 
     export default {
-        el        : '#content',
-        router,
         components: {
             Translate,
             NcContent,
             NcAppContent,
-            'app-navigation'  : () => ({
-                component: import(/* webpackChunkName: "AppNavigation" */ '@vc/Navigation/AppNavigation'),
-                loading  : AppNavigationLoading,
-                delay    : 0
-            }),
-            'session-timeout' : () => import(/* webpackChunkName: "SessionTimeout" */ '@vc/SessionTimeout'),
-            'password-sidebar': () => import(/* webpackChunkName: "PasswordSidebar" */ '@vc/Sidebar/PasswordSidebar'),
-            'star-chaser'     : () => import(/* webpackChunkName: "StarChaser" */ '@vue/Components/StarChaser')
+            'app-navigation': defineAsyncComponent(
+                {
+                    loader: () => import(/* webpackChunkName: "AppNavigation" */ '@vc/Navigation/AppNavigation'),
+                    loadingComponent: AppNavigationLoading,
+                    delay           : 0
+                }
+            ),
+            'session-timeout' : defineAsyncComponent(() => import(/* webpackChunkName: "SessionTimeout" */ '@vc/SessionTimeout')),
+            'password-sidebar': defineAsyncComponent(() => import(/* webpackChunkName: "PasswordSidebar" */ '@vc/Sidebar/PasswordSidebar')),
+            'star-chaser'     : defineAsyncComponent(() => import(/* webpackChunkName: "StarChaser" */ '@vue/Components/StarChaser'))
         },
 
         data() {
@@ -73,7 +69,7 @@
 
         created() {
             SettingsService.observe('client.search.show', (v) => { this.showSearch = v.value; });
-            subscribe('passwords:keepalive:updated', (e) => {this.hasTimeout = e.hasTimeout});
+            subscribe('passwords:keepalive:updated', (e) => {this.hasTimeout = e.hasTimeout;});
 
             window.addEventListener('resize', () => {
                 this.isMobile = window.innerWidth <= 768;
@@ -108,10 +104,10 @@
     }
 
     &.blocking {
-        z-index: 2001;
+        z-index : 2001;
 
         #app-content-vue {
-            z-index: 1800;
+            z-index : 1800;
         }
     }
 }

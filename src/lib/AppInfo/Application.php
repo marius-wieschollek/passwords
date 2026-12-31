@@ -90,8 +90,8 @@ use OCA\Passwords\Provider\Words\AutoWordsProvider;
 use OCA\Passwords\Provider\Words\LeipzigCorporaProvider;
 use OCA\Passwords\Provider\Words\LocalWordsProvider;
 use OCA\Passwords\Provider\Words\RandomCharactersProvider;
-use OCA\Passwords\Provider\Words\SnakesWordsProvider;
 use OCA\Passwords\Provider\Words\WordsProviderInterface;
+use OCA\Passwords\Services\CacheService;
 use OCA\Passwords\Services\ConfigurationService;
 use OCA\Passwords\Services\EnvironmentService;
 use OCA\Passwords\Services\HelperService;
@@ -294,6 +294,7 @@ class Application extends App implements IBootstrap {
                     $c->get(SpecialCharacterHelper::class),
                     $c->get(IClientService::class),
                     $c->get(Randomizer::class),
+                    $c->get(CacheService::class),
                     $c->get(IFactory::class)->get('core')->getLanguageCode()
                 );
             }
@@ -342,7 +343,6 @@ class Application extends App implements IBootstrap {
                 return match ($service) {
                     HelperService::WORDS_LOCAL => $c->get(LocalWordsProvider::class),
                     HelperService::WORDS_LEIPZIG => $c->get(LeipzigCorporaProvider::class),
-                    HelperService::WORDS_SNAKES => $c->get(SnakesWordsProvider::class),
                     HelperService::WORDS_RANDOM => $c->get(RandomCharactersProvider::class),
                     default => $c->get(AutoWordsProvider::class),
                 };

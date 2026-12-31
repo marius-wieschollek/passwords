@@ -11,19 +11,19 @@
 <template>
     <div class="handbook-community-resources">
         <translate tag="h3" say="HandbookMoreHelp"/>
-        <nc-button :href="forumPage" :wide="true" type="secondary" target="_blank" rel="noreferrer noopener">
+        <nc-button :href="forumPage" :wide="true" variant="secondary" target="_blank" rel="noreferrer noopener">
             <template #icon>
                 <forum :size="20"/>
             </template>
             {{ t('HandbookMoreHelpForum') }}
         </nc-button>
-        <nc-button :href="chatPage" :wide="true" type="secondary" target="_blank" rel="noreferrer noopener">
+        <nc-button :href="chatPage" :wide="true" variant="secondary" target="_blank" rel="noreferrer noopener">
             <template #icon>
                 <chat :size="20"/>
             </template>
             {{ t('HandbookMoreHelpChat') }}
         </nc-button>
-        <nc-button :href="issuesPage" :wide="true" type="secondary" target="_blank" rel="noreferrer noopener">
+        <nc-button :href="issuesPage" :wide="true" variant="secondary" target="_blank" rel="noreferrer noopener">
             <template #icon>
                 <bug :size="20"/>
             </template>
@@ -35,13 +35,13 @@
             </template>
             {{ t('HandbookMore') }}
         </nc-button>
-        <nc-button :href="adminWiki" :wide="true" type="secondary" target="_blank" rel="noreferrer noopener" v-if="more">
+        <nc-button :href="adminWiki" :wide="true" variant="secondary" target="_blank" rel="noreferrer noopener" v-if="more">
             <template #icon>
                 <book-open-variant :size="20"/>
             </template>
             {{ t('HandbookAdminDocumentation') }}
         </nc-button>
-        <nc-button :href="devWiki" :wide="true" type="secondary" target="_blank" rel="noreferrer noopener" v-if="more">
+        <nc-button :href="devWiki" :wide="true" variant="secondary" target="_blank" rel="noreferrer noopener" v-if="more">
             <template #icon>
                 <book-open-variant :size="20"/>
             </template>
@@ -55,7 +55,7 @@
     import Chat from '@icon/Chat';
     import Forum from '@icon/Forum';
     import Translate from "@vc/Translate";
-    import NcButton from '@nc/NcButton.js';
+    import NcButton from '@nc/NcButton';
     import ChevronRight from '@icon/ChevronRight';
     import BookOpenVariant from '@icon/BookOpenVariant';
     import SettingsService from "@js/Services/SettingsService";

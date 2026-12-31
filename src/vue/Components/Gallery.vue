@@ -22,6 +22,7 @@
 
     export default {
         components: {Web},
+        emits: ['close', 'onopen', 'onopened', 'onslideend', 'onslidecomplete', 'onslide', 'onclosed'],
         props     : {
             images: {
                 type: Array,
@@ -66,7 +67,7 @@
             }
         },
 
-        destroyed() {
+        unmounted() {
             if(this.instance !== null) {
                 this.instance.close();
                 this.instance = null;

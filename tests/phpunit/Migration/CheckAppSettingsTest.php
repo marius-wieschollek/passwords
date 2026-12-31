@@ -8,20 +8,19 @@
 namespace OCA\Passwords\Migration;
 
 use Exception;
-use OCP\IUser;
-use OC\Migration\SimpleOutput;
-use OCP\Migration\IOutput;
-use OCP\ServerVersion;
-use PHPUnit\Framework\TestCase;
 use OCA\Passwords\AppInfo\Application;
-use PHPUnit\Framework\MockObject\MockObject;
 use OCA\Passwords\AppInfo\SystemRequirements;
-use OCA\Passwords\Services\ValidationService;
+use OCA\Passwords\Helper\AppSettings\ServiceSettingsHelper;
 use OCA\Passwords\Helper\User\AdminUserHelper;
-use OCA\Passwords\Services\NotificationService;
 use OCA\Passwords\Services\BackgroundJobService;
 use OCA\Passwords\Services\ConfigurationService;
-use OCA\Passwords\Helper\AppSettings\ServiceSettingsHelper;
+use OCA\Passwords\Services\NotificationService;
+use OCA\Passwords\Services\ValidationService;
+use OCP\IUser;
+use OCP\Migration\IOutput;
+use OCP\ServerVersion;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\TestCase;
 
 /**
  * Class CheckAppSettingsTest
@@ -60,7 +59,6 @@ class CheckAppSettingsTest extends TestCase {
      */
     protected $backgroundService;
 
-
     /**
      * @var MockObject|ServerVersion
      */
@@ -70,16 +68,15 @@ class CheckAppSettingsTest extends TestCase {
      *
      */
     protected function setUp(): void {
-        $this->adminHelper = $this->createMock(AdminUserHelper::class);
-        $this->settingsHelper = $this->createMock(ServiceSettingsHelper::class);
-        $this->notificationService = $this->createMock(NotificationService::class);
+        $this->adminHelper          = $this->createMock(AdminUserHelper::class);
+        $this->settingsHelper       = $this->createMock(ServiceSettingsHelper::class);
+        $this->notificationService  = $this->createMock(NotificationService::class);
         $this->configurationService = $this->createMock(ConfigurationService::class);
-        $this->backgroundService = $this->createMock(BackgroundJobService::class);
-        $this->serverVersion = $this->createMock(ServerVersion::class);
-        $this->checkAppSettings = new CheckAppSettings(
+        $this->backgroundService    = $this->createMock(BackgroundJobService::class);
+        $this->serverVersion        = $this->createMock(ServerVersion::class);
+        $this->checkAppSettings     = new CheckAppSettings(
             $this->adminHelper, $this->configurationService, $this->serverVersion, $this->notificationService, $this->settingsHelper, $this->backgroundService
         );
-
     }
 
     /**
@@ -212,7 +209,7 @@ class CheckAppSettingsTest extends TestCase {
         $this->notificationService
             ->expects($this->once())
             ->method('sendUpgradeRequiredNotification')
-            ->with('admin', SystemRequirements::NC_NOTIFICATION_ID-1, PHP_VERSION_ID, '2022.1.0');
+            ->with('admin', SystemRequirements::NC_NOTIFICATION_ID - 1, PHP_VERSION_ID, '2022.1.0');
 
         $this->settingsHelper->method('get')->willReturnMap(
             [
@@ -228,7 +225,7 @@ class CheckAppSettingsTest extends TestCase {
                 ['nightly/enabled', null, Application::APP_NAME, '0'],
             ]
         );
-        $this->serverVersion->expects($this->once())->method('getMajorVersion')->willReturn(SystemRequirements::NC_NOTIFICATION_ID-1);
+        $this->serverVersion->expects($this->once())->method('getMajorVersion')->willReturn(SystemRequirements::NC_NOTIFICATION_ID - 1);
 
         try {
             $this->checkAppSettings->run($this->createMock(IOutput::class));

@@ -3,6 +3,7 @@ import router from '@js/Helper/router';
 import {emit} from '@nextcloud/event-bus';
 import LoggingService from "@js/Services/LoggingService";
 import SettingsService from '@js/Services/SettingsService';
+import {closeAllDialogs} from "@js/Helper/vue";
 
 
 class KeepAliveManager {
@@ -67,6 +68,7 @@ class KeepAliveManager {
     _cleanUp() {
         if(this._mode === 0) {
             clearInterval(this._timer);
+            this._timer = null;
         } else if(this._mode === 1) {
             clearInterval(this._timer);
             clearInterval(this._lockTimer);
@@ -74,9 +76,12 @@ class KeepAliveManager {
             document.body.removeEventListener('keypress', this._event, {passive: true});
             document.body.removeEventListener('click', this._event, {passive: true});
             API.events.off('api.request.before', this._event);
+            this._timer = null;
+            this._lockTimer = null;
         } else if(this._mode === 2) {
             API.events.off('api.request.before', this._event);
             clearInterval(this._lockTimer);
+            this._lockTimer = null;
         }
     }
 
@@ -88,6 +93,7 @@ class KeepAliveManager {
     _initPermanentKeepAlive() {
         this._hasTimeout = false;
         let timeout = SettingsService.get('user.session.lifetime') - 10;
+        if(this._timer) clearInterval(this._timer);
         this._timer = setInterval(() => { API.keepaliveSession(); }, timeout * 1000);
     }
 
@@ -107,6 +113,7 @@ class KeepAliveManager {
         this._event();
 
         this._lifeTime = SettingsService.get('user.session.lifetime') * 1000;
+        if(this._lockTimer) clearInterval(this._lockTimer);
         this._lockTimer = setInterval(() => { this._checkLockdown(); }, 1000);
     }
 
@@ -132,6 +139,8 @@ class KeepAliveManager {
         API.events.on('api.request.before', this._event);
         this._event();
 
+        if(this._timer) clearInterval(this._timer);
+        if(this._lockTimer) clearInterval(this._lockTimer);
         this._timer = setInterval(() => { this._sendKeepAlive(); }, 10000);
         this._lockTimer = setInterval(() => { this._checkLockdown(); }, 1000);
         this._lifeTime = SettingsService.get('user.session.lifetime') * 1000;
@@ -155,7 +164,7 @@ class KeepAliveManager {
      */
     async _checkLockdown() {
         if(this._lastRequest + this._lifeTime < Date.now()) {
-            let current = router.currentRoute,
+            let current = router.currentRoute.value,
                 target  = {name: current.name, path: current.path, hash: current.hash, params: current.params};
             this._removePopupWindows();
 
@@ -168,7 +177,7 @@ class KeepAliveManager {
             }
 
             target = btoa(JSON.stringify(target));
-            if(router.currentRoute.name === 'Authorize') return;
+            if(router.currentRoute.value.name === 'Authorize') return;
             router.push({name: 'Authorize', params: {target}});
         }
     }
@@ -178,18 +187,7 @@ class KeepAliveManager {
      * @private
      */
     _removePopupWindows() {
-        let popup = document.getElementById('app-popup');
-        if(popup !== null && popup.hasChildNodes()) {
-            for(let child of popup.childNodes) {
-                child.remove()
-            }
-        }
-        popup.append(document.createElement('div'));
-
-        let dialogs = document.querySelectorAll('.oc-dialog-dim, .oc-dialog');
-        for(let dialog of dialogs) {
-            dialog.remove()
-        }
+        closeAllDialogs();
     }
 }
 

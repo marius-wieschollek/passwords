@@ -9,16 +9,23 @@
   -->
 
 <template>
-    <qr-code class="passwords-qr-code" :style="style" :text="text" :color="color" :size="codeSize" :bgColor="bgColor" errorLevel="Q"/>
+    <qrcode-vue
+            class="passwords-qr-code"
+            :style="style"
+            :value="text"
+            :foreground="color"
+            :size="codeSize"
+            :background="bgColor"
+            level="H"
+    />
 </template>
 
 <script>
-    import QrCode from 'vue-qrcode-component';
+    import QrcodeVue from 'qrcode.vue';
     import SettingsService from "@js/Services/SettingsService";
-    import UtilityService from "@js/Services/UtilityService";
 
     export default {
-        components: {QrCode},
+        components: {QrcodeVue},
 
         props   : {
             text: {

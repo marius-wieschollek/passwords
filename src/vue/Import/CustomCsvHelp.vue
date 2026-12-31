@@ -19,6 +19,7 @@
 
     export default {
         components: {Translate},
+        emits: ['trigger'],
 
         props: ['current'],
 

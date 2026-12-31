@@ -31,7 +31,6 @@ The licenses and/or terms of service of any service or third party sources used 
 * [Google](https://www.google.com/) - [ToS](https://www.google.com/intl/en/policies/terms/) - [Privacy](https://www.google.com/intl/en/policies/privacy/)
 
 #### Random Words
-* [watchout4snakes](http://watchout4snakes.com/wo4snakes/)
 * [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en) - [ToS](https://wortschatz.uni-leipzig.de/en/usage) - [Privacy](https://wortschatz.uni-leipzig.de/en/privacy)
 * [SCOWL](http://wordlist.aspell.net/) - Public Domain
 

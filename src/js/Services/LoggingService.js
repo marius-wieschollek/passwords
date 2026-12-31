@@ -72,6 +72,16 @@ export default new class LoggingService {
         this._write('success', args);
     }
 
+    deprecated(method, replacement = null, hint = null) {
+        if(!APP_NIGHTLY) return;
+
+        let message = `${method} is deprecated.`;
+        if(replacement) message += ` Use ${replacement} instead.`;
+        if(hint) message += ` Used for ${hint}.`;
+
+        this.warn(message);
+    }
+
     _write(level, args) {
         let func  = level === 'success' ? 'info':level,
             label = level === 'warn' ? 'Warning':level.charAt(0).toUpperCase() + level.slice(1);

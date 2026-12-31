@@ -8,11 +8,11 @@
  * created by Marius David Wieschollek.
  */
 
-import {getLanguage, getLocale, translate} from '@nextcloud/l10n';
-import {generateFilePath, generateUrl}     from '@nextcloud/router';
-import relativeTime                        from 'dayjs/plugin/relativeTime';
-import localizedFormat                     from 'dayjs/plugin/localizedFormat';
-import dayjs                               from 'dayjs';
+import {getLanguage, getLocale, register, translate as ncTranslate} from '@nextcloud/l10n';
+import {generateFilePath, generateUrl} from '@nextcloud/router';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
+import dayjs from 'dayjs';
 
 import 'dayjs/locale/de';
 import 'dayjs/locale/fr';
@@ -56,12 +56,26 @@ if(['en', 'de', 'fr', 'it', 'es', 'nl'].indexOf(locale) !== -1) {
         });
 }
 
-export default new class LocalisationService {
+const LocalisationService = new class LocalisationService {
+    #reportMissing;
+    #missing;
+
+    /**
+     * @returns {string[]}
+     */
+    get missingTranslations() {
+        return [...this.#missing];
+    }
+
+    constructor() {
+        this.#reportMissing = APP_NIGHTLY || APP_ENVIRONMENT === 'development';
+        this.#missing = new Set();
+    }
 
     get baseLanguage() {
         let language = getLanguage();
         if(!language) return 'en';
-        return language.indexOf('-') === -1 ? language : language.substr(0, language.indexOf('-'));
+        return language.indexOf('-') === -1 ? language:language.substr(0, language.indexOf('-'));
     }
 
     get language() {
@@ -86,9 +100,8 @@ export default new class LocalisationService {
      */
     translate(text, variables = {}) {
         if(text === undefined) return '';
-        if(OC !== undefined) return translate('passwords', text, variables).replace('&amp;', '&');
-
-        return '';
+        this.#checkMissing(text);
+        return ncTranslate('passwords', text, variables).replaceAll('&amp;', '&');
     }
 
     /**
@@ -96,7 +109,7 @@ export default new class LocalisationService {
      * @param {string} text
      */
     translateArray(text) {
-        return Array.isArray(text) ? this.translate(text[0], text[1]) : this.translate(text);
+        return Array.isArray(text) ? this.translate(text[0], text[1]):this.translate(text);
     }
 
     /**
@@ -174,11 +187,50 @@ export default new class LocalisationService {
                 translations = Object.assign.apply(this, translations);
             }
 
-            OC.L10N.register('passwords', translations);
+            register('passwords', translations);
 
             return true;
         }
 
         return false;
     }
+
+    /**
+     * @param {string} text
+     * @private
+     */
+    #checkMissing(text) {
+        if(!this.#reportMissing || this.baseLanguage === 'en' || this.#missing.has(text)) return;
+
+        let translations = globalThis._oc_l10n_registry_translations?.passwords ?? {};
+        if(translations.hasOwnProperty(text)) return;
+
+        this.#missing.add(text);
+        LoggingService.warn(`Missing translation for "${this.language}"`, text);
+    }
+};
+
+function translate(text, variables = {}) {
+    return LocalisationService.translate(text, variables);
 }
+
+function translateArray(text) {
+    return LocalisationService.translateArray(text);
+}
+
+function formatDate(date) {
+    return LocalisationService.formatDate(date);
+}
+
+function formatDateTime(date) {
+    return LocalisationService.formatDateTime(date);
+}
+
+export default LocalisationService;
+
+export {
+    translate,
+    translateArray,
+    formatDate,
+    formatDateTime
+};

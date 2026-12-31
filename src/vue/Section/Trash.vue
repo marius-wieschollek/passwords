@@ -32,7 +32,7 @@
                         </nc-action-button>
                     </template>
                 </folder-line>
-                <tag-line :tag="tag" v-for="tag in tags" :key="tag.id" v-if="tag.trashed" v-on:restore="restoreTagAction(tag)">
+                <tag-line :tag="tag" v-for="tag in trashedTags" :key="tag.id" v-on:restore="restoreTagAction(tag)">
                     <template #custom-action>
                         <nc-action-button @click.stop.prevent="restoreTagAction(tag)" data-pw-action="restore" close-after-click>
                             <template #icon>
@@ -50,7 +50,7 @@
                         </nc-action-button>
                     </template>
                 </tag-line>
-                <password-line :password="password" v-for="password in passwords" v-if="password.trashed" v-on:restore="restorePasswordAction(password)" :key="password.id">
+                <password-line :password="password" v-for="password in trashedPasswords" v-on:restore="restorePasswordAction(password)" :key="password.id">
                     <template #custom-action>
                         <nc-action-button @click.stop.prevent="restorePasswordAction(password)" data-pw-action="restore" close-after-click>
                             <template #icon>
@@ -77,7 +77,6 @@
 
 <script>
     import API from '@js/Helper/api';
-    import Translate from '@vc/Translate';
     import Breadcrumb from '@vc/Breadcrumb';
     import FolderLine from '@vue/Components/ContentList/Item/Folder';
     import FooterLine from '@vue/Components/ContentList/Item/Footer';
@@ -87,28 +86,45 @@
     import FolderManager from '@js/Manager/FolderManager';
     import PasswordManager from '@js/Manager/PasswordManager';
     import LocalisationService from "@js/Services/LocalisationService";
-    import RestoreIcon from "vue-material-design-icons/Restore.vue";
-    import NcActionButton from "@nextcloud/vue/components/NcActionButton";
+    import RestoreIcon from "@icon/Restore";
+    import NcActionButton from "@nc/NcActionButton";
+    import {defineAsyncComponent} from "vue";
 
     export default {
         extends: BaseSection,
 
         components: {
-            Translate,
             Breadcrumb,
             FolderLine,
             FooterLine,
             PasswordLine,
             RestoreIcon,
             NcActionButton,
-            'empty'      : () => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty'),
-            'tag-line'   : () => import(/* webpackChunkName: "TagLine" */ '@vue/Components/ContentList/Item/Tag'),
-            'header-line': () => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header')
+            'empty'      : defineAsyncComponent(() => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty')),
+            'tag-line'   : defineAsyncComponent(() => import(/* webpackChunkName: "TagLine" */ '@vue/Components/ContentList/Item/Tag')),
+            'header-line': defineAsyncComponent(() => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header'))
         },
 
         computed: {
-            restoreTitle() {
-                return LocalisationService.translate('Restore this item');
+            trashedTags() {
+                let tags = [];
+                for(let tag of this.tags) {
+                    if(tag.trashed) {
+                        tags.push(tag)
+                    }
+                }
+
+                return tags;
+            },
+            trashedPasswords() {
+                let passwords = [];
+                for(let password of this.passwords) {
+                    if(password.trashed) {
+                        passwords.push(password)
+                    }
+                }
+
+                return passwords;
             },
             getEmptyText() {
                 if(this.search.active) {

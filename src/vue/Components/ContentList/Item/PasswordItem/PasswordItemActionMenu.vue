@@ -13,8 +13,8 @@
         <nc-actions
                 :inline="hasCustomAction ? 1:0"
                 :boundaries-element="getBoundariesElement"
-                :container="getBoundariesElement"
-                :open.sync="menuOpen"
+                container=".app-content .item-list"
+                v-model:open="menuOpen"
                 @opened="emitOpened"
                 @closed="emitClosed"
                 variant="tertiary"
@@ -26,7 +26,7 @@
                     <template #icon>
                         <information-outline-icon :size="20" v-if="customAction === 'details'"/>
                         <account-plus-outline-icon :size="20" v-else-if="customAction === 'share'"/>
-                        <pencil-icon :size="20" v-else-if="customAction === 'edit'"/>
+                        <pencil-outline-icon :size="20" v-else-if="customAction === 'edit'"/>
                         <printer-icon :size="20" v-else-if="customAction === 'print'"/>
                         <open-in-new-icon :size="20" v-else-if="customAction === 'open-url'"/>
                         <qrcode-icon :size="20" v-else-if="customAction === 'qrcode'"/>
@@ -56,7 +56,7 @@
             <nc-action-separator/>
             <nc-action-button @click="$emit('edit-action')" v-if="password.editable" data-pw-action="edit" close-after-click>
                 <template #icon>
-                    <pencil-icon :size="20"/>
+                    <pencil-outline-icon :size="20"/>
                 </template>
                 {{ t('Edit') }}
             </nc-action-button>
@@ -68,7 +68,7 @@
             </nc-action-button>
             <nc-action-button @click="actions.move()" data-pw-action="move">
                 <template #icon>
-                    <folder-move-icon :size="20"/>
+                    <folder-move-outline-icon :size="20"/>
                 </template>
                 {{ t('Move') }}
             </nc-action-button>
@@ -130,10 +130,10 @@
 
 <script>
     import OpenInNewIcon from "@icon/OpenInNew";
-    import FolderMoveIcon from "@icon/FolderMove";
+    import FolderMoveOutlineIcon from "@icon/FolderMoveOutline";
     import ContentCopyIcon from "@icon/ContentCopy";
     import TrashCanOutlineIcon from "@icon/TrashCanOutline";
-    import PencilIcon from "@icon/Pencil";
+    import PencilOutlineIcon from "@icon/PencilOutline";
     import AccountPlusOutlineIcon from "@icon/AccountPlusOutline.vue";
     import InformationOutlineIcon from "@icon/InformationOutline";
     import ClipboardArrowLeftOutlineIcon from "@icon/ClipboardArrowLeftOutline";
@@ -141,13 +141,14 @@
     import StarOutlineIcon from "@icon/StarOutline";
     import QrcodeIcon from "@icon/Qrcode";
     import LockResetIcon from "@icon/LockReset";
-    import NcActions from '@nc/NcActions.js';
-    import NcActionButton from '@nc/NcActionButton.js';
-    import NcActionLink from '@nc/NcActionLink.js';
-    import NcActionSeparator from '@nc/NcActionSeparator.js';
+    import NcActions from '@nc/NcActions';
+    import NcActionButton from '@nc/NcActionButton';
+    import NcActionLink from '@nc/NcActionLink';
+    import NcActionSeparator from '@nc/NcActionSeparator';
     import PasswordActions from "@js/Actions/Password/PasswordActions";
     import SettingsService from "@js/Services/SettingsService";
     import {emit, subscribe, unsubscribe} from "@js/Helper/event-bus";
+    import {defineAsyncComponent} from "vue";
 
     export default {
         components: {
@@ -158,17 +159,19 @@
             ClipboardArrowLeftOutlineIcon,
             InformationOutlineIcon,
             AccountPlusOutlineIcon,
-            PencilIcon,
+            PencilOutlineIcon,
             ContentCopyIcon,
-            FolderMoveIcon,
+            FolderMoveOutlineIcon,
             OpenInNewIcon,
-            'printer-icon': () => import(/* webpackChunkName: "PrinterIcon" */ '@icon/Printer'),
+            'printer-icon': defineAsyncComponent(() => import(/* webpackChunkName: "PrinterIcon" */ '@icon/Printer')),
             TrashCanOutlineIcon,
             NcActions,
             NcActionLink,
             NcActionButton,
             NcActionSeparator
         },
+
+        emits: ['details-action', 'edit-action', 'copy-action', 'click-action', 'update:modelValue'],
 
         props: {
             actions   : {
@@ -177,7 +180,7 @@
             password  : {
                 type: Object
             },
-            value: {
+            modelValue: {
                 type: PointerEvent
             }
         },
@@ -234,8 +237,8 @@
             },
             emitOpened() {
                 let event = {item: this.password};
-                if(this.value) {
-                    event.pos = {x: this.value.clientX, y: this.value.clientY};
+                if(this.modelValue) {
+                    event.pos = {x: this.modelValue.clientX, y: this.modelValue.clientY};
                 }
                 emit('passwords:contextmenu:opened', event);
                 subscribe('passwords:contextmenu:opened', this.processContextMenuEvent);
@@ -243,7 +246,7 @@
             emitClosed() {
                 emit('passwords:contextmenu:closed', {item: this.password});
                 unsubscribe('passwords:contextmenu:opened', this.processContextMenuEvent);
-                this.$emit('input', null)
+                this.$emit('update:modelValue', null)
             },
             processContextMenuEvent(event) {
                 if(this.menuOpen && event.item.id !== this.password.id) {
@@ -253,7 +256,7 @@
         },
 
         watch: {
-            value: {
+            modelValue: {
                 deep: true,
                 handler(value) {
                     if (value && !this.menuOpen) {

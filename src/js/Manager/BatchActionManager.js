@@ -1,4 +1,4 @@
-import Vue from 'vue';
+import {markRaw, reactive} from 'vue';
 import LoggingService from "@js/Services/LoggingService";
 import {emit} from "@nextcloud/event-bus";
 
@@ -9,7 +9,7 @@ import {emit} from "@nextcloud/event-bus";
 class BatchActionManager {
 
     constructor() {
-        this._state = Vue.observable(
+        this._state = reactive(
             {
                 folders  : [],
                 tags     : [],
@@ -164,13 +164,16 @@ class BatchActionManager {
     }
 
     async executeAction(actionClass, options = {}) {
-        let action = new actionClass(
-            {
-                folders  : this._state.folders,
-                passwords: this._state.passwords,
-                tags     : this._state.tags
-            },
-            options
+        /** @type BatchAction **/
+        let action = markRaw(
+            new actionClass(
+                {
+                    folders  : this._state.folders,
+                    passwords: this._state.passwords,
+                    tags     : this._state.tags
+                },
+                options
+            )
         );
 
         this._state.actions.push(action);

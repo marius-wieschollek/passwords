@@ -9,12 +9,16 @@
   -->
 
 <template>
-    <i :class="getIcon" v-on="$listeners" :title="getTitle" aria-hidden="true"></i>
+    <i :class="getIcon" :title="getTitle" aria-hidden="true"></i>
 </template>
 
 <script>
     import LocalisationService from "@js/Services/LocalisationService";
+    import LoggingService from "@js/Services/LoggingService";
 
+    /**
+     * @deprecated Use `vue-material-design-icons` instead.
+     */
     export default {
         props   : {
             icon: String,
@@ -27,6 +31,13 @@
                 default: null
             }
         },
+
+        mounted() {
+            if(this.icon) {
+                LoggingService.deprecated('Icon.vue', 'vue-material-design-icons', `${this.icon}/${this.getTitle}`);
+            }
+        },
+
         computed: {
             getIcon() {
                 return 'icon fa fa-' + this.icon + (this.spin ? ' fa-spin':'');

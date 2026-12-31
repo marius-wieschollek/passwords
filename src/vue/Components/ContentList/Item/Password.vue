@@ -56,15 +56,16 @@
     import PasswordSidebar from "@js/Models/Sidebar/PasswordSidebar";
     import Application from "@js/Init/Application";
     import PasswordActions from "@js/Actions/Password/PasswordActions";
-    import {emit, subscribe, unsubscribe} from "@js/Helper/event-bus";
+    import {subscribe, unsubscribe} from "@js/Helper/event-bus";
     import UtilityService from "@js/Services/UtilityService";
-    import NcDateTime from '@nc/NcDateTime.js';
+    import NcDateTime from '@nc/NcDateTime';
     import PasswordItemSecurityIcon from '@vc/ContentList/Item/PasswordItem/PasswordItemSecurityIcon.vue';
     import PasswordItemTags from "@vc/ContentList/Item/PasswordItem/PasswordItemTags.vue";
     import PasswordItemFavicon from "@vc/ContentList/Item/PasswordItem/PasswordItemFavicon.vue";
     import PasswordItemBatchToggle from "@vc/ContentList/Item/PasswordItem/PasswordItemBatchToggle.vue";
     import LoggingService from "@js/Services/LoggingService";
     import ContentItemMenuLoadingIcon from "@vc/ContentList/Item/ContentItem/ContentItemMenuLoadingIcon.vue";
+    import {defineAsyncComponent, markRaw} from "vue";
 
     export default {
         components: {
@@ -73,11 +74,11 @@
             PasswordItemFavicon,
             PasswordItemBatchToggle,
             PasswordItemSecurityIcon,
-            'password-item-action-menu': () => ({
-                component: import(/* webpackChunkName: "PasswordItemActionMenu" */ '@vc/ContentList/Item/PasswordItem/PasswordItemActionMenu.vue'),
-                loading  : ContentItemMenuLoadingIcon,
-                delay    : 0
-            })
+            'password-item-action-menu': defineAsyncComponent({
+                                                                  loader          : () => import(/* webpackChunkName: "PasswordItemActionMenu" */ '@vc/ContentList/Item/PasswordItem/PasswordItemActionMenu.vue'),
+                                                                  loadingComponent: ContentItemMenuLoadingIcon,
+                                                                  delay           : 0
+                                                              })
         },
 
         props: {
@@ -87,28 +88,34 @@
         },
 
         data() {
+            let passwordValue = UtilityService.cloneObject(this.password);
             return {
+                passwordValue,
                 clickTimeout : null,
                 detailsActive: false,
                 isSelected   : false,
                 contextMenu  : null,
-                actions      : new PasswordActions(this.password)
+                actions      : markRaw(new PasswordActions(passwordValue))
             };
+        },
+
+        beforeUnmount() {
+            this.actions.destroyAction();
         },
 
         computed: {
             getTitle() {
                 let titleField = SettingsService.get('client.ui.password.field.title'),
                     showUser   = SettingsService.get('client.ui.password.user.show'),
-                    title      = this.password[titleField];
+                    title      = this.passwordValue[titleField];
 
-                if(!title && this.password.label) title = this.password.label;
-                if(!title && this.password.website) title = this.password.website;
-                if(showUser && this.password.username) title = `${title} – ${this.password.username}`;
+                if(!title && this.passwordValue.label) title = this.passwordValue.label;
+                if(!title && this.passwordValue.website) title = this.passwordValue.website;
+                if(showUser && this.passwordValue.username) title = `${title} – ${this.passwordValue.username}`;
                 return title;
             },
             isVisible() {
-                return !SearchManager.status.active || SearchManager.status.ids.indexOf(this.password.id) !== -1;
+                return !SearchManager.status.active || SearchManager.status.ids.indexOf(this.passwordValue.id) !== -1;
             },
             className() {
                 let classNames = 'row password';
@@ -116,7 +123,7 @@
                 if(this.detailsActive) classNames += ' details-open';
                 if(this.isSelected) classNames += ' selected';
                 if(SearchManager.status.active) {
-                    classNames += SearchManager.status.ids.indexOf(this.password.id) !== -1 ? ' search-visible':' search-hidden';
+                    classNames += SearchManager.status.ids.indexOf(this.passwordValue.id) !== -1 ? ' search-visible':' search-hidden';
                 }
 
                 return classNames;
@@ -160,8 +167,8 @@
                     this.clickTimeout = setTimeout(this.editAction, delay);
                 } else if(action === 'details') {
                     this.clickTimeout = setTimeout(this.detailsAction, delay);
-                } else if(action === 'open-url' && this.password.url) {
-                    this.clickTimeout = setTimeout(() => {UtilityService.openLink(this.password.url);}, delay);
+                } else if(action === 'open-url' && this.passwordValue.url) {
+                    this.clickTimeout = setTimeout(() => {UtilityService.openLink(this.passwordValue.url);}, delay);
                 }
             },
             copyAction(attribute, delay = 0) {
@@ -171,10 +178,10 @@
             },
             detailsAction(section = null) {
                 this.detailsActive = true;
-                Application.sidebar = new PasswordSidebar(this.password, section);
+                Application.sidebar = new PasswordSidebar(this.passwordValue, section);
 
                 let updateListener = (sidebar) => {
-                    if(sidebar.item.id !== this.password.id) {
+                    if(sidebar.item.id !== this.passwordValue.id) {
                         closeListener();
                     }
                 };
@@ -192,22 +199,33 @@
             editAction() {
                 this.actions
                     .edit()
-                    .then((p) => {this.password = p;});
+                    .then((p) => {this.passwordValue = p;});
             },
             dragStartAction($e) {
                 DragManager
-                    .start($e, this.password)
+                    .start($e, this.passwordValue)
                     .then(async (data) => {
                         if(data.dropType === 'folder') {
-                            this.password = await this.actions.move(data.pwId);
+                            this.passwordValue = await this.actions.move(data.pwId);
                         } else if(data.dropType === 'tag') {
-                            this.password = await this.actions.addTag(data.pwId);
+                            this.passwordValue = await this.actions.addTag(data.pwId);
                         } else if(data.dropType === 'favorite') {
-                            this.password = await this.actions.favorite(true);
+                            this.passwordValue = await this.actions.favorite(true);
                         } else if(data.dropType === 'trash') {
                             this.actions.delete().catch(LoggingService.catch);
                         }
                     });
+            }
+        },
+        watch  : {
+            password: {
+                deep: true,
+                handler(value) {
+                    let passwordValue = UtilityService.cloneObject(value);
+
+                    this.passwordValue = passwordValue;
+                    this.actions.updatePassword(passwordValue);
+                }
             }
         }
     };

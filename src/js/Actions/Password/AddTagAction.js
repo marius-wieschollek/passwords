@@ -12,6 +12,7 @@ import API from "@js/Helper/api";
 import PasswordManager from "@js/Manager/PasswordManager";
 import ToastService from "@js/Services/ToastService";
 import UtilityService from "@js/Services/UtilityService";
+import LoggingService from "@js/Services/LoggingService";
 
 export default class AddTagAction {
 

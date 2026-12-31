@@ -15,19 +15,25 @@
             <div class="item-list">
                 <header-line :field="sorting.field" :ascending="sorting.ascending" v-on:updateSorting="updateSorting($event)" v-if="isNotEmpty"/>
                 <generic-line
-                        v-if="$route.params.type === undefined"
+                        v-if="routeShareType === null"
                         v-for="(title, index) in shareType"
                         :key="title"
                         :label="title"
-                        icon="share-alt"
-                        :params="{type: index.toString()}"/>
+                        :params="{type: index.toString()}">
+                    <template #icon>
+                        <account-outline-icon :size="32" v-if="index === 0" />
+                        <account-group-outline-icon :size="32" v-else />
+                    </template>
+                </generic-line>
                 <password-line :password="password" v-for="password in passwords" :key="password.id">
-                    <ul slot="middle" class="line-share-icons">
-                        <li v-for="user in getShareUsers(password.id)" :key="user.id" :title="user.name">
-                            <img :src="user.icon" :title="user.name" :alt="user.name" loading="lazy" width="24" height="24"/>
-                            {{ user.name }}
-                        </li>
-                    </ul>
+                    <template #middle>
+                        <ul class="line-share-icons">
+                            <li v-for="user in getShareUsers(password.id)" :key="user.id" :title="user.name">
+                                <img :src="user.icon" :title="user.name" :alt="user.name" loading="lazy" width="24" height="24"/>
+                                {{ user.name }}
+                            </li>
+                        </ul>
+                    </template>
                 </password-line>
                 <footer-line :passwords="passwords" v-if="isNotEmpty"/>
                 <empty v-if="isEmpty" :text="getEmptyText"/>
@@ -46,6 +52,10 @@
     import Application from '@js/Init/Application';
     import UtilityService from "@js/Services/UtilityService";
     import LocalisationService from "@js/Services/LocalisationService";
+    import {defineAsyncComponent} from "vue";
+    import {getRouteParameter} from "@js/Helper/router";
+    import AccountOutlineIcon from "@icon/AccountOutline";
+    import AccountGroupOutlineIcon from "@icon/AccountGroupOutline";
 
     export default {
         extends: BaseSection,
@@ -55,8 +65,10 @@
             FooterLine,
             GenericLine,
             PasswordLine,
-            'empty'      : () => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty'),
-            'header-line': () => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header')
+            AccountOutlineIcon,
+            AccountGroupOutlineIcon,
+            'empty'      : defineAsyncComponent(() => import(/* webpackChunkName: "EmptyContent" */ '@vc/Empty')),
+            'header-line': defineAsyncComponent(() => import(/* webpackChunkName: "HeaderLine" */ '@vue/Components/ContentList/Item/Header'))
         },
         data() {
             return {
@@ -67,25 +79,28 @@
         },
 
         computed: {
+            routeShareType() {
+                return getRouteParameter('type');
+            },
             isEmpty() {
                 if(this.loading) return false;
                 if(this.search.active && this.search.total === 0) return true;
 
-                return !this.passwords.length && this.$route.params.type !== undefined;
+                return !this.passwords.length && this.routeShareType !== null;
             },
             isNotEmpty() {
-                return !this.loading && !this.isEmpty && this.$route.params.type !== undefined;
+                return !this.loading && !this.isEmpty && this.routeShareType !== null;
             },
             getEmptyText() {
                 if(this.search.active) {
                     return LocalisationService.translate('We could not find anything for "{query}"', {query: this.search.query});
                 }
 
-                return this.$route.params.type.toString() === '0' ? 'No passwords were shared with you':'You did not share any passwords';
+                return this.routeShareType?.toString() === '0' ? 'No passwords were shared with you':'You did not share any passwords';
             },
             getBreadcrumb() {
-                if(this.$route.params.type !== undefined) {
-                    let status = Number.parseInt(this.$route.params.type),
+                if(this.routeShareType !== null) {
+                    let status = Number.parseInt(this.routeShareType),
                         label  = this.shareType[status];
 
                     return [
@@ -100,8 +115,8 @@
 
         methods: {
             refreshView      : function() {
-                if(this.$route.params.type !== undefined) {
-                    let status = Number.parseInt(this.$route.params.type);
+                if(this.routeShareType !== null) {
+                    let status = Number.parseInt(this.routeShareType);
 
                     if(status === 0) {
                         API.findShares({receiver: '_self'}, 'model+password')
@@ -118,7 +133,7 @@
                 }
             },
             updateContentList: function(shares, status) {
-                if(Number.parseInt(this.$route.params.type) !== status) return;
+                if(Number.parseInt(this.routeShareType) !== status) return;
                 this.loading = false;
 
                 let passwords  = {},

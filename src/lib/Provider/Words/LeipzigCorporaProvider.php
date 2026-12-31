@@ -14,6 +14,7 @@ namespace OCA\Passwords\Provider\Words;
 use Exception;
 use GuzzleHttp\RequestOptions;
 use OCA\Passwords\Helper\Words\SpecialCharacterHelper;
+use OCA\Passwords\Services\CacheService;
 use OCP\Http\Client\IClientService;
 use Random\Randomizer;
 
@@ -27,9 +28,9 @@ class LeipzigCorporaProvider extends AbstractWordsProvider {
     const string SERVICE_URL = 'https://api.wortschatz-leipzig.de/ws/';
 
     /**
-     * @var bool
+     * @var null|bool
      */
-    protected bool $isAvailable = false;
+    protected ?bool $isAvailable = null;
 
     /**
      * LocalWordsProvider constructor.
@@ -39,7 +40,13 @@ class LeipzigCorporaProvider extends AbstractWordsProvider {
      * @param Randomizer             $randomizer
      * @param string                 $langCode
      */
-    public function __construct(protected SpecialCharacterHelper $specialCharacters, protected IClientService $httpClientService, protected Randomizer $randomizer, protected string $langCode) {
+    public function __construct(
+        protected SpecialCharacterHelper $specialCharacters,
+        protected IClientService         $httpClientService,
+        protected Randomizer             $randomizer,
+        protected CacheService           $cache,
+        protected string                 $langCode
+    ) {
     }
 
     /**
@@ -50,7 +57,7 @@ class LeipzigCorporaProvider extends AbstractWordsProvider {
     public function getWords(int $strength, bool $addNumbers, bool $addSpecial): ?array {
         $corpora = $this->selectCorpora();
         $data    = $this->fetchJsonFromApi('words/'.$corpora.'/randomword/?limit=40');
-        $words = $this->processWords($strength, $data);
+        $words   = $this->processWords($strength, $data);
 
         return [
             'words'    => $words,
@@ -77,7 +84,7 @@ class LeipzigCorporaProvider extends AbstractWordsProvider {
      */
     protected function fetchJsonFromApi(string $path): array {
         $httpClient = $this->httpClientService->newClient();
-        $response   = $httpClient->get(static::SERVICE_URL.$path);
+        $response   = $httpClient->get(static::SERVICE_URL.$path, [RequestOptions::TIMEOUT => 5]);
 
         return json_decode($response->getBody());
     }
@@ -188,17 +195,25 @@ class LeipzigCorporaProvider extends AbstractWordsProvider {
      * @inheritDoc
      */
     public function isAvailable(): bool {
-        if($this->isAvailable) return $this->isAvailable;
+        if(is_bool($this->isAvailable)) return $this->isAvailable;
+        $cached = $this->cache->get('LeipzigCorporaProvider::isAvailable');
+        if(is_bool($cached)) {
+            $this->isAvailable = $cached;
+
+            return $cached;
+        }
 
         try {
             $client   = $this->httpClientService->newClient();
-            $response = $client->head(LeipzigCorporaProvider::SERVICE_URL, [RequestOptions::TIMEOUT => 5]);
-
-            $this->isAvailable = $response->getStatusCode() === 200;
-
-            return $this->isAvailable;
+            $response = $client->head(LeipzigCorporaProvider::SERVICE_URL, [RequestOptions::TIMEOUT => 5, RequestOptions::HTTP_ERRORS => false]);
+            $available = $response->getStatusCode() === 200;
         } catch(Exception $e) {
-            return false;
+            $available = false;
         }
+
+        $this->isAvailable = $available;
+        $this->cache->set('LeipzigCorporaProvider::isAvailable', $available, 300);
+
+        return $available;
     }
 }

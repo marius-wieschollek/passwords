@@ -19,6 +19,7 @@
 
     export default {
         components: {Translate, QrCode},
+        emits: ['connect'],
 
         props: {
             hasLink : Boolean,
@@ -42,7 +43,7 @@
             } while(this.active && !await this.awaitResponse());
         },
 
-        beforeDestroy() {
+        beforeUnmount() {
             this.active = false;
         },
 

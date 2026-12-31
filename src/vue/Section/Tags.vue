@@ -15,6 +15,7 @@
     import Application from "@js/Init/Application";
     import UtilityService from "@js/Services/UtilityService";
     import LocalisationService from "@js/Services/LocalisationService";
+    import {getRouteParameter} from "@js/Helper/router";
 
     export default {
         extends: BaseSection,
@@ -55,15 +56,18 @@
                     showAddNew,
                     items
                 };
+            },
+            routeTagId() {
+                return getRouteParameter('tag');
             }
         },
 
         methods: {
             refreshView: function() {
-                if(this.$route.params.tag !== undefined) {
+                if(this.routeTagId !== null) {
                     this.tags = [];
                     if(!this.passwords.length) this.loading = true;
-                    API.showTag(this.$route.params.tag, this.model).then(this.updatePasswordList);
+                    API.showTag(this.routeTagId, this.model).then(this.updatePasswordList);
                 } else {
                     this.passwords = [];
                     this.currentTag = null;

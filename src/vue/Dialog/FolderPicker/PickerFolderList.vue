@@ -14,18 +14,21 @@
     </ul>
 
     <nc-empty-content class="folder-picker-empty" :name="t('&quot;{folder}&quot; contains no folders', {folder: current.label})" v-else>
-        <folder-open-outline-icon slot="icon"/>
+        <template #icon>
+            <folder-open-outline-icon/>
+        </template>
     </nc-empty-content>
 </template>
 
 <script>
-    import NcEmptyContent from '@nc/NcEmptyContent.js';
+    import NcEmptyContent from '@nc/NcEmptyContent';
     import FolderOpenOutlineIcon from "@icon/FolderOpenOutline";
     import SettingsService from '@js/Services/SettingsService';
     import LocalisationService from "@js/Services/LocalisationService";
 
     export default {
         components: {FolderOpenOutlineIcon, NcEmptyContent},
+        emits: ['navigate'],
         props     : {
             current       : Object,
             folders       : Array,

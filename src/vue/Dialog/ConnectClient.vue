@@ -1,5 +1,5 @@
 <template>
-    <dialog-window ref="window" id="passlink-connect" name="Connect a new device" :has-controls="false">
+    <dialog-window ref="window" id="passlink-connect" title="Connect a new device" :has-controls="false" v-on:close="close">
         <div class="content">
             <connect-link :has-link="hasLink" :has-code="hasCode" :protocol="protocol" v-on:connect="connect($event)" v-if="step === 1"/>
             <connect-confirm :client="client"
@@ -12,14 +12,15 @@
 </template>
 
 <script>
-    import Translate from '@vc/Translate';
     import ConnectLink from '@vue/Dialog/ConnectClient/ConnectLink';
     import ConnectConfirm from '@vue/Dialog/ConnectClient/ConnectConfirm';
     import ConnectResult from '@vue/Dialog/ConnectClient/ConnectResult';
-    import DialogWindow from "./DialogWindow";
+    import DialogWindow from "@vue/Dialog/DialogWindow";
 
     export default {
-        components: {DialogWindow, ConnectLink, ConnectConfirm, ConnectResult, Translate},
+        components: {DialogWindow, ConnectLink, ConnectConfirm, ConnectResult},
+
+        emits: ['close'],
 
         props: {
             hasLink : Boolean,
@@ -37,7 +38,7 @@
 
         methods: {
             close() {
-                this.$refs.window.closeWindow();
+                this.$emit('close');
             },
             connect($event) {
                 this.client = $event;

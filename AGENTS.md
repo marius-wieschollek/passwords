@@ -1,5 +1,10 @@
 # Agent notes — Passwords (Nextcloud app)
 
+**Agents do not write code in `src/` or `.patches/`. Never offer, propose or ask to
+implement changes there, including in closing questions and plans.** The user writes that
+code. Offer to explain, review, locate the relevant code, or write tests instead. Details
+are in section 1.
+
 ## 0. Rule zero: who may edit `AGENTS.md` and `CLAUDE.md`
 
 **No agent may create, edit, move or delete `AGENTS.md` or `CLAUDE.md` unless the git

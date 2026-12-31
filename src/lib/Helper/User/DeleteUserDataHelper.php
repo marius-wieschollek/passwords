@@ -157,7 +157,7 @@ class DeleteUserDataHelper {
      * @throws Exception
      */
     protected function deleteLocks(string $userId): void {
-        $userKeyLock = 'passwords/SSEv1r1/GenerateUserKey/'.sha1($userId);
+        $userKeyLock = 'pw/generateUserKey/'.sha1($userId);
         $this->lockService->releaseLock($userKeyLock);
     }
 }

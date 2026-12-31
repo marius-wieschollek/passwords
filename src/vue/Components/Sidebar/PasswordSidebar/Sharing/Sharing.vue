@@ -47,7 +47,6 @@
 </template>
 
 <script>
-    import Field from '@vc/Field';
     import API from '@js/Helper/api';
     import Translate from '@vc/Translate';
     import ShareListItem from '@vc/Sidebar/PasswordSidebar/Sharing/ShareListItem';
@@ -57,16 +56,15 @@
     import BatchActionManager from "@js/Manager/BatchActionManager";
     import {subscribe, subscribeOnce, unsubscribe} from "@js/Helper/event-bus";
     import ShareEditForm from "@vc/Sidebar/PasswordSidebar/Sharing/ShareEditForm";
-    import NcNoteCard from "@nc/NcNoteCard.js";
-    import NcEmptyContent from "@nc/NcEmptyContent.js";
-    import NcLoadingIcon from '@nc/NcLoadingIcon.js';
+    import NcNoteCard from "@nc/NcNoteCard";
+    import NcEmptyContent from "@nc/NcEmptyContent";
+    import NcLoadingIcon from '@nc/NcLoadingIcon';
     import ShareVariantIcon from "@icon/ShareVariant.vue";
     import UtilityService from "@js/Services/UtilityService";
-    import NcAvatar from "@nextcloud/vue/components/NcAvatar";
+    import NcAvatar from "@nc/NcAvatar";
 
     export default {
         components: {
-            Field,
             Translate,
             ShareEditForm,
             ShareListItem,
@@ -105,7 +103,7 @@
             subscribe('passwords:password:updated', this.processPasswordUpdate);
         },
 
-        beforeDestroy() {
+        beforeUnmount() {
             this.stopPolling();
             unsubscribe('passwords:password:updated', this.processPasswordUpdate);
         },

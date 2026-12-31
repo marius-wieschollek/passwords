@@ -13,8 +13,8 @@
         <nc-actions
                 :inline="hasCustomAction ? 1:0"
                 :boundaries-element="getBoundariesElement"
-                :container="getBoundariesElement"
-                :open.sync="menuOpen"
+                container=".app-content .item-list"
+                v-model:open="menuOpen"
                 @opened="emitOpened"
                 @closed="emitClosed"
                 variant="tertiary"
@@ -31,13 +31,13 @@
             </nc-action-button>
             <nc-action-button @click="actions.rename()" data-pw-action="edit" close-after-click>
                 <template #icon>
-                    <pencil-icon :size="20"/>
+                    <pencil-outline-icon :size="20"/>
                 </template>
                 {{ t('Rename') }}
             </nc-action-button>
             <nc-action-button @click="actions.move()" data-pw-action="move" close-after-click>
                 <template #icon>
-                    <folder-move-icon :size="20"/>
+                    <folder-move-outline-icon :size="20"/>
                 </template>
                 {{ t('Move') }}
             </nc-action-button>
@@ -54,14 +54,14 @@
 </template>
 
 <script>
-    import FolderMoveIcon from "@icon/FolderMove";
-    import PencilIcon from "@icon/Pencil";
+    import FolderMoveOutlineIcon from "@icon/FolderMoveOutline";
+    import PencilOutlineIcon from "@icon/PencilOutline";
     import StarIcon from "@icon/Star";
     import TrashCanOutlineIcon from "@icon/TrashCanOutline";
     import StarOutlineIcon from "@icon/StarOutline";
-    import NcActions from '@nc/NcActions.js';
-    import NcActionButton from '@nc/NcActionButton.js';
-    import NcActionSeparator from '@nc/NcActionSeparator.js';
+    import NcActions from '@nc/NcActions';
+    import NcActionButton from '@nc/NcActionButton';
+    import NcActionSeparator from '@nc/NcActionSeparator';
     import FolderActions from "@js/Actions/Folder/FolderActions";
     import {emit, subscribe, unsubscribe} from "@js/Helper/event-bus";
 
@@ -69,13 +69,15 @@
         components: {
             StarOutlineIcon,
             StarIcon,
-            PencilIcon,
-            FolderMoveIcon,
+            PencilOutlineIcon,
+            FolderMoveOutlineIcon,
             TrashCanOutlineIcon,
             NcActions,
             NcActionButton,
             NcActionSeparator
         },
+
+        emits: ['update:modelValue'],
 
         props: {
             folder    : {
@@ -84,7 +86,7 @@
             actions    : {
                 type: FolderActions
             },
-            value: {
+            modelValue: {
                 type: PointerEvent
             }
         },
@@ -110,8 +112,8 @@
             },
             emitOpened() {
                 let event = {item: this.folder};
-                if(this.value) {
-                    event.pos = {x: this.value.clientX, y: this.value.clientY};
+                if(this.modelValue) {
+                    event.pos = {x: this.modelValue.clientX, y: this.modelValue.clientY};
                 }
                 emit('passwords:contextmenu:opened', event);
                 subscribe('passwords:contextmenu:opened', this.processContextMenuEvent);
@@ -119,7 +121,7 @@
             emitClosed() {
                 emit('passwords:contextmenu:closed', {item: this.folder});
                 unsubscribe('passwords:contextmenu:opened', this.processContextMenuEvent);
-                this.$emit('input', null)
+                this.$emit('update:modelValue', null)
             },
             processContextMenuEvent(event) {
                 if(this.menuOpen && event.item.id !== this.folder.id) {
@@ -129,7 +131,7 @@
         },
 
         watch: {
-            value: {
+            modelValue: {
                 deep: true,
                 handler(value) {
                     if (value && !this.menuOpen) {

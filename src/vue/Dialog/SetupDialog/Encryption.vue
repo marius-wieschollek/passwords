@@ -60,6 +60,7 @@
     import LoggingService from "@js/Services/LoggingService";
     export default {
         components: {Translate},
+        emits: ['continue', 'status'],
         props     : {
             isCurrent: {
                 type   : Boolean,

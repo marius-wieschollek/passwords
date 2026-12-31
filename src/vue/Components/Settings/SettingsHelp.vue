@@ -11,13 +11,15 @@
 <template>
     <nc-actions>
         <nc-action-text class="passwords-settings-help-text">{{ t(text) }}</nc-action-text>
-        <help-circle-icon slot="icon"/>
+        <template #icon>
+            <help-circle-icon/>
+        </template>
     </nc-actions>
 </template>
 
 <script>
-    import NcActions from '@nc/NcActions.js';
-    import NcActionText from '@nc/NcActionText.js';
+    import NcActions from '@nc/NcActions';
+    import NcActionText from '@nc/NcActionText';
     import HelpCircleIcon from "@icon/HelpCircle";
 
     export default {

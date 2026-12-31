@@ -44,7 +44,7 @@
                 <translate class="login-error" :say="errorMessage" tag="div" v-if="hasError"/>
             </div>
         </form>
-        <nc-button class="authorize-help-button" type="primary" :to="{name: 'Help'}">
+        <nc-button class="authorize-help-button" variant="primary" :to="{name: 'Help'}">
             <template #icon>
                 <help-circle :size="20"/>
             </template>
@@ -64,13 +64,14 @@
     import CheckPassphrase from "@js/Actions/Encryption/CheckPassphrase";
     import LoggingService from "@js/Services/LoggingService";
     import MessageService from "@js/Services/MessageService";
+    import {defineAsyncComponent, markRaw} from "vue";
 
     export default {
         components: {
             Field,
             Translate,
-            'help-circle': () => import(/* webpackChunkName: "HelpCircleIcon" */ '@icon/HelpCircle'),
-            'nc-button'  : () => import(/* webpackChunkName: "NcButton" */ '@nc/NcButton.js')
+            'help-circle': defineAsyncComponent(() => import(/* webpackChunkName: "HelpCircleIcon" */ '@icon/HelpCircle')),
+            'nc-button'  : defineAsyncComponent(() => import(/* webpackChunkName: "NcButton" */ '@nc/NcButton'))
         },
         data() {
             let impersonateEl = document.querySelector('meta[name=pw-impersonate]'),
@@ -78,7 +79,7 @@
 
             if(impersonateEl) impersonating = impersonateEl.getAttribute('content') === 'true';
 
-            let webAuthnAction = new WebAuthnAuthorizeAction();
+            let webAuthnAction = markRaw(new WebAuthnAuthorizeAction());
 
             return {
                 password    : '',

@@ -1,7 +1,8 @@
 <template>
-    <component :is="tag" @click="fireEvent($event)" :title="getTitle" :aria-label="getAriaLabel" :value="getValue">
-        <slot name="icon" v-if="!icon"></slot>
-        <icon v-if="icon" :icon="icon" :class="iconClass" />
+    <component :is="tag" :title="getTitle" :aria-label="getAriaLabel" :value="getValue">
+        <slot name="icon">
+            <icon v-if="icon" :icon="icon" :class="iconClass" />
+        </slot>
         {{ getText }}
         <slot name="default" v-if="say"></slot>
     </component>
@@ -10,6 +11,7 @@
 <script>
     import Icon from "@vc/Icon";
     import LocalisationService from "@js/Services/LocalisationService";
+    import LoggingService from "@js/Services/LoggingService";
 
     export default {
         components: {Icon},
@@ -22,10 +24,16 @@
                 type     : Object,
                 'default': () => { return {}; }
             },
+            /**
+             * @deprecated Use the `#icon` slot instead.
+             */
             icon          : {
                 type     : String,
                 'default': null
             },
+            /**
+             * @deprecated Use the `#icon` slot instead.
+             */
             iconClass     : {
                 type     : String,
                 'default': null
@@ -47,13 +55,19 @@
             }
         },
 
+        mounted() {
+            if(this.icon) {
+                LoggingService.deprecated('Translate.props.icon', 'Translate.$slots.icon', `${this.icon}/${this.getText}`);
+            }
+        },
+
         computed: {
             getText() {
                 if (this.say) {
                     return LocalisationService.translate(this.say, this.variables);
                 }
                 if (this.$slots.default) {
-                    return LocalisationService.translate(this.$slots.default[0].text.trim(), this.variables);
+                    return LocalisationService.translate(this.$slots.default()[0].children.trim(), this.variables);
                 }
                 return '';
             },
@@ -68,11 +82,6 @@
                 let text = this.getText,
                     title = this.getTitle;
                 return `${text ? text:this.getValue}${title ? ` (${title})`:''}`
-            }
-        },
-        methods : {
-            fireEvent($event) {
-                this.$emit($event.type, $event)
             }
         }
     };

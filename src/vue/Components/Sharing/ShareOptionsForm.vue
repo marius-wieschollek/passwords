@@ -48,7 +48,7 @@
             </nc-button>
 
             <nc-form-group :label="t('ShareOptionsSharingOptions')" v-if="showAdvanced">
-                <nc-checkbox-radio-switch variant="tertiary" :checked.sync="hasExpires" :disabled="!canConfigure">
+                <nc-checkbox-radio-switch variant="tertiary" v-model="hasExpires" :disabled="!canConfigure">
                     {{ t('ShareOptionsHasExpirationDate') }}
                 </nc-checkbox-radio-switch>
                 <nc-date-time-picker-native
@@ -59,15 +59,15 @@
                         type="date"
                         v-if="canConfigure && hasExpires"
                         hideLabel/>
-                <nc-checkbox-radio-switch variant="tertiary" :checked.sync="options.overwrite" :disabled="!canConfigure" v-if="withOverwrite">
+                <nc-checkbox-radio-switch variant="tertiary" v-model="options.overwrite" :disabled="!canConfigure" v-if="withOverwrite">
                     {{ t('ShareOptionsOverwriteExisting') }}
                 </nc-checkbox-radio-switch>
             </nc-form-group>
             <nc-form-group :label="t('ShareOptionsPermissionOptions')" v-if="showAdvanced && canEdit">
-                <nc-checkbox-radio-switch variant="tertiary" :checked.sync="options.editable" :disabled="!canConfigure || preset !== 'custom'">
+                <nc-checkbox-radio-switch variant="tertiary" v-model="options.editable" :disabled="!canConfigure || preset !== 'custom'">
                     {{ t('SharePermissionCanEdit') }}
                 </nc-checkbox-radio-switch>
-                <nc-checkbox-radio-switch variant="tertiary" :checked.sync="options.shareable" :disabled="!canConfigure || preset !== 'custom'">
+                <nc-checkbox-radio-switch variant="tertiary" v-model="options.shareable" :disabled="!canConfigure || preset !== 'custom'">
                     {{ t('SharePermissionCanShare') }}
                 </nc-checkbox-radio-switch>
             </nc-form-group>
@@ -82,13 +82,13 @@
     import MenuDownIcon from "@icon/MenuDown.vue";
     import DotsHorizontalIcon from "@icon/DotsHorizontal.vue";
     import TrashCanOutlineIcon from "@icon/TrashCanOutline.vue";
-    import NcRadioGroup from "@nextcloud/vue/components/NcRadioGroup";
-    import NcRadioGroupButton from "@nextcloud/vue/components/NcRadioGroupButton";
-    import NcFormGroup from "@nextcloud/vue/components/NcFormGroup";
-    import NcCheckboxRadioSwitch from "@nextcloud/vue/components/NcCheckboxRadioSwitch";
-    import NcDateTimePickerNative from "@nextcloud/vue/components/NcDateTimePickerNative";
+    import NcRadioGroup from "@nc/NcRadioGroup";
+    import NcRadioGroupButton from "@nc/NcRadioGroupButton";
+    import NcFormGroup from "@nc/NcFormGroup";
+    import NcCheckboxRadioSwitch from "@nc/NcCheckboxRadioSwitch";
+    import NcDateTimePickerNative from "@nc/NcDateTimePickerNative";
     import SettingsService from "@js/Services/SettingsService";
-    import NcButton from "@nextcloud/vue/components/NcButton";
+    import NcButton from "@nc/NcButton";
 
     export default {
         components: {
@@ -105,6 +105,7 @@
             NcCheckboxRadioSwitch,
             NcDateTimePickerNative
         },
+        emits: ['options'],
         props     : {
             withDelete    : {
                 type   : Boolean,

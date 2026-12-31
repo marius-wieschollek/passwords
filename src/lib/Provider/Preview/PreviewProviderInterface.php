@@ -11,7 +11,6 @@
 
 namespace OCA\Passwords\Provider\Preview;
 
-use Exception;
 use OCP\Files\SimpleFS\ISimpleFile;
 
 interface PreviewProviderInterface {

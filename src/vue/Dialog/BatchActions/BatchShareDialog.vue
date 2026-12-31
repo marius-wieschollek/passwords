@@ -38,7 +38,7 @@
                 <share-options-form :with-delete="true" :disabled="!hasUsersSelected" v-on:options="setOptions"/>
 
                 <div class="buttons">
-                    <nc-button @click="submit" type="primary" :disabled="!hasUsersSelected">
+                    <nc-button @click="submit" variant="primary" :disabled="!hasUsersSelected">
                         {{ t(options.action !== 'delete' ? 'BatchActionShareSubmit':'BatchActionShareSubmitRevoke') }}
                     </nc-button>
                 </div>
@@ -48,57 +48,38 @@
 </template>
 
 <script>
-    import NcModal from '@nc/NcModal.js';
-    import NcButton from '@nc/NcButton.js';
-    import UtilityService from "@js/Services/UtilityService";
-    import NcSelectUsers from '@nc/NcSelectUsers.js';
+    import NcModal from '@nc/NcModal';
+    import NcButton from '@nc/NcButton';
+    import NcNoteCard from '@nc/NcNoteCard';
+    import NcSelectUsers from '@nc/NcSelectUsers';
     import API from "@js/Helper/api";
     import LoggingService from "@js/Services/LoggingService";
-    import NcRadioGroup from '@nc/NcRadioGroup.js';
-    import NcRadioGroupButton from '@nc/NcRadioGroupButton.js';
-    import EyeIcon from "@icon/Eye";
-    import PencilIcon from "@icon/Pencil";
-    import MenuUpIcon from "@icon/MenuUp";
-    import MenuDownIcon from "@icon/MenuDown";
-    import DotsHorizontalIcon from "@icon/DotsHorizontal";
-    import TrashCanOutlineIcon from "@icon/TrashCanOutline";
-    import NcCheckboxRadioSwitch from "@nc/NcCheckboxRadioSwitch.js";
-    import NcDateTimePickerNative from "@nc/NcDateTimePickerNative.js";
-    import NcNoteCard from '@nc/NcNoteCard.js';
-    import NcFormGroup from '@nc/NcFormGroup.js';
     import LocalisationService from "@js/Services/LocalisationService";
     import ShareOptionsForm from "@vc/Sharing/ShareOptionsForm.vue";
 
     export default {
         components: {
             ShareOptionsForm,
-            EyeIcon,
-            PencilIcon,
-            MenuUpIcon,
-            MenuDownIcon,
-            DotsHorizontalIcon,
-            TrashCanOutlineIcon,
             NcSelectUsers,
-            NcModal,
-            NcRadioGroup,
-            NcRadioGroupButton,
-            NcButton,
             NcNoteCard,
-            NcFormGroup,
-            NcCheckboxRadioSwitch,
-            NcDateTimePickerNative
+            NcButton,
+            NcModal,
         },
+        emits: ['configuring', 'close'],
         props     : {
             resolve             : Function,
             passwordsOnlyWarning: Boolean,
-            cseDisableWarning   : Boolean
+            cseDisableWarning   : Boolean,
+            container   : {
+                type: Object,
+                default: null
+            }
         },
         data() {
             return {
                 selectedUsers : null,
                 availableUsers: [],
                 options       : {action: 'create'},
-                container     : UtilityService.popupContainer(true),
                 initializing  : true
             };
         },
@@ -144,16 +125,14 @@
             },
             close() {
                 this.resolve(null);
-                this.$destroy();
-                if(this.$el.parentNode) this.$el.parentNode.removeChild(this.$el);
+                this.$emit('close');
             },
             submit() {
                 let shareSettings = this.options;
                 shareSettings.recipients = this.selectedUsers;
 
                 this.resolve(shareSettings);
-                this.$destroy();
-                if(this.$el.parentNode) this.$el.parentNode.removeChild(this.$el);
+                this.$emit('close');
             }
         }
     };

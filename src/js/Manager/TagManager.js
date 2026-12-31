@@ -1,4 +1,3 @@
-import Vue from 'vue';
 import API from '@js/Helper/api';
 import Events from '@js/Classes/Events';
 import RandomColorService from '@js/Services/RandomColorService';
@@ -6,6 +5,7 @@ import MessageService from "@js/Services/MessageService";
 import ToastService from "@js/Services/ToastService";
 import UtilityService from "@js/Services/UtilityService";
 import LocalisationService from "@js/Services/LocalisationService";
+import {spawnDialog} from "@js/Helper/vue";
 
 /**
  *
@@ -216,10 +216,7 @@ class TagManager {
      */
     manageTags(passwords) {
         return new Promise(async (resolve) => {
-            let ManageTagsDialog = await import(/* webpackChunkName: "ManageTags" */ '@vue/Dialog/ManageTags.vue'),
-                Dialog           = Vue.extend(ManageTagsDialog.default);
-
-            new Dialog({propsData: {passwords, resolve}}).$mount(UtilityService.popupContainer());
+            spawnDialog(import(/* webpackChunkName: "ManageTags" */ '@vue/Dialog/ManageTags.vue'), {passwords, resolve});
         });
     }
 

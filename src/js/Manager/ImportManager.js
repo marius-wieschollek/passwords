@@ -441,7 +441,7 @@ export class ImportManager {
             }
         } catch(e) {
             let message = e.hasOwnProperty('message') ? e.message:e.statusText;
-            LoggingService.error(e, password);
+            LoggingService.error(e, {id: password.id, label: password.label, folder: password.folder});
             this.errors.push(LocalisationService.translate('"{error}" in password "{label}".', {label: password.label, error: message}));
         }
 

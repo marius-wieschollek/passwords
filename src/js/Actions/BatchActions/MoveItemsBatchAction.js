@@ -31,8 +31,12 @@ export default class MoveItemsBatchAction extends BatchAction {
 
     async run() {
         let ignoredFolders = this._items.folders.map(folder => folder.id),
-            targetFolder   = await FolderManager.selectFolder('00000000-0000-0000-0000-000000000000', ignoredFolders),
-            targetFolderId = targetFolder.id;
+            targetFolder   = await FolderManager.selectFolder('00000000-0000-0000-0000-000000000000', ignoredFolders, true),
+            targetFolderId = targetFolder?.id;
+
+        if(!targetFolder) {
+            return;
+        }
 
         let promises = [];
         for(let folder of this._items.folders) {

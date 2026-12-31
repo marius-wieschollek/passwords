@@ -16,7 +16,7 @@
             :inlineActions="0"
             v-on:close="close"
             :container="container"
-            :name="t('Manage tags')">
+            :name="t('BatchActionManageTags')">
         <template #default>
             <ul class="pw-manage-tags-list" v-if="!loading">
                 <li v-for="tag in tags" :key="tag.id" @click="toggleTag(tag)">
@@ -35,11 +35,10 @@
 </template>
 
 <script>
-    import Vue from 'vue';
     import API from '@js/Helper/api';
     import TagIcon from '@icon/Tag';
-    import NcModal from '@nc/NcModal.js';
-    import NcLoadingIcon from '@nc/NcLoadingIcon.js';
+    import NcModal from '@nc/NcModal';
+    import NcLoadingIcon from '@nc/NcLoadingIcon';
     import ToastService from '@js/Services/ToastService';
     import PasswordManager from '@js/Manager/PasswordManager';
     import UtilityService from '@js/Services/UtilityService';
@@ -47,20 +46,25 @@
     export default {
         components: {TagIcon, NcModal, NcLoadingIcon},
 
+        emits: ['close'],
+
         props: {
             passwords: {
                 type: Array
             },
             resolve  : {
                 type: Function
+            },
+            container  : {
+                type: Object,
+                default: null
             }
         },
 
         data() {
             return {
                 tags     : [],
-                loading  : true,
-                container: UtilityService.popupContainer(true)
+                loading  : true
             };
         },
 
@@ -78,7 +82,7 @@
                 for(let password of this.passwords) {
                     if(!password.tags) {
                         let data = await API.showPassword(password.id, 'model+tags');
-                        Vue.set(password, 'tags', data.tags);
+                        password.tags = data.tags;
                     }
                 }
             },
@@ -102,10 +106,10 @@
                 for(let password of this.passwords) {
                     let hasTag = this.passwordHasTag(password, tag.id);
                     if(add && !hasTag) {
-                        Vue.set(password.tags, tag.id, tag);
+                        password.tags[tag.id] = tag;
                         await PasswordManager.updatePassword(password);
                     } else if(!add && hasTag) {
-                        Vue.delete(password.tags, tag.id);
+                        delete password.tags[tag.id];
                         await PasswordManager.updatePassword(password);
                     }
                 }
@@ -115,8 +119,7 @@
             },
             close() {
                 this.resolve();
-                this.$destroy();
-                if(this.$el.parentNode) this.$el.parentNode.removeChild(this.$el);
+                this.$emit('close');
             }
         }
     };

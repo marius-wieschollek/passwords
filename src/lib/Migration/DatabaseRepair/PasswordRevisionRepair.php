@@ -16,7 +16,6 @@ use OCA\Passwords\Db\FolderMapper;
 use OCA\Passwords\Db\PasswordMapper;
 use OCA\Passwords\Db\PasswordRevision;
 use OCA\Passwords\Db\RevisionInterface;
-use OCA\Passwords\Provider\SecurityCheck\AbstractSecurityCheckProvider;
 use OCA\Passwords\Services\ConfigurationService;
 use OCA\Passwords\Services\EncryptionService;
 use OCA\Passwords\Services\EnvironmentService;

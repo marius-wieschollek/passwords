@@ -42,8 +42,29 @@ Cypress.Commands.add('login', (username = 'admin', password = 'admin') => {
     );
 });
 
+/** The server allows 10 calls to session/open in 30 seconds, stay below that since a page load can overlap with the next visit **/
+const SESSION_LIMIT = 8;
+const SESSION_PERIOD = 31000;
+let sessionRequests = [];
+
+Cypress.Commands.add('trackSessionRequests', () => {
+    cy.intercept('POST', '**/apps/passwords/api/1.0/session/open', () => {
+        sessionRequests.push(Date.now());
+    });
+});
+
+Cypress.Commands.overwrite('visit', (originalFn, ...args) => {
+    sessionRequests = sessionRequests.filter((time) => time > Date.now() - SESSION_PERIOD);
+    if(sessionRequests.length < SESSION_LIMIT) return originalFn(...args);
+
+    let delay = sessionRequests[sessionRequests.length - SESSION_LIMIT] + SESSION_PERIOD - Date.now();
+    cy.log(`Waiting ${delay}ms to stay below the session rate limit`);
+
+    cy.wait(delay, {log: false}).then({timeout: 60000}, () => originalFn(...args));
+});
+
 Cypress.Commands.add('dialogConfirm', (option = 'primary') => {
-    cy.get('.nc-generic-dialog .dialog__actions button.button-vue--vue-' + option).click();
+    cy.get('.nc-generic-dialog .dialog__actions button.button-vue--' + option).click();
 });
 
 Cypress.Commands.add('modalType', (field, text) => {
@@ -51,7 +72,13 @@ Cypress.Commands.add('modalType', (field, text) => {
 });
 
 Cypress.Commands.add('modalConfirm', (option = 'primary') => {
-    cy.get('.passwords-form .actions button.button-vue--vue-' + option).click();
+    cy.get('.passwords-form .actions button.button-vue--' + option).click();
+});
+
+Cypress.Commands.add('passwordEditorTab', (tab) => {
+    /** The radio input itself is visually hidden, the click handler is on the parent element **/
+    cy.get('#passwords-editor-dialog .passwords-editor-tabs input[value="' + tab + '"]').parent().click();
+    cy.get('#passwords-editor-dialog .passwords-editor-tabs input[value="' + tab + '"]').should('be.checked');
 });
 
 Cypress.Commands.add('itemAction', (item, action) => {
@@ -64,7 +91,7 @@ Cypress.Commands.add('itemAction', (item, action) => {
 
 Cypress.Commands.add('batchAction', (action, selectAll = false) => {
     if(selectAll) {
-        cy.get('[data-pw-role="batch-actions"] [data-pw-action="select-all"] .checkbox-content').click();
+        cy.get('[data-pw-role="batch-actions"] [data-pw-action="select-all"] + .checkbox-content').click();
     }
     cy.get('[data-pw-role="batch-actions"] button[data-pw-action="' + action + '"]').click();
 });

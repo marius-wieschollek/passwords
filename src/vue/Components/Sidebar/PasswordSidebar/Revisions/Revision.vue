@@ -10,7 +10,7 @@
 
 <template>
     <nc-list-item
-            @click="viewAction()"
+            @click.prevent="viewAction()"
             :name="revision.label"
             :title="title"
             :force-display-actions="true"
@@ -42,8 +42,8 @@
     import LocalisationService from "@js/Services/LocalisationService";
     import Favicon from "@vc/Favicon";
     import RestoreIcon from '@icon/Restore';
-    import NcListItem from '@nc/NcListItem.js';
-    import NcActionButton from '@nc/NcActionButton.js';
+    import NcListItem from '@nc/NcListItem';
+    import NcActionButton from '@nc/NcActionButton';
     import ShieldHalfFullIcon from "@icon/ShieldHalfFull";
 
     export default {

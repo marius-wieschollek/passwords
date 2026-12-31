@@ -1,10 +1,9 @@
 import API from '@js/Helper/api';
 import Events from '@js/Classes/Events';
-import Vue from "vue";
 import MessageService from "@js/Services/MessageService";
 import ToastService from "@js/Services/ToastService";
 import UtilityService from "@js/Services/UtilityService";
-import {spawnDialog} from "@nextcloud/vue/functions/dialog";
+import {spawnDialog} from "@js/Helper/vue";
 
 /**
  *
@@ -240,17 +239,20 @@ class FolderManager {
      *
      * @param folder
      * @param ignoredFolders
+     * @param returnNull
      * @returns {Promise<(Object|null)>}
      */
-    selectFolder(folder = '00000000-0000-0000-0000-000000000000', ignoredFolders = []) {
+    selectFolder(folder = '00000000-0000-0000-0000-000000000000', ignoredFolders = [], returnNull = false) {
         if(typeof folder === 'object') folder = folder.id;
 
-        return new Promise(async (resolve, reject) => {
-            const FolderPicker       = await import(/* webpackChunkName: "FolderPicker" */ '@vue/Dialog/FolderPicker.vue');
+        return new Promise(async (resolve, rejectFunction) => {
+            let reject = (d) => {
+                returnNull ? resolve(null) : rejectFunction(d);
+            }
+
             spawnDialog(
-                FolderPicker.default,
-                {folder, ignoredFolders, resolve, reject},
-                {container: UtilityService.popupContainer()}
+                import(/* webpackChunkName: "FolderPicker" */ '@vue/Dialog/FolderPicker.vue'),
+                {folder, ignoredFolders, resolve, reject}
             );
         });
     }

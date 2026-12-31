@@ -11,7 +11,6 @@
 
 namespace OCA\Passwords\UserMigration;
 
-use OCA\Passwords\Db\Keychain;
 use OCA\Passwords\Services\EnvironmentService;
 use OCA\Passwords\Services\NotificationService;
 use OCA\Passwords\Services\Object\KeychainService;
@@ -22,8 +21,6 @@ use OCA\Passwords\UserMigration\Export\SimpleItemExporter;
 use OCA\Passwords\UserMigration\Import\RevisionedItemsImporter;
 use OCA\Passwords\UserMigration\Import\SettingsImporter;
 use OCA\Passwords\UserMigration\Import\SimpleItemImporter;
-use OCP\AppFramework\Db\DoesNotExistException;
-use OCP\AppFramework\Db\MultipleObjectsReturnedException;
 use OCP\IL10N;
 use OCP\IUser;
 use OCP\UserMigration\IExportDestination;

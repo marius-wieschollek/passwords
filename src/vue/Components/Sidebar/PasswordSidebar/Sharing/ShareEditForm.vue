@@ -31,13 +31,13 @@
         />
 
         <div class="share-edit-actions" v-if="isReadyForConfigure">
-            <nc-button @click="cancelAction" type="secondary">
+            <nc-button @click="cancelAction" variant="secondary">
                 {{ t('Cancel') }}
             </nc-button>
-            <nc-button @click="revokeAction" type="error" v-if="share !== null">
+            <nc-button @click="revokeAction" variant="error" v-if="share !== null">
                 {{ t('ShareRevokeAccess') }}
             </nc-button>
-            <nc-button @click="saveAction" type="primary">
+            <nc-button @click="saveAction" variant="primary">
                 {{ t(share === null ? 'ShareActionCreate':'ShareActionUpdate') }}
             </nc-button>
         </div>
@@ -48,14 +48,14 @@
 
     import ShareUserSelect from "@vc/Sidebar/PasswordSidebar/Sharing/ShareUserSelect.vue";
     import ShareOptionsForm from "@vc/Sharing/ShareOptionsForm.vue";
-    import NcButton from "@nextcloud/vue/components/NcButton";
+    import NcButton from "@nc/NcButton";
     import ShareBatchAction from "@js/Actions/BatchActions/ShareBatchAction";
     import LoggingService from "@js/Services/LoggingService";
     import UtilityService from "@js/Services/UtilityService";
     import API from "@js/Helper/api";
     import ToastService from "@js/Services/ToastService";
-    import NcAvatar from "@nextcloud/vue/components/NcAvatar";
-    import NcNoteCard from "@nextcloud/vue/components/NcNoteCard";
+    import NcAvatar from "@nc/NcAvatar";
+    import NcNoteCard from "@nc/NcNoteCard";
 
     export default {
         components: {
@@ -65,6 +65,7 @@
             NcAvatar,
             NcNoteCard
         },
+        emits: ['configuring', 'cancel', 'revoke', 'save'],
         props     : {
             password     : Object,
             share        : {

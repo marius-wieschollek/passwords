@@ -11,7 +11,6 @@
 
 namespace OCA\Passwords\Migration;
 
-use OCA\Passwords\AppInfo\Application;
 use OCA\Passwords\Db\FolderRevisionMapper;
 use OCA\Passwords\Db\PasswordRevisionMapper;
 use OCA\Passwords\Db\TagRevisionMapper;
@@ -42,12 +41,12 @@ class AutoBackupRestore implements IRepairStep {
      */
     public function __construct(
         protected PasswordRevisionMapper $passwordRevisionMapper,
-        protected FolderRevisionMapper $folderRevisionMapper,
-        protected TagRevisionMapper $tagRevisionMapper,
-        protected NotificationService $notifications,
-        protected AdminUserHelper $adminHelper,
-        protected BackupService $backupService,
-        protected IAppConfig $config
+        protected FolderRevisionMapper   $folderRevisionMapper,
+        protected TagRevisionMapper      $tagRevisionMapper,
+        protected NotificationService    $notifications,
+        protected AdminUserHelper        $adminHelper,
+        protected BackupService          $backupService,
+        protected IAppConfig             $config
     ) {
     }
 
@@ -67,12 +66,14 @@ class AutoBackupRestore implements IRepairStep {
         $enabled = $this->config->getAppValueBool('backup/update/autorestore', true);
         if(!$enabled || !empty($this->passwordRevisionMapper->findAll()) || !empty($this->folderRevisionMapper->findAll()) || !empty($this->tagRevisionMapper->findAll())) {
             $this->config->setAppValueInt('auto-backup/status', 0);
+
             return;
         }
 
         $backups = $this->backupService->getBackups();
         if(empty($backups)) {
             $this->config->setAppValueInt('auto-backup/status', 1);
+
             return;
         }
         $backups = array_reverse($backups, true);

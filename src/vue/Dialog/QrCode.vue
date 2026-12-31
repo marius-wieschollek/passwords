@@ -9,7 +9,7 @@
   -->
 
 <template>
-    <nc-modal :container="container" size="small" :name="t('QR Code')" v-on:close="close">
+    <nc-modal :container="container" size="small" :name="t('QR Code')" v-on:close="$emit('close')">
         <div class="password-share-qrcode">
             <select id="password-details-qrcode" v-model="property">
                 <translate tag="option" value="username" v-if="password.username" say="Username"/>
@@ -34,25 +34,28 @@
 <script>
     import Translate from '@vc/Translate';
     import QrCode from '@vc/QrCode';
-    import Icon from "@vc/Icon";
-    import NcModal from '@nc/NcModal.js';
+    import NcModal from '@nc/NcModal';
     import EyeOffIcon from "@icon/EyeOff";
-    import UtilityService from "@js/Services/UtilityService";
     import SettingsService from '@js/Services/SettingsService';
     import LocalisationService from "@js/Services/LocalisationService";
 
     export default {
         components: {
             EyeOffIcon,
-            Icon,
             QrCode,
             Translate,
             NcModal
         },
 
+        emits: ['close'],
+
         props: {
-            password: {
+            password : {
                 type: Object
+            },
+            container: {
+                type   : Object,
+                default: null
             }
         },
 
@@ -60,9 +63,8 @@
             let warning = SettingsService.get('client.sharing.qrcode.warning', true);
 
             return {
-                text     : warning ? LocalisationService.translate('What did you expect?'):this.password.password,
-                property : 'password',
-                container: UtilityService.popupContainer(true),
+                text    : warning ? LocalisationService.translate('What did you expect?'):this.password.password,
+                property: 'password',
                 warning
             };
         },
@@ -83,10 +85,6 @@
             disableWarning() {
                 SettingsService.set('client.sharing.qrcode.warning', false);
                 this.hideWarning();
-            },
-            close() {
-                this.$destroy();
-                if(this.$el.parentNode) this.$el.parentNode.removeChild(this.$el);
             }
         },
 

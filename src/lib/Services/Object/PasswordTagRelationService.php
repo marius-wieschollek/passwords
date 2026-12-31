@@ -16,7 +16,6 @@ use OCA\Passwords\Db\PasswordTagRelationMapper;
 use OCA\Passwords\Db\TagRevision;
 use OCA\Passwords\Helper\Uuid\UuidHelper;
 use OCA\Passwords\Services\EnvironmentService;
-use OCP\AppFramework\Db\Entity;
 use OCP\EventDispatcher\IEventDispatcher;
 
 /**
@@ -111,7 +110,7 @@ class PasswordTagRelationService extends AbstractService {
 
     /**
      * @param EntityInterface|PasswordTagRelation $original
-     * @param array           $overwrites
+     * @param array                               $overwrites
      *
      * @return EntityInterface|PasswordTagRelation
      */

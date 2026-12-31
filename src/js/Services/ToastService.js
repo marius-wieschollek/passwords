@@ -8,7 +8,6 @@
  * created by Marius David Wieschollek.
  */
 
-import '@nextcloud/dialogs/style.css';
 import LocalisationService from "@js/Services/LocalisationService";
 
 export default new class ToastService {

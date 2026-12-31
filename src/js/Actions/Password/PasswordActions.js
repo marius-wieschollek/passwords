@@ -11,15 +11,16 @@
 import PrintPasswordAction from "@js/Actions/Password/PrintPasswordAction";
 import PasswordManager from "@js/Manager/PasswordManager";
 import AddTagAction from "@js/Actions/Password/AddTagAction";
-import Events from "@js/Classes/Events";
 import ToastService from "@js/Services/ToastService";
 import UtilityService from "@js/Services/UtilityService";
 import LocalisationService from "@js/Services/LocalisationService";
 import LoggingService from "@js/Services/LoggingService";
-import {spawnDialog} from "@nextcloud/vue/functions/dialog";
+import {spawnDialog} from "@js/Helper/vue";
+import {subscribe, unsubscribe} from "@js/Helper/event-bus";
 
 export default class PasswordActions {
     #password;
+    #eventListener;
 
     get password() {
         return this.#password;
@@ -27,11 +28,18 @@ export default class PasswordActions {
 
     constructor(password) {
         this.#password = password;
-        Events.on('password.changed', (event) => {
-            if(this.#password.id === event.object.id) {
-                this.#password = event.object;
-            }
-        });
+        this.#eventListener = (d) => {this.updatePassword(d);};
+        subscribe('passwords:password:updated', this.#eventListener);
+    }
+
+    destroyAction() {
+        unsubscribe('passwords:password:updated', this.#eventListener);
+    }
+
+    updatePassword(password) {
+        if(this.#password.id === password.id) {
+            this.#password = password;
+        }
     }
 
     print() {
@@ -58,11 +66,15 @@ export default class PasswordActions {
     }
 
     edit() {
+        if(!this.#password.editable) {
+            ToastService.error('PasswordNotEditableError');
+            return new Promise((resolve) => resolve(this.#password));
+        }
         return PasswordManager.editPassword(this.#password);
     }
 
     clone() {
-        return PasswordManager.clonePassword(this.#password);
+        PasswordManager.clonePassword(this.#password);
     }
 
     delete() {
@@ -80,12 +92,9 @@ export default class PasswordActions {
     }
 
     async qrcode() {
-        const PasswordQrCode = await import(/* webpackChunkName: "QrCode" */ '@vue/Dialog/QrCode.vue');
-
         spawnDialog(
-            PasswordQrCode.default,
-            {password: this.#password},
-            {container: UtilityService.popupContainer()}
+            import(/* webpackChunkName: "QrCode" */ '@vue/Dialog/QrCode.vue'),
+            {password: this.#password}
         );
     }
 
@@ -94,12 +103,9 @@ export default class PasswordActions {
     }
 
     async openChangePasswordPage() {
-        const ChangePasswordPage = await import(/* webpackChunkName: "ChangePasswordPage" */ '@vue/Dialog/ChangePasswordPage.vue');
-
         spawnDialog(
-            ChangePasswordPage.default,
-            {password: this.#password},
-            {container: UtilityService.popupContainer()}
+            import(/* webpackChunkName: "ChangePasswordPage" */ '@vue/Dialog/ChangePasswordPage.vue'),
+            {password: this.#password}
         );
     }
 

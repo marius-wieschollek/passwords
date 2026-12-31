@@ -1,5 +1,6 @@
 import SettingsService from '@js/Services/SettingsService';
 import {emit, subscribe} from '@nextcloud/event-bus';
+import {reactive} from "vue";
 
 class SearchManager {
 
@@ -9,7 +10,7 @@ class SearchManager {
 
     constructor() {
         this._db = {};
-        this._status = {active: false, available: false, query: '', ids: [], total: 0, passwords: 0, folders: 0, tags: 0, time: 0};
+        this._status = reactive({active: false, available: false, query: '', ids: [], total: 0, passwords: 0, folders: 0, tags: 0, time: 0});
         this._index = null;
         this._indexFields = {
             passwords: ['website', 'username', 'url', 'type', 'password', 'notes', 'label', 'id', 'revision', 'edited', 'status', 'statusCode', 'favorite', 'sseType', 'cseType', 'hash'],

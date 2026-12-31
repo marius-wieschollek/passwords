@@ -111,7 +111,7 @@ class PasswordObjectHelper extends AbstractObjectHelper {
             $object = $this->getTags($revision, $object, false);
         }
         if(in_array(self::LEVEL_SHARES, $detailLevel)) {
-            $object = $this->getShares($revision, $object);
+            $object = $this->getShares($password, $revision, $object);
         }
 
         return $object;
@@ -253,13 +253,15 @@ class PasswordObjectHelper extends AbstractObjectHelper {
     }
 
     /**
+     * @param Password         $password
      * @param PasswordRevision $revision
      * @param                  $object
      *
      * @return array
-     * @throws Exception
+     * @throws DoesNotExistException
+     * @throws MultipleObjectsReturnedException
      */
-    protected function getShares(PasswordRevision $revision, $object): array {
+    protected function getShares(Password $password, PasswordRevision $revision, $object): array {
         $objectHelper = $this->getShareObjectHelper();
 
         $object['shares'] = [];
@@ -272,10 +274,13 @@ class PasswordObjectHelper extends AbstractObjectHelper {
             });
         }
 
-        if(isset($object['share']) && $object['share']) {
-            $share           = $this->shareService->findByUuid($object['share']);
+        if($password->getShareId()) {
+            $share           = $this->shareService->findByUuid($password->getShareId());
             $object['share'] = $objectHelper->getApiObject($share);
+        } else {
+            $object['share'] = null;
         }
+        $object['shared'] = $password->hasShares();
 
         return $object;
     }

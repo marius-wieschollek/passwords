@@ -25,13 +25,11 @@
 
 <script>
     import Web from "@vc/Web";
-    import Translate from "@vc/Translate";
-    import Connect from "@js/PassLink/Connect";
     import AppInfoBar from "@vc/AppStore/AppInfoBar";
     import AppButtons from "@vc/AppStore/AppButtons";
 
     export default {
-        components: {AppButtons, AppInfoBar, Translate, Web},
+        components: {AppButtons, AppInfoBar, Web},
         props     : {
             item: Object
         }

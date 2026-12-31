@@ -11,17 +11,17 @@
 <template>
     <app-navigation-item :name="t('Shares')" :to="{ name: 'Shares'}" :allowCollapse="true" :open="open" :exact="true">
         <template #icon>
-            <share-variant-icon :size="20"/>
+            <account-plus-outline-icon :size="20"/>
         </template>
-        <template>
+        <template #default>
             <app-navigation-item :name="t('Shared with you')" :to="{ name: 'Shares', params: {type: '0'}}" :exact="true">
                 <template #icon>
-                    <share-variant-icon :size="20"/>
+                    <account-outline-icon :size="20"/>
                 </template>
             </app-navigation-item>
             <app-navigation-item :name="t('Shared by you')" :to="{ name: 'Shares', params: {type: '1'}}" :exact="true">
                 <template #icon>
-                    <share-variant-icon :size="20"/>
+                    <account-group-outline-icon :size="20"/>
                 </template>
             </app-navigation-item>
         </template>
@@ -29,10 +29,12 @@
 </template>
 <script>
     import AppNavigationItem from "@vc/Navigation/AppNavigationItem";
-    import ShareVariantIcon from "@icon/ShareVariant";
+    import AccountOutlineIcon from "@icon/AccountOutline";
+    import AccountGroupOutlineIcon from "@icon/AccountGroupOutline";
+    import AccountPlusOutlineIcon from "@icon/AccountPlusOutline";
 
     export default {
-        components: {AppNavigationItem, ShareVariantIcon},
+        components: {AppNavigationItem, AccountOutlineIcon, AccountPlusOutlineIcon, AccountGroupOutlineIcon},
         data() {
             return {
                 open: false

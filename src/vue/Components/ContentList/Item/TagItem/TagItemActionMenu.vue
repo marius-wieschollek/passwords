@@ -13,8 +13,8 @@
         <nc-actions
                 :inline="hasCustomAction ? 1:0"
                 :boundaries-element="getBoundariesElement"
-                :container="getBoundariesElement"
-                :open.sync="menuOpen"
+                container=".app-content .item-list"
+                v-model:open="menuOpen"
                 @opened="emitOpened"
                 @closed="emitClosed"
                 variant="tertiary"
@@ -31,7 +31,7 @@
             </nc-action-button>
             <nc-action-button @click="actions.edit()" data-pw-action="edit" close-after-click>
                 <template #icon>
-                    <pencil-icon :size="20"/>
+                    <pencil-outline-icon :size="20"/>
                 </template>
                 {{ t('Edit') }}
             </nc-action-button>
@@ -49,12 +49,12 @@
 
 <script>
     import TrashCanOutlineIcon from "@icon/TrashCanOutline";
-    import PencilIcon from "@icon/Pencil";
+    import PencilOutlineIcon from "@icon/PencilOutline";
     import StarIcon from "@icon/Star";
     import StarOutlineIcon from "@icon/StarOutline";
-    import NcActions from '@nc/NcActions.js';
-    import NcActionButton from '@nc/NcActionButton.js';
-    import NcActionSeparator from '@nc/NcActionSeparator.js';
+    import NcActions from '@nc/NcActions';
+    import NcActionButton from '@nc/NcActionButton';
+    import NcActionSeparator from '@nc/NcActionSeparator';
     import TagActions from "@js/Actions/Tag/TagActions";
     import {emit, subscribe, unsubscribe} from "@js/Helper/event-bus";
 
@@ -62,12 +62,14 @@
         components: {
             StarOutlineIcon,
             StarIcon,
-            PencilIcon,
+            PencilOutlineIcon,
             TrashCanOutlineIcon,
             NcActions,
             NcActionButton,
             NcActionSeparator
         },
+
+        emits: ['update:modelValue'],
 
         props: {
             tag       : {
@@ -76,7 +78,7 @@
             actions   : {
                 type: TagActions
             },
-            value: {
+            modelValue: {
                 type: PointerEvent
             }
         },
@@ -102,8 +104,8 @@
             },
             emitOpened() {
                 let event = {item: this.tag};
-                if(this.value) {
-                    event.pos = {x: this.value.clientX, y: this.value.clientY};
+                if(this.modelValue) {
+                    event.pos = {x: this.modelValue.clientX, y: this.modelValue.clientY};
                 }
                 emit('passwords:contextmenu:opened', event);
                 subscribe('passwords:contextmenu:opened', this.processContextMenuEvent);
@@ -111,7 +113,7 @@
             emitClosed() {
                 emit('passwords:contextmenu:closed', {item: this.tag});
                 unsubscribe('passwords:contextmenu:opened', this.processContextMenuEvent);
-                this.$emit('input', null)
+                this.$emit('update:modelValue', null)
             },
             processContextMenuEvent(event) {
                 if(this.menuOpen && event.item.id !== this.tag.id) {
@@ -121,7 +123,7 @@
         },
 
         watch: {
-            value: {
+            modelValue: {
                 deep: true,
                 handler(value) {
                     if (value && !this.menuOpen) {

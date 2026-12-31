@@ -10,7 +10,7 @@
 
 <template>
     <div class="batch-action-toolbar" data-pw-role="batch-actions">
-        <nc-checkbox-radio-switch variant="tertiary" :checked.sync="selectAllValue" :indeterminate="isIntermediate" data-pw-action="select-all">{{ selectionCountLabel }}</nc-checkbox-radio-switch>
+        <nc-checkbox-radio-switch variant="tertiary" v-model="selectAllValue" :indeterminate="isIntermediate" data-pw-action="select-all">{{ selectionCountLabel }}</nc-checkbox-radio-switch>
         <nc-actions class="selection-more" :force-name="true" :inline="3" v-if="hasSelection">
             <nc-action-button variant="tertiary" @click="favoriteAction" v-if="canFavorite" data-pw-action="favorite" close-after-click>
                 <template #icon>
@@ -62,7 +62,7 @@
     import RestoreIcon from "vue-material-design-icons/Restore.vue";
     import BatchActionManager from "@js/Manager/BatchActionManager";
     import LocalisationService from "@js/Services/LocalisationService";
-    import NcCheckboxRadioSwitch from "@nextcloud/vue/components/NcCheckboxRadioSwitch";
+    import NcCheckboxRadioSwitch from "@nc/NcCheckboxRadioSwitch";
     import DeleteItemsBatchAction from "@js/Actions/BatchActions/DeleteItemsBatchAction";
     import MoveItemsBatchAction from "@js/Actions/BatchActions/MoveItemsBatchAction";
     import FavoriteItemsBatchAction from "@js/Actions/BatchActions/FavoriteItemsBatchAction";
@@ -72,6 +72,8 @@
     import ShareBatchAction from "@js/Actions/BatchActions/ShareBatchAction";
     import SettingsService from "@js/Services/SettingsService";
     import DeferredActivationService from "@js/Services/DeferredActivationService";
+    import NcActions from "@nc/NcActions";
+    import NcActionButton from "@nc/NcActionButton";
 
     export default {
         components: {
@@ -81,9 +83,9 @@
             TrashCanOutlineIcon,
             FolderMoveOutlineIcon,
             TagMultipleOutlineIcon,
-            NcCheckboxRadioSwitch,
-            'nc-actions'      : () => import(/* webpackChunkName: "NcActions" */ '@nc/NcActions.js'),
-            'nc-action-button': () => import(/* webpackChunkName: "NcActionButton" */ '@nc/NcActionButton.js')
+            NcActions,
+            NcActionButton,
+            NcCheckboxRadioSwitch
         },
 
         props: {

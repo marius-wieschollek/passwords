@@ -12,7 +12,6 @@
 namespace OCA\Passwords\Encryption\Keychain;
 
 use Exception;
-use OC;
 use OCA\Passwords\Db\Keychain;
 use OCA\Passwords\Exception\Encryption\InvalidEncryptionResultException;
 use OCA\Passwords\Services\ConfigurationService;
@@ -63,11 +62,11 @@ class SseV2KeychainEncryption implements KeychainEncryptionInterface {
      * @param EnvironmentService   $environment
      */
     public function __construct(
-        ICrypto $crypto,
-        ISecureRandom $secureRandom,
-        SessionService $sessionService,
+        ICrypto              $crypto,
+        ISecureRandom        $secureRandom,
+        SessionService       $sessionService,
         ConfigurationService $config,
-        EnvironmentService $environment
+        EnvironmentService   $environment
     ) {
         $this->crypto         = $crypto;
         $this->secureRandom   = $secureRandom;
@@ -130,6 +129,7 @@ class SseV2KeychainEncryption implements KeychainEncryptionInterface {
 
     /**
      * Some servers may have had an empty secret
+     *
      * @see https://github.com/marius-wieschollek/passwords/issues/551
      *
      * @param Keychain $keychain
