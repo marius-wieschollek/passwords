@@ -3758,5 +3758,38 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Ce mot de passe n'est pas modifiable"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Propriétés"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notes"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Avancée"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Mot de passe"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Nom d’utilisateur"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nom"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Site Web"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nom"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Libéllé"
+    },
+    "frontend-Medium": {
+        "message": "Moyenne"
+    },
+    "frontend-High": {
+        "message": "Haute"
     }
 }
