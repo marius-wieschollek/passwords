@@ -3642,5 +3642,149 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Utvid"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Lagre passord"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Bekreft for å lagre passordopplysningene."
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Avansert"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Legg til passord"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Dette passordet dukker opp i datainnbrudd og bør byttes ut"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Legg til brukernavn"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Navnet på passordoppføringen"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Legg til nettsted"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Legg til eiendom"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Legg til"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Type"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Velg felttype"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Klikk for å velge fil"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Velg fil"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Dataene i de tilpassede feltene overskrider den maksimale lengden for tilpassede felt. Du må fjerne felt eller forkorte dataene for å kunne fortsette."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Redigeringshistorikk"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Ingen endringer"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Endret $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Tilbakestilt $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Gå tilbake til versjonen fra $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Avsnitt"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Overskrift 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Overskrift 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Overskrift 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Overskrift 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Overskrift 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Overskrift 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Søkespråk"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Ingen resultater"
+    },
+    "frontend-Copy": {
+        "message": "Kopier"
+    },
+    "frontend-Preview": {
+        "message": "Forhåndsvisning"
+    },
+    "frontend-Hide": {
+        "message": "Skjul"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Lim inn nettadressen"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Legg til bildetekst"
+    },
+    "frontend-Confirm": {
+        "message": "Bekreft"
+    },
+    "frontend-Email": {
+        "message": "E-post"
+    },
+    "frontend-Low": {
+        "message": "Lav"
+    },
+    "frontend-Medium": {
+        "message": "Middels"
+    },
+    "frontend-High": {
+        "message": "Høy"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Dette passordet kan ikke redigeres"
     }
 }
