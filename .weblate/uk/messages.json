@@ -3635,5 +3635,167 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Розгорнути"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Зберегти пароль"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Будь ласка, підтвердьте, щоб зберегти введені дані пароля."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Характеристики"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Примітки"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Для досвідчених користувачів"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Пароль"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Додати пароль"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Цей пароль фігурує у випадках витоку даних, тому його слід змінити"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Ім'я користувача"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Додати ім’я користувача"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Назва запису пароля"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Додати веб-сайт"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Додати властивість"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Додати"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Етикетка"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Тип"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Виберіть тип поля"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Зміст"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Натисніть, щоб вибрати файл"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Виберіть файл"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Дані у налаштованих полях перевищують максимальну довжину, дозволену для налаштованих полів. Щоб продовжити, видаліть поля або скоротіть дані."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Історія редагувань"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Змін немає"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Змінено $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Скасовано $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Повернутися до версії з $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Абзац"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Заголовок 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Заголовок 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Заголовок 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Заголовок 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Заголовок 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Заголовок 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Мова пошуку"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Результатів немає"
+    },
+    "frontend-Copy": {
+        "message": "Копіювати"
+    },
+    "frontend-Preview": {
+        "message": "Попередній перегляд"
+    },
+    "frontend-Hide": {
+        "message": "Сховати"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Вставте URL-адресу"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Додати підпис до зображення"
+    },
+    "frontend-Confirm": {
+        "message": "Підтвердити"
+    },
+    "frontend-Email": {
+        "message": "Електронна пошта"
+    },
+    "frontend-Low": {
+        "message": "Низький"
+    },
+    "frontend-Medium": {
+        "message": "Середній"
+    },
+    "frontend-High": {
+        "message": "Високий"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Цей пароль не можна редагувати"
     }
 }
