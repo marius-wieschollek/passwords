@@ -3818,5 +3818,8 @@
     },
     "frontend-Ultra": {
         "message": "Máxima"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Elixe un ficheiro"
     }
 }
