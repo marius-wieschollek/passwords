@@ -3813,5 +3813,8 @@
     },
     "frontend-PasswordsEditorTabNotes": {
         "message": "Notater"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Velg en fil"
     }
 }
