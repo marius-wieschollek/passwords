@@ -3797,5 +3797,14 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Цей пароль не можна редагувати"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Назва"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Вебсайт"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Назва"
     }
 }
