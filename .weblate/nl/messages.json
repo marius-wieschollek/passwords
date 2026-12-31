@@ -3806,5 +3806,8 @@
     },
     "frontend-CustomFieldNamePlaceholder": {
         "message": "Label"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Kies een bestand"
     }
 }
