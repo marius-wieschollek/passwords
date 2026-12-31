@@ -3806,5 +3806,8 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "此密码不可编辑"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "选择一个文件"
     }
 }
