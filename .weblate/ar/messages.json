@@ -3810,5 +3810,8 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "هذه كلمة المرور غير قابلة للتعديل"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "اختر ملفًا"
     }
 }
