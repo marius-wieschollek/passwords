@@ -3779,5 +3779,32 @@
     },
     "frontend-PasswordsEditorTabGeneral": {
         "message": "Egenskaber"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Noter"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Adgangskode"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Brugernavn"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Navn"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Hjemmeside"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Navn"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etiket"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Type"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Indhold"
     }
 }
