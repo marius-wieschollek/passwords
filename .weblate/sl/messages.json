@@ -3635,5 +3635,155 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Razširi"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Shrani geslo"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Prosimo, potrdite, da shranite vneseno geslo."
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Opombe"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Napredno"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Dodaj geslo"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "To geslo se pojavlja v primerih kršitev varnosti podatkov in ga je treba zamenjati"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Dodaj uporabniško ime"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Ime vnosa gesla"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Dodaj spletno stran"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Dodaj lastnost"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Dodaj"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Vrsta"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Izberite vrsto polja"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Vsebina"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Kliknite, da izberete datoteko"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Izberi datoteko"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Podatki v poljih po meri presegajo največjo dovoljeno dolžino za ta polja. Če želite nadaljevati, odstranite polja ali skrajšajte podatke."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Zgodovina urejanja"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Brez sprememb"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Spremenjeno $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Vrnjeno $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Vrniti se na različico iz $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Odstavek"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Naslov 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Naslov 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Naslov 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Naslov 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Naslov 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Naslov 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Iskalni jezik"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Ni rezultatov"
+    },
+    "frontend-Copy": {
+        "message": "Kopiraj"
+    },
+    "frontend-Preview": {
+        "message": "Predogled"
+    },
+    "frontend-Hide": {
+        "message": "Skrij"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Prilepi URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Dodaj opombo k sliki"
+    },
+    "frontend-Confirm": {
+        "message": "Potrdi"
+    },
+    "frontend-Email": {
+        "message": "E-pošta"
+    },
+    "frontend-Low": {
+        "message": "Nizka"
+    },
+    "frontend-Medium": {
+        "message": "Srednje"
+    },
+    "frontend-High": {
+        "message": "Visoka"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Tega gesla ni mogoče spremeniti"
     }
 }
