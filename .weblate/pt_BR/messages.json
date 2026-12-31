@@ -3635,5 +3635,143 @@
                 "description": "Name of the recipient"
             }
         }
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Adicionar site"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Adicionar imóvel"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Adicionar"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Selecione o tipo de campo"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Clique para selecionar o arquivo"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Selecione o arquivo"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Os dados dos campos personalizados excedem o comprimento máximo permitido para esses campos. Remova alguns campos ou reduza o tamanho dos dados para continuar."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Histórico de edições"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Sem alterações"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Alterado $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Revertido $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Expandir"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Salvar senha"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Confirme para salvar a senha inserida."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Adicionar senha"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Essa senha aparece em vazamentos de dados e deve ser substituída"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Adicionar nome de usuário"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Nome do campo de senha"
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Reverter para a versão da $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Parágrafo"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Título 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Título 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Título 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Título 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Título 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Título 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Idioma da pesquisa"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Nenhum resultado"
+    },
+    "frontend-Copy": {
+        "message": "Copiar"
+    },
+    "frontend-Preview": {
+        "message": "Pré-visualização"
+    },
+    "frontend-Hide": {
+        "message": "Ocultar"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Cole o URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Adicionar legenda à imagem"
+    },
+    "frontend-Confirm": {
+        "message": "Confirmar"
+    },
+    "frontend-Email": {
+        "message": "E-mail"
+    },
+    "frontend-Low": {
+        "message": "Baixo"
+    },
+    "frontend-Medium": {
+        "message": "Médio"
+    },
+    "frontend-High": {
+        "message": "Alto"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Essa senha não pode ser editada"
     }
 }
