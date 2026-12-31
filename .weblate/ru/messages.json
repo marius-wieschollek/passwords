@@ -3635,5 +3635,149 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Развернуть"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Сохранить пароль"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Пожалуйста, подтвердите, чтобы сохранить введенный пароль."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Добавить пароль"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Этот пароль фигурирует в случаях утечки данных, поэтому его следует сменить"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Добавить имя пользователя"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Название записи пароля"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Добавить сайт"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Добавить свойство"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Добавить"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Тип"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Выберите тип поля"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Содержание"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Нажмите, чтобы выбрать файл"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Выберите файл"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Данные в настраиваемых полях превышают максимальную длину, допустимую для настраиваемых полей. Чтобы продолжить, удалите поля или сократите объем данных."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "История изменений"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Без изменений"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Изменено $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Вернуто к предыдущему состоянию $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Вернуться к версии из $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Абзац"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Заголовок 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Заголовок 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Заголовок 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Заголовок 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Заголовок 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Заголовок 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Язык поиска"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Результатов нет"
+    },
+    "frontend-Copy": {
+        "message": "Копировать"
+    },
+    "frontend-Preview": {
+        "message": "Предварительный просмотр"
+    },
+    "frontend-Hide": {
+        "message": "Скрыть"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Вставить URL-адрес"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Добавить подпись к изображению"
+    },
+    "frontend-Confirm": {
+        "message": "Подтвердить"
+    },
+    "frontend-Email": {
+        "message": "Электронная почта"
+    },
+    "frontend-Low": {
+        "message": "Низкий"
+    },
+    "frontend-Medium": {
+        "message": "Средний"
+    },
+    "frontend-High": {
+        "message": "Высокий"
+    },
+    "frontend-Ultra": {
+        "message": "Ультра"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Этот пароль нельзя изменить"
     }
 }
