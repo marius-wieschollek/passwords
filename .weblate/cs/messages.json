@@ -3632,5 +3632,128 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Rozbalit"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Uložit heslo"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Potvrďte prosím, abyste uložili zadané heslo."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Přidat heslo"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Toto heslo se objevuje v případech úniku dat a mělo by být změněno"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Přidat uživatelské jméno"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Název položky hesla"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Přidat webovou stránku"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Přidat nemovitost"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Přidat"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Vyberte typ pole"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Kliknutím vyberte soubor"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Vyberte soubor"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Údaje ve vlastních polích překračují maximální povolenou délku pro vlastní pole. Chcete-li pokračovat, odstraňte některá pole nebo zkraťte zadávané údaje."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Historie úprav"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Žádné změny"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Změněno $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Vráceno zpět $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Vrátit se k verzi z $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Odstavec"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Nadpis 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Nadpis 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Nadpis 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Nadpis 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Nadpis 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Nadpis 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Jazyk vyhledávání"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Žádný výsledek"
+    },
+    "frontend-Copy": {
+        "message": "Kopírovat"
+    },
+    "frontend-Preview": {
+        "message": "Náhled"
+    },
+    "frontend-Hide": {
+        "message": "Skrýt"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Vložte adresu URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Přidat popisek k obrázku"
+    },
+    "frontend-Confirm": {
+        "message": "Potvrdit"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Toto heslo nelze upravit"
     }
 }
