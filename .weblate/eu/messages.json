@@ -3540,5 +3540,176 @@
                 "description": "Name of the recipient"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Zabaldu"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Gorde pasahitza"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Mesedez, berretsi pasahitzaren sarrera gordetzeko."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Ezaugarriak"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Ohar"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Aurreratua"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Pasahitza"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Gehitu pasahitza"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Pasahitz hau datu-hausteetan agertzen da eta ordezkatu beharko litzateke."
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Erabiltzaile-izena"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Erabiltzaile-izena gehitu"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Izena"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Pasahitz-sarreraren izena"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Webgunea"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Gehitu webgunea"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Gehitu jabetza"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Gehitu"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Izena"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etiketa"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Mota"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Sailkapen-eremu mota hautatu"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Edukiak"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Fitxategia hautatzeko klik egin"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Aukeratu fitxategia"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Neurrizko eremuetako datuek neurrizko eremuetarako luzera maximoa gainditzen dute. Jarraitzeko, mesedez, kendu eremuak edo laburtu datuak."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Aldaketa-historia editatu"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Ez dago aldaketarik"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "$FIELDS$ aldatu da",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Atzera bota $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "$TIME$-eko bertsiora itzuli?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Paragrafoa"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Lehenburua 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Bigarren izenburua"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Hirugarren izenburua"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "4. atala"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "5. atala"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "6. atala"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Bilaketa-hizkuntza"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Ez dago emaitzarik"
+    },
+    "frontend-Copy": {
+        "message": "Kopiatu"
+    },
+    "frontend-Preview": {
+        "message": "Aurreikuspen"
+    },
+    "frontend-Hide": {
+        "message": "Ezkutatu"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Itsatsi URL-a"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Gehitu irudiaren azalpena"
+    },
+    "frontend-Confirm": {
+        "message": "Berretsi"
+    },
+    "frontend-Email": {
+        "message": "Posta elektronikoa"
+    },
+    "frontend-Low": {
+        "message": "Behera"
+    },
+    "frontend-Medium": {
+        "message": "Ertaina"
+    },
+    "frontend-High": {
+        "message": "Altua"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Pasahitz hau ezin da editatu"
     }
 }
