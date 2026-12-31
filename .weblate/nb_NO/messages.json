@@ -3810,5 +3810,8 @@
     },
     "frontend-CustomFieldValuePlaceholder": {
         "message": "Innhold"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notater"
     }
 }
