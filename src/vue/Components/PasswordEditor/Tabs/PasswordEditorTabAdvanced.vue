@@ -16,7 +16,7 @@
           ref="form"
     >
         <boolean-property :label="t('Favorite')" v-model="favorite"/>
-        <boolean-property :label="t('Hidden')" v-model="hidden"/>
+        <boolean-property :label="t('Hidden password')" :description="t('Don\'t show this password anywhere')"  v-model="hidden"/>
         <folder-property v-model="folder"/>
         <encryption-type :share="modelValue.share" v-model="cseType"/>
     </form>
