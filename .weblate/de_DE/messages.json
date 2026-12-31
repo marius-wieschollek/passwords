@@ -3771,5 +3771,38 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Dieses Passwort kann nicht bearbeitet werden"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Eigenschaften"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notizen"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Erweitert"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Passwort"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Benutzer"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Name"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Webseite"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Name"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Name"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Typ"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Inhalt"
     }
 }
