@@ -21,7 +21,6 @@
         <url-property v-model="url"/>
         <tags-property v-model="tags"/>
         <custom-fields-list v-model="customFields"/>
-
     </form>
 </template>
 

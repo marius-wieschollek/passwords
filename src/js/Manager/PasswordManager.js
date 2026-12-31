@@ -314,7 +314,8 @@ class PasswordManager {
             favorite    : false,
             customFields: [],
             tags,
-            hidden      : false
+            hidden      : false,
+            share       : null
         };
     }
 

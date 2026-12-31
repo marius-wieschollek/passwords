@@ -27,7 +27,7 @@
         <div class="passwords-editor-tab-content">
             <password-editor-tab-general v-model="password" ref="general" v-on:validity="setValidity" v-on:submit="promptSubmit" v-show="tab === 'general'"/>
             <password-editor-tab-notes v-model="password" v-show="tab === 'notes'"/>
-            <password-editor-tab-advanced v-model="password" v-show="tab === 'advanced'"/>
+            <password-editor-tab-advanced v-model="password" v-on:submit="promptSubmit" v-show="tab === 'advanced'"/>
         </div>
         <div class="passwords-editor-buttons">
             <nc-button variant="primary" type="button" wide @click="submitAction" :disabled="!saveEnabled">

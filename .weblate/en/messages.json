@@ -3745,7 +3745,7 @@
         "description": "Placeholder of the password field in the password edit dialog"
     },
     "frontend-PasswordPropertyBreachedHint": {
-        "message": "This password was found in data breaches and is insecure",
+        "message": "This password appears in data breaches and should be replaced",
         "description": "Hint below the password field in the password edit dialog when the password is breached"
     },
     "frontend-UsernamePropertyLabel": {
