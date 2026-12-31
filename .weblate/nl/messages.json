@@ -3635,5 +3635,149 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Uitvouwen"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Wachtwoord opslaan"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Bevestig om de wachtwoordgegevens op te slaan."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Wachtwoord toevoegen"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Dit wachtwoord komt voor in datalekken en moet worden vervangen"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Gebruikersnaam toevoegen"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Naam van het veld voor het wachtwoord"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Website toevoegen"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Eigenschap toevoegen"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Toevoegen"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Type"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Veldtype selecteren"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Inhoudsopgave"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Klik om een bestand te selecteren"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Selecteer bestand"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "De gegevens in de aangepaste velden overschrijden de maximale lengte voor aangepaste velden. Verwijder enkele velden of kort de gegevens in om door te gaan."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Bewerkingsgeschiedenis"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Geen wijzigingen"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Gewijzigd $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Teruggezet $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Teruggaan naar de versie van $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Alinea"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Kop 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Kop 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Kop 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Kop 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Kop 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Rubriek 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Zoektaal"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Geen resultaat"
+    },
+    "frontend-Copy": {
+        "message": "Kopiëren"
+    },
+    "frontend-Preview": {
+        "message": "Voorbeeld"
+    },
+    "frontend-Hide": {
+        "message": "Verbergen"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "URL plakken"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Afbeeldingsbijschrift toevoegen"
+    },
+    "frontend-Confirm": {
+        "message": "Bevestigen"
+    },
+    "frontend-Email": {
+        "message": "E-mail"
+    },
+    "frontend-Low": {
+        "message": "Laag"
+    },
+    "frontend-Medium": {
+        "message": "Medium"
+    },
+    "frontend-High": {
+        "message": "Hoog"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Dit wachtwoord kan niet worden gewijzigd"
     }
 }
