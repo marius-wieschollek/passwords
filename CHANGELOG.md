@@ -17,11 +17,13 @@
 - Unchecked passwords reported as secure when HIBP is offline
 - Slow password generation when the primary generator is offline
 - User settings compatibility in LSR release
+- Share form in passwords sidebar not cleared when opening another entry
 ### Removed
 - watchout4snakes.com password generator
 ### Security
-- Removed ToastUI editor with embedded vulnerable DOMPurify version
-- Updated DOMPurify and xlsx
+- Notes being rendered briefly without sanitization in the password sidebar
+- Removed abandoned ToastUI markdown editor
+- Security updates for DOMPurify and xlsx
 
 ## 2026.11.0 - Feature release
 ### Added

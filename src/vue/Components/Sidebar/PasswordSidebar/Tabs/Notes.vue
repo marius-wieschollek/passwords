@@ -15,9 +15,7 @@
         },
 
         data() {
-            return {
-                notes: this.password.notes
-            };
+            return {notes: ''};
         },
 
         created() {
