@@ -3786,5 +3786,29 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Dette passordet kan ikke redigeres"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Egenskaper"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Passord"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Brukernavn"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Navn"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Nettsted"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Navn"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etikett"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Innhold"
     }
 }
