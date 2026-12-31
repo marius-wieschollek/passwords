@@ -3776,5 +3776,35 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Esta contraseña no se puede modificar"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Propiedades"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notas"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Completa"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Contraseña"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Usuario"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nombre"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Sitio web"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nombre"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etiqueta"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Contenido"
     }
 }
