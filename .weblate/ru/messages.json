@@ -3806,5 +3806,8 @@
     },
     "frontend-CustomFieldNamePlaceholder": {
         "message": "Метка"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Выберите файл"
     }
 }
