@@ -3635,5 +3635,176 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Επέκταση"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Αποθήκευση κωδικού πρόσβασης"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Παρακαλώ επιβεβαιώστε για να αποθηκεύσετε τον κωδικό πρόσβασης."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Χαρακτηριστικά"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Σημειώσεις"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Για προχωρημένους"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Κωδικός πρόσβασης"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Προσθήκη κωδικού πρόσβασης"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Αυτός ο κωδικός πρόσβασης εμφανίζεται σε περιστατικά διαρροής δεδομένων και θα πρέπει να αντικατασταθεί"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Όνομα χρήστη"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Προσθήκη ονόματος χρήστη"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Όνομα"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Όνομα της καταχώρισης κωδικού πρόσβασης"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Ιστοσελίδα"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Προσθήκη ιστότοπου"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Προσθήκη ακινήτου"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Προσθήκη"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Όνομα"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Ετικέτα"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Τύπος"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Επιλέξτε τον τύπο πεδίου"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Περιεχόμενα"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Κάντε κλικ για να επιλέξετε αρχείο"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Επιλογή αρχείου"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Τα δεδομένα των προσαρμοσμένων πεδίων υπερβαίνουν το μέγιστο επιτρεπόμενο μήκος για τα προσαρμοσμένα πεδία. Παρακαλούμε να αφαιρέσετε πεδία ή να συντομεύσετε τα δεδομένα για να συνεχίσετε."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Ιστορικό επεξεργασιών"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Δεν υπάρχουν αλλαγές"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Τροποποιήθηκε το $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Επαναφορά $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Επιστροφή στην έκδοση από το $TIME$;",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Παράγραφος"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Επικεφαλίδα 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Επικεφαλίδα 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Επικεφαλίδα 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Επικεφαλίδα 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Επικεφαλίδα 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Επικεφαλίδα 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Γλώσσα αναζήτησης"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Δεν βρέθηκαν αποτελέσματα"
+    },
+    "frontend-Copy": {
+        "message": "Αντιγραφή"
+    },
+    "frontend-Preview": {
+        "message": "Προεπισκόπηση"
+    },
+    "frontend-Hide": {
+        "message": "Απόκρυψη"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Επικόλληση διεύθυνσης URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Προσθήκη λεζάντας εικόνας"
+    },
+    "frontend-Confirm": {
+        "message": "Επιβεβαίωση"
+    },
+    "frontend-Email": {
+        "message": "Ηλεκτρονικό ταχυδρομείο"
+    },
+    "frontend-Low": {
+        "message": "Χαμηλή"
+    },
+    "frontend-Medium": {
+        "message": "Μεσαίο"
+    },
+    "frontend-High": {
+        "message": "Υψηλό"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Αυτός ο κωδικός πρόσβασης δεν μπορεί να τροποποιηθεί"
     }
 }
