@@ -3656,5 +3656,146 @@
     },
     "frontend-CustomFieldValuePlaceholder": {
         "message": "İçindekiler"
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Genişlet"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Şifreyi kaydet"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Şifre girişini kaydetmek için lütfen onaylayın."
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "İleri Düzey"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Şifre ekle"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Bu şifre, veri sızıntılarında ortaya çıkmaktadır ve değiştirilmesi gerekmektedir"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Kullanıcı adı ekle"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Şifre girişinin adı"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Web sitesi ekle"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Özellik ekle"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Ekle"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Alan türünü seçin"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Dosyayı seçmek için tıklayın"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Dosyayı seçin"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Özel alanlardaki veriler, özel alanlar için belirlenen maksimum uzunluğu aşıyor. Devam etmek için lütfen bazı alanları kaldırın veya verileri kısaltın."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Düzenleme geçmişi"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Değişiklik yok"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "$FIELDS$ değiştirildi",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Geri alındı $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "$TIME$'deki sürüme geri dönmek ister misiniz?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Paragraf"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Başlık 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "2. Başlık"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Başlık 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Başlık 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Başlık 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Başlık 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Arama dili"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Sonuç yok"
+    },
+    "frontend-Copy": {
+        "message": "Kopyala"
+    },
+    "frontend-Preview": {
+        "message": "Önizleme"
+    },
+    "frontend-Hide": {
+        "message": "Gizle"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "URL'yi yapıştır"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Resim açıklaması ekle"
+    },
+    "frontend-Confirm": {
+        "message": "Onayla"
+    },
+    "frontend-Email": {
+        "message": "E-posta"
+    },
+    "frontend-Low": {
+        "message": "Düşük"
+    },
+    "frontend-Medium": {
+        "message": "Orta"
+    },
+    "frontend-High": {
+        "message": "Yüksek"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Bu şifre düzenlenemez"
     }
 }
