@@ -86,16 +86,16 @@
             <template #icon>
                 <information-outline-icon/>
             </template>
-            <pw-details :password="password"/>
+            <pw-details :password="password" :key="password.id"/>
         </nc-app-sidebar-tab>
         <nc-app-sidebar-tab :name="t('Notes')" id="notes-tab" v-if="password.notes">
             <template #icon>
                 <text-icon/>
             </template>
-            <notes :password="password"/>
+            <notes :password="password" :key="password.id"/>
         </nc-app-sidebar-tab>
         <nc-app-sidebar-tab :name="t('Share')" id="share-tab" v-if="hasSharing">
-            <share :password="password"/>
+            <share :password="password" :key="password.id" />
             <template #icon>
                 <share-variant-icon/>
             </template>
@@ -104,7 +104,7 @@
             <template #icon>
                 <history-icon/>
             </template>
-            <revisions :password="password"/>
+            <revisions :password="password" :key="password.id"/>
         </nc-app-sidebar-tab>
     </nc-app-sidebar>
 </template>

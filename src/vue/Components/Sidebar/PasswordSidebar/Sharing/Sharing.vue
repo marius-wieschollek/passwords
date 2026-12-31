@@ -186,8 +186,10 @@
                 this.refreshShares();
             },
             async refreshShares() {
-                await this.runCron()
-                          .then((d) => { if(d.success) this.reloadShares(false);});
+                let result = await this.runCron();
+                if(result.success) {
+                    this.reloadShares(false);
+                }
 
                 this.startPolling();
                 this.$forceUpdate();
