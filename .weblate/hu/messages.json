@@ -3806,5 +3806,8 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Ez a jelszó nem szerkeszthető"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Válasszon ki egy fájlt"
     }
 }
