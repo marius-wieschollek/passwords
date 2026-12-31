@@ -3785,5 +3785,23 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Tega gesla ni mogoče spremeniti"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Lastnosti"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Geslo"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Uporabniško ime"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Ime"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Spletna stran"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Ime"
     }
 }
