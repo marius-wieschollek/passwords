@@ -3779,5 +3779,32 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Dit wachtwoord kan niet worden gewijzigd"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Eigenschappen"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notitie"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Geavanceerd"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Wachtwoord"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Gebruikersnaam"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Naam"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Website"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Naam"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Label"
     }
 }
