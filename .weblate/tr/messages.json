@@ -3635,5 +3635,26 @@
                 "content": "$1"
             }
         }
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Özellikler"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notlar"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "İsim"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "İsim"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Etiket"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Tip"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "İçindekiler"
     }
 }
