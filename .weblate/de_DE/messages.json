@@ -3638,10 +3638,10 @@
         "message": "Erweitern"
     },
     "frontend-PasswordEditorSubmitTitle": {
-        "message": "Passwort speichern"
+        "message": "Passwort speichern?"
     },
     "frontend-PasswordEditorSubmitText": {
-        "message": "Bitte bestätigen Sie, um den Passworteintrag zu speichern."
+        "message": "Möchten Sie den Passworteintrag speichern?"
     },
     "frontend-PasswordPropertyPlaceholder": {
         "message": "Passwort hinzufügen"
@@ -3653,13 +3653,13 @@
         "message": "Benutzernamen hinzufügen"
     },
     "frontend-LabelPropertyPlaceholder": {
-        "message": "Bezeichnung des Passwort-Eintrags"
+        "message": "Bezeichnung des Eintrags"
     },
     "frontend-UrlPropertyPlaceholder": {
         "message": "Website hinzufügen"
     },
     "frontend-CustomFieldAddTriggerLabel": {
-        "message": "Eigenschaft hinzufügen"
+        "message": "Feld hinzufügen"
     },
     "frontend-CustomFieldAddLabel": {
         "message": "Hinzufügen"
@@ -3668,7 +3668,7 @@
         "message": "Feldtyp auswählen"
     },
     "frontend-CustomFieldFilePlaceholder": {
-        "message": "Klicken Sie hier, um eine Datei auszuwählen"
+        "message": "Datei auswählen"
     },
     "frontend-CustomFieldFilePicker": {
         "message": "Datei auswählen"
@@ -3683,7 +3683,7 @@
         "message": "Keine Änderungen"
     },
     "frontend-HistoryActionChanged": {
-        "message": "Geändert: $FIELDS$",
+        "message": "$FIELDS$ geändert",
         "placeholders": {
             "fields": {
                 "content": "$1",
@@ -3692,7 +3692,7 @@
         }
     },
     "frontend-HistoryActionRestored": {
-        "message": "Zurückgesetzt $FIELDS$",
+        "message": "$FIELDS$ zurückgesetzt",
         "placeholders": {
             "fields": {
                 "content": "$1",
@@ -3701,7 +3701,7 @@
         }
     },
     "frontend-HistoryActionRestoreConfirm": {
-        "message": "Zur Version von $TIME$ zurückkehren?",
+        "message": "Version von $TIME$ wiederherstellen?",
         "placeholders": {
             "time": {
                 "content": "$1",
@@ -3731,7 +3731,7 @@
         "message": "Überschrift 6"
     },
     "frontend-NotesEditorSearchLanguage": {
-        "message": "Sprache für die Suche"
+        "message": "Sprache suchen"
     },
     "frontend-NotesEditorNoResult": {
         "message": "Kein Ergebnis"
@@ -3779,7 +3779,7 @@
         "message": "Notizen"
     },
     "frontend-PasswordsEditorTabAdvanced": {
-        "message": "Erweitert"
+        "message": "Weitere Optionen"
     },
     "frontend-PasswordPropertyLabel": {
         "message": "Passwort"
@@ -3803,6 +3803,6 @@
         "message": "Typ"
     },
     "frontend-CustomFieldValuePlaceholder": {
-        "message": "Inhalt"
+        "message": "Inhalt hinzufügen"
     }
 }
