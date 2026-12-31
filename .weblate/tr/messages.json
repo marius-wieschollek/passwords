@@ -3806,5 +3806,8 @@
     },
     "frontend-UrlPropertyLabel": {
         "message": "Url"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Bir dosya seçin"
     }
 }

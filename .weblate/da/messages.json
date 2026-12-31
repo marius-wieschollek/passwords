@@ -3806,5 +3806,8 @@
     },
     "frontend-CustomFieldValuePlaceholder": {
         "message": "Indhold"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Vælg en fil"
     }
 }

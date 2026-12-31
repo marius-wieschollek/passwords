@@ -3806,5 +3806,8 @@
     },
     "frontend-CustomFieldNameLabel": {
         "message": "Назва"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Виберіть файл"
     }
 }

@@ -3806,5 +3806,8 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Šio slaptažodžio negalima redaguoti"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Pasirinkite failą"
     }
 }

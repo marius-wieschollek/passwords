@@ -3711,5 +3711,8 @@
     },
     "frontend-CustomFieldValuePlaceholder": {
         "message": "目錄"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "選擇一個檔案"
     }
 }

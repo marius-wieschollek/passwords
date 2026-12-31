@@ -3711,5 +3711,8 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Pasahitz hau ezin da editatu"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Hautatu fitxategi bat"
     }
 }

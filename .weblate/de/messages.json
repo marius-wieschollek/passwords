@@ -3804,5 +3804,8 @@
     },
     "frontend-CustomFieldValuePlaceholder": {
         "message": "Inhalt hinzufügen"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Wähle eine Datei aus"
     }
 }

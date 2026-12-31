@@ -3806,5 +3806,8 @@
     },
     "frontend-CustomFieldValuePlaceholder": {
         "message": "Contenido"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Elige un archivo"
     }
 }

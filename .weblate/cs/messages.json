@@ -3803,5 +3803,8 @@
     },
     "frontend-Ultra": {
         "message": "Ultra"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Vyberte soubor"
     }
 }

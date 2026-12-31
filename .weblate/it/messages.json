@@ -3806,5 +3806,8 @@
     },
     "frontend-Medium": {
         "message": "Medio"
+    },
+    "frontend-FilePickerDialogTitle": {
+        "message": "Scegli un file"
     }
 }
