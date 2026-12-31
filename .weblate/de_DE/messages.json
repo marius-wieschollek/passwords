@@ -3633,5 +3633,143 @@
                 "description": "Name of the recipient"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Erweitern"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Passwort speichern"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Bitte bestätigen Sie, um den Passworteintrag zu speichern."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Passwort hinzufügen"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Dieses Passwort taucht in Datenlecks auf und sollte geändert werden"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Benutzernamen hinzufügen"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Bezeichnung des Passwort-Eintrags"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Website hinzufügen"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Eigenschaft hinzufügen"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Hinzufügen"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Feldtyp auswählen"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Klicken Sie hier, um eine Datei auszuwählen"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Datei auswählen"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Die Daten in den benutzerdefinierten Feldern überschreiten die maximale Länge für benutzerdefinierte Felder. Bitte entfernen Sie Felder oder kürzen Sie die Daten, um fortzufahren."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Bearbeitungshistorie"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Keine Änderungen"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Geändert: $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Zurückgesetzt $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Zur Version von $TIME$ zurückkehren?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Absatz"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Überschrift 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Überschrift 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Überschrift 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Überschrift 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Überschrift 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Überschrift 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Sprache für die Suche"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "Kein Ergebnis"
+    },
+    "frontend-Copy": {
+        "message": "Kopieren"
+    },
+    "frontend-Preview": {
+        "message": "Vorschau"
+    },
+    "frontend-Hide": {
+        "message": "Ausblenden"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "URL einfügen"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Bildunterschrift hinzufügen"
+    },
+    "frontend-Confirm": {
+        "message": "Bestätigen"
+    },
+    "frontend-Email": {
+        "message": "E-Mail"
+    },
+    "frontend-Low": {
+        "message": "Niedrig"
+    },
+    "frontend-Medium": {
+        "message": "Mittel"
+    },
+    "frontend-High": {
+        "message": "Hoch"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Dieses Passwort kann nicht bearbeitet werden"
     }
 }
