@@ -3773,5 +3773,38 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Tego hasła nie można edytować"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notatki"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Hasło"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Użytkownik"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Nazwa"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Url"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Nazwa"
+    },
+    "frontend-Email": {
+        "message": "E-mail"
+    },
+    "frontend-Low": {
+        "message": "Niska"
+    },
+    "frontend-Medium": {
+        "message": "Średnia"
+    },
+    "frontend-High": {
+        "message": "Wysoka"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra+"
     }
 }
