@@ -9,6 +9,7 @@ describe('Handbook', () => {
     });
 
     beforeEach(() => {
+        cy.trackSessionRequests();
         cy.login('admin', 'admin');
     });
 
@@ -25,12 +26,32 @@ describe('Handbook', () => {
         cy.visit('/apps/passwords/#/all', {retryOnNetworkFailure: true});
         cy.get('.passwords-breadcrumbs .breadcrumb__actions .action-item__menutoggle').click();
         cy.get('.action-item__popper .passwords-password-create button').click();
-        cy.get('#password-username').type('myuser');
-        cy.get('#password-password').type('LongAndStrongPassword');
-        cy.get('#password-label').type('Example Password');
-        cy.get('#password-url').type('https://www.example.com');
-        cy.get('#password-folder').should('have.value', 'Home');
-        cy.get('#passwords-edit-dialog .modal-container').screenshotWithPreview('password-create', {padding: 10});
+        cy.get('#passwords-editor-dialog .modal-container').as('dialog');
+        /** Fails if a tab is added or removed, so that every tab keeps a screenshot **/
+        cy.get('@dialog').find('.passwords-editor-tabs input[type="radio"]').should('have.length', 3);
+        /** Wait for the folder to load, it is lost if the form is changed before that. All tabs are rendered, but hidden **/
+        cy.get('.passwords-editor-advanced .password-edit-property-text input', {timeout: 10000}).should('have.value', 'Home');
+
+        cy.get('.passwords-editor-general .password-edit-property input').type('Vq7-tLm2_xR9wKd4+hZc');
+        cy.get('.passwords-editor-general .password-edit-property-text input').as('textProperties').should('have.length', 2);
+        cy.get('@textProperties').eq(0).type('myuser');
+        cy.get('@textProperties').eq(1).type('Example Password');
+        cy.get('.passwords-editor-general .password-edit-property-url input').type('https://www.example.com');
+        cy.get('@dialog').find('.passwords-editor-buttons button').should('be.enabled');
+        /** Wait for the password security check to finish **/
+        cy.get('.passwords-editor-general .password-edit-property .input-field--success', {timeout: 10000});
+        cy.get('@dialog').screenshotWithPreview('password-create', {padding: 10});
+
+        cy.passwordEditorTab('notes');
+        cy.get('.password-notes-editor-container .ProseMirror', {timeout: 10000}).should('be.visible').click();
+        cy.get('.password-notes-editor-container .ProseMirror').type('This is an example note.');
+        cy.get('.password-notes-editor-container .status').should('not.have.text', '0/4096');
+        cy.get('@dialog').screenshotWithPreview('password-create-notes', {padding: 10});
+
+        cy.passwordEditorTab('advanced');
+        cy.get('.passwords-editor-advanced').should('be.visible');
+        cy.get('.passwords-editor-advanced .password-edit-property-text input').should('have.value', 'Home');
+        cy.get('@dialog').screenshotWithPreview('password-create-advanced', {padding: 10});
     });
 
     it('Capture Main Section', () => {
@@ -206,19 +227,19 @@ describe('Handbook', () => {
         cy.get('#tab-revisions-tab .passwords-revision-list');
         cy.get('#app-sidebar-vue').screenshotWithPreview('password-details-revisions');
         cy.get('#tab-button-share-tab').click();
-        cy.get('#tab-share-tab .share-edit-form input.vs__search').type('max');
+        cy.get('#tab-share-tab .share-edit-form .vs__search input').type('max');
         cy.get('#max.option').click();
-        cy.get('#tab-share-tab .share-edit-form input.vs__search').type('erika');
+        cy.get('#tab-share-tab .share-edit-form .vs__search input').type('erika');
         cy.get('#erika.option').click();
-        cy.get('#tab-share-tab .share-edit-actions .button-vue--vue-primary').click();
+        cy.get('#tab-share-tab .share-edit-actions .button-vue--primary').click();
         cy.get('#tab-share-tab .share-list .list-item-content__name').contains('Erika Mustermann');
         /** Wait for sharing cronjob to finish **/
         cy.wait(2000);
         cy.get('#app-sidebar-vue').screenshotWithPreview('password-details-sharing');
         cy.get('#app-sidebar-vue .app-sidebar-header__menu .action-item__menutoggle').click();
         cy.get('.action-item__popper .passwords-password-qrcode').click();
-        cy.get('#app-popup .modal-container .disable-warning').click();
-        cy.get('#app-popup .modal-container').screenshotWithPreview('password-qrcode', {padding: 10});
+        cy.get('.modal-container .disable-warning').click();
+        cy.get('.modal-container').screenshotWithPreview('password-qrcode', {padding: 10});
     });
 
     it('Capture Dashboard Widget', () => {
