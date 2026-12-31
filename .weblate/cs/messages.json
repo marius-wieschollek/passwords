@@ -3755,5 +3755,53 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "Toto heslo nelze upravit"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Vlastnosti"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Poznámky"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Pokročilé"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "Heslo"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Uživatelské jméno"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Název"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Web"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Název"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Označení"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Typ"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Obsah"
+    },
+    "frontend-Email": {
+        "message": "E-mail"
+    },
+    "frontend-Low": {
+        "message": "Nízká"
+    },
+    "frontend-Medium": {
+        "message": "Střední"
+    },
+    "frontend-High": {
+        "message": "Vysoká"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
     }
 }
