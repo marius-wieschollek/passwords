@@ -120,7 +120,7 @@ Sie können auch einzelne Passwörter mit anderen Nutzern teilen.
     </screenshot>
     <donation>https://ko-fi.com/mariusdavid</donation>
     <dependencies>
-        <php min-version="8.1" max-version="8.5" />
+        <php min-version="8.1" max-version="8.6" />
         <nextcloud min-version="30" max-version="36" />
     </dependencies>
     <background-jobs>
