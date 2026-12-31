@@ -3652,10 +3652,10 @@
         "message": "Expandir"
     },
     "frontend-PasswordEditorSubmitTitle": {
-        "message": "Gardar contrasinal"
+        "message": "Gardar o contrasinal?"
     },
     "frontend-PasswordEditorSubmitText": {
-        "message": "Por favor, confirma para gardar a entrada de contrasinal."
+        "message": "Confirma para gardar a entrada de contrasinal."
     },
     "frontend-PasswordsEditorTabAdvanced": {
         "message": "Avanzado"
