@@ -3681,5 +3681,35 @@
     },
     "frontend-PasswordNotEditableError": {
         "message": "此密碼無法編輯"
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "屬性"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "備忘錄"
+    },
+    "frontend-PasswordPropertyLabel": {
+        "message": "密碼"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "使用者名稱"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "名稱"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "網站"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "名稱"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "標籤"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "型別"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "目錄"
     }
 }
