@@ -3635,5 +3635,146 @@
                 "description": "Name of the recipient"
             }
         }
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Ampliar"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Guardar contraseña"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Confirma para guardar la contraseña introducida."
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Añadir contraseña"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "Esta contraseña aparece en filtraciones de datos y debería cambiarse"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Añadir nombre de usuario"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Nombre de la entrada de contraseña"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Añadir página web"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Añadir propiedad"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Añadir"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Tipo"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Selecciona el tipo de campo"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Haz clic para seleccionar un archivo"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Selecciona un archivo"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "Los datos de los campos personalizados superan la longitud máxima permitida para dichos campos. Elimina algunos campos o acorta los datos para continuar."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Historial de ediciones"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "Sin cambios"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Modificado $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Deshacer $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "¿Volver a la versión de $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Párrafo"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Título 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Título 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Título 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Título 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Título 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Apartado 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Idioma de búsqueda"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "No hay resultados"
+    },
+    "frontend-Copy": {
+        "message": "Copiar"
+    },
+    "frontend-Preview": {
+        "message": "Vista previa"
+    },
+    "frontend-Hide": {
+        "message": "Ocultar"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Pega la URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Añadir pie de foto"
+    },
+    "frontend-Confirm": {
+        "message": "Confirmar"
+    },
+    "frontend-Email": {
+        "message": "Correo electrónico"
+    },
+    "frontend-Low": {
+        "message": "Bajo"
+    },
+    "frontend-Medium": {
+        "message": "Medio"
+    },
+    "frontend-High": {
+        "message": "Alto"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "Esta contraseña no se puede modificar"
     }
 }
