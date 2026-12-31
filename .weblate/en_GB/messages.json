@@ -3635,5 +3635,173 @@
     },
     "frontend-ShareDeletedToast": {
         "message": "Share deleted"
+    },
+    "frontend-PasswordEditorActionExpand": {
+        "message": "Expand"
+    },
+    "frontend-PasswordEditorSubmitTitle": {
+        "message": "Save password"
+    },
+    "frontend-PasswordEditorSubmitText": {
+        "message": "Please confirm to save the password entry."
+    },
+    "frontend-PasswordsEditorTabGeneral": {
+        "message": "Properties"
+    },
+    "frontend-PasswordsEditorTabNotes": {
+        "message": "Notes"
+    },
+    "frontend-PasswordsEditorTabAdvanced": {
+        "message": "Advanced"
+    },
+    "frontend-PasswordPropertyPlaceholder": {
+        "message": "Add password"
+    },
+    "frontend-PasswordPropertyBreachedHint": {
+        "message": "This password appears in data breaches and should be replaced"
+    },
+    "frontend-UsernamePropertyLabel": {
+        "message": "Username"
+    },
+    "frontend-UsernamePropertyPlaceholder": {
+        "message": "Add username"
+    },
+    "frontend-LabelPropertyLabel": {
+        "message": "Name"
+    },
+    "frontend-LabelPropertyPlaceholder": {
+        "message": "Name of the password entry"
+    },
+    "frontend-UrlPropertyLabel": {
+        "message": "Website"
+    },
+    "frontend-UrlPropertyPlaceholder": {
+        "message": "Add website"
+    },
+    "frontend-CustomFieldAddTriggerLabel": {
+        "message": "Add property"
+    },
+    "frontend-CustomFieldAddLabel": {
+        "message": "Add"
+    },
+    "frontend-CustomFieldNameLabel": {
+        "message": "Name"
+    },
+    "frontend-CustomFieldNamePlaceholder": {
+        "message": "Label"
+    },
+    "frontend-CustomFieldTypeLabel": {
+        "message": "Type"
+    },
+    "frontend-CustomFieldTypePlaceholder": {
+        "message": "Select field type"
+    },
+    "frontend-CustomFieldValuePlaceholder": {
+        "message": "Contents"
+    },
+    "frontend-CustomFieldFilePlaceholder": {
+        "message": "Click to select file"
+    },
+    "frontend-CustomFieldFilePicker": {
+        "message": "Select file"
+    },
+    "frontend-CustomFieldsJsonTooLongError": {
+        "message": "The custom fields data exceeds the maximum length for custom fields. Please remove fields or shorten the data to continue."
+    },
+    "frontend-PasswordsEditHistory": {
+        "message": "Edit history"
+    },
+    "frontend-HistoryActionChangedNothing": {
+        "message": "No changes"
+    },
+    "frontend-HistoryActionChanged": {
+        "message": "Changed $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the changed fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestored": {
+        "message": "Reverted $FIELDS$",
+        "placeholders": {
+            "fields": {
+                "content": "$1",
+                "description": "List of the restored fields"
+            }
+        }
+    },
+    "frontend-HistoryActionRestoreConfirm": {
+        "message": "Revert to version from $TIME$?",
+        "placeholders": {
+            "time": {
+                "content": "$1",
+                "description": "Date and time of the version"
+            }
+        }
+    },
+    "frontend-NotesEditorParagraph": {
+        "message": "Paragraph"
+    },
+    "frontend-NotesEditorHeading1": {
+        "message": "Heading 1"
+    },
+    "frontend-NotesEditorHeading2": {
+        "message": "Heading 2"
+    },
+    "frontend-NotesEditorHeading3": {
+        "message": "Heading 3"
+    },
+    "frontend-NotesEditorHeading4": {
+        "message": "Heading 4"
+    },
+    "frontend-NotesEditorHeading5": {
+        "message": "Heading 5"
+    },
+    "frontend-NotesEditorHeading6": {
+        "message": "Heading 6"
+    },
+    "frontend-NotesEditorSearchLanguage": {
+        "message": "Search language"
+    },
+    "frontend-NotesEditorNoResult": {
+        "message": "No result"
+    },
+    "frontend-Copy": {
+        "message": "Copy"
+    },
+    "frontend-Preview": {
+        "message": "Preview"
+    },
+    "frontend-Hide": {
+        "message": "Hide"
+    },
+    "frontend-NotesEditorPasteURL": {
+        "message": "Paste URL"
+    },
+    "frontend-NotesEditorAddImageCaption": {
+        "message": "Add image caption"
+    },
+    "frontend-Confirm": {
+        "message": "Confirm"
+    },
+    "frontend-Email": {
+        "message": "Email"
+    },
+    "frontend-Low": {
+        "message": "Low"
+    },
+    "frontend-Medium": {
+        "message": "Medium"
+    },
+    "frontend-High": {
+        "message": "High"
+    },
+    "frontend-Ultra": {
+        "message": "Ultra"
+    },
+    "frontend-PasswordNotEditableError": {
+        "message": "This password is not editable"
     }
 }
