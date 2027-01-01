@@ -62,7 +62,7 @@
         "copy-webpack-plugin": "^14.0.0",
         "css-loader": "^7.1.5",
         "css-minimizer-webpack-plugin": "^8.0.0",
-        "csv-hero": "^0.0.4",
+        "csv-hero": "^0.0.5",
         "cypress": "^16.1.0",
         "dayjs": "^1.11.23",
         "dompurify": "3.5.2",
